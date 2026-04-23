@@ -28,10 +28,10 @@ def deep_update(base: ConfigDict, overrides: ConfigDict) -> ConfigDict:
     """Return ``base`` recursively updated by ``overrides``."""
     merged = dict(base)
     for key, value in overrides.items():
-        if isinstance(value, dict) and isinstance(merged.get(key), dict):
+        if isinstance(value, dict) and isinstance(merged.get(key), dict):               #If both are dicts, recursively merge
             merged[key] = deep_update(merged[key], value)
         else:
-            merged[key] = value
+            merged[key] = value                                                         #Otherwise, just overwrite
     return merged
 
 
