@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+pytest-cache-files-*/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# PyCharm
+.idea/workspace.xml
+
+# Local data and generated outputs
+data/raw/*
+data/processed/*
+data/external/*
+outputs/logs/*
+outputs/figures/*
+outputs/tables/*
+outputs/runs/*
+
+# Keep directory placeholders if added later
+!.gitkeep
+
+# Notebooks
+.ipynb_checkpoints/

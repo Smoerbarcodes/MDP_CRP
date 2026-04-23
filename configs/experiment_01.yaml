@@ -1,0 +1,28 @@
+project:
+  name: experiment_01
+
+runtime:
+  random_seed: 2026
+  log_level: INFO
+
+mdp:
+  horizon: 5
+  discount_factor: 1.0
+
+solver:
+  name: backward_induction
+
+simulation:
+  num_rollouts: 25
+
+model:
+  crops:
+    - placeholder_crop_a
+    - placeholder_crop_b
+    - placeholder_crop_c
+  initial_last_crop:
+  initial_disease_pressure: 0.0
+  initial_soil_health_index: 0.0
+
+outputs:
+  run_dir: outputs/runs/experiment_01

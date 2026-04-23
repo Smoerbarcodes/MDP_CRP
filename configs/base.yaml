@@ -1,0 +1,31 @@
+project:
+  name: crp_mdp
+  description: Base configuration for the MDP research package.
+
+runtime:
+  random_seed: 123
+  log_level: INFO
+
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  outputs: outputs
+
+mdp:
+  horizon: 5
+  discount_factor: 1.0
+
+solver:
+  name: backward_induction
+
+simulation:
+  num_rollouts: 10
+
+model:
+  crops:
+    - placeholder_crop_a
+    - placeholder_crop_b
+  initial_last_crop:
+  initial_disease_pressure: 0.0
+  initial_soil_health_index: 0.0
+  notes: "Placeholder fields only; replace after scientific specification."

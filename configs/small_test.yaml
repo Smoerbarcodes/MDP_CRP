@@ -1,0 +1,24 @@
+project:
+  name: crp_mdp_small_test
+
+runtime:
+  random_seed: 123
+  log_level: DEBUG
+
+mdp:
+  horizon: 2
+  discount_factor: 1.0
+
+solver:
+  name: backward_induction
+
+simulation:
+  num_rollouts: 2
+
+model:
+  crops:
+    - placeholder_crop_a
+    - placeholder_crop_b
+  initial_last_crop:
+  initial_disease_pressure: 0.0
+  initial_soil_health_index: 0.0
