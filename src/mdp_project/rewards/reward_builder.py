@@ -1,102 +1,142 @@
-"""Reward composition scaffold."""
+"""Stage objective construction for the crop-rotation MDP."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from mdp_project.core.actions import CropAction
+from mdp_project.core.actions import CropRotationAction
 from mdp_project.core.states import CropRotationState
 from mdp_project.core.types import Reward, TimeIndex
+from mdp_project.models.crop_rotation_params import CropRotationParameters
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
+class StageObjectives:
+    """Named farm-level objective components for one transition."""
+
+    gross_margin: float
+    environmental_input: float
+    high_pressure_count: float
+    nitrogen: float
+    fungicide: float
+
+    def as_dict(self) -> dict[str, float]:
+        """Return objective components keyed by stable names."""
+        return {
+            "gross_margin": self.gross_margin,
+            "environmental_input": self.environmental_input,
+            "high_pressure_count": self.high_pressure_count,
+            "nitrogen": self.nitrogen,
+            "fungicide": self.fungicide,
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class RewardBuilder:
-    """Compose one-period rewards from named placeholder components.
+    """Build objective vectors from state, action, and realised next state."""
 
-    The current methods return zero-valued placeholders. They exist to make the
-    later scientific reward decomposition explicit without inventing formulas.
-    """
+    parameters: CropRotationParameters
+    high_pressure_level: int = 2
 
-    include_profit: bool = True
-    include_disease_penalty: bool = True
-    include_soil_penalty: bool = True
+    # TODO: Add a committed-market objective builder here if the contract
+    # variant is activated; it should reuse the same transition kernel and
+    # replace/add stage objectives for target-supply deviation penalties.
 
     def total_reward(
         self,
         state: CropRotationState,
-        action: CropAction,
+        action: CropRotationAction,
         next_state: CropRotationState,
         time: TimeIndex,
     ) -> Reward:
-        """Return the sum of active reward components."""
-        components = self.component_rewards(state, action, next_state, time)
-        return sum(components.values())
+        """Return a default scalar reward for single-objective use.
+
+        The crop model itself keeps all objective components explicit. This
+        default exposes expected gross margin so existing scalar solvers can be
+        run directly; multi-objective analysis should use scalarization specs.
+        """
+        return self.objective_vector(state, action, next_state, time).gross_margin
 
     def component_rewards(
         self,
         state: CropRotationState,
-        action: CropAction,
+        action: CropRotationAction,
         next_state: CropRotationState,
         time: TimeIndex,
     ) -> dict[str, Reward]:
-        """Return named reward components for diagnostics."""
-        components: dict[str, Reward] = {}
-        if self.include_profit:
-            components["profit"] = self.profit_term(state, action, next_state, time)
-        if self.include_disease_penalty:
-            components["disease_penalty"] = self.disease_penalty(
-                state,
-                action,
-                next_state,
-                time,
+        """Return named stage objective components."""
+        return self.objective_vector(state, action, next_state, time).as_dict()
+
+    def objective_vector(
+        self,
+        state: CropRotationState,
+        action: CropRotationAction,
+        next_state: CropRotationState,
+        time: TimeIndex,
+    ) -> StageObjectives:
+        """Compute farm-level gross margin, inputs, and high-pressure count."""
+        del time
+        self._validate_state_action_next_state(state, action, next_state)
+
+        gross_margin = 0.0
+        nitrogen = 0.0
+        fungicide = 0.0
+        high_pressure_count = 0.0
+
+        for field_index, (field, crop, realised_field) in enumerate(
+            zip(state.fields, action.crops, next_state.fields, strict=True)
+        ):
+            field_parameters = self.parameters.structural.field_parameters[field_index]
+            production = self.parameters.production
+
+            expected_yield = (
+                field_parameters.area
+                * production.baseline_yield[crop]
+                * field_parameters.efficiency
+                * production.rotation_response[crop][field.z]
+                * production.health_factor[crop][realised_field.q]
+                * production.expected_yield_shock
             )
-        if self.include_soil_penalty:
-            components["soil_penalty"] = self.soil_penalty(
-                state,
-                action,
-                next_state,
-                time,
+            gross_margin += (
+                production.output_price[crop] * expected_yield
+                - field_parameters.area * production.variable_cost[crop]
             )
-        return components
 
-    def profit_term(
+            nitrogen += (
+                field_parameters.area
+                * production.nitrogen[crop]
+                * production.nitrogen_adjustment[crop][field.z]
+            )
+            fungicide += (
+                field_parameters.area
+                * production.fungicide[crop]
+                * production.fungicide_adjustment[crop][field.q]
+            )
+            if realised_field.q == self.high_pressure_level:
+                high_pressure_count += 1.0
+
+        environmental_input = 0.0
+        if self.parameters.production.combine_environmental_inputs:
+            environmental_input = (
+                self.parameters.production.omega_n * nitrogen
+                + self.parameters.production.omega_f * fungicide
+            )
+        return StageObjectives(
+            gross_margin=gross_margin,
+            environmental_input=environmental_input,
+            high_pressure_count=high_pressure_count,
+            nitrogen=nitrogen,
+            fungicide=fungicide,
+        )
+
+    def _validate_state_action_next_state(
         self,
         state: CropRotationState,
-        action: CropAction,
+        action: CropRotationAction,
         next_state: CropRotationState,
-        time: TimeIndex,
-    ) -> Reward:
-        """Placeholder economic return term.
-
-        TODO: Replace with calibrated gross margin, cost, and price logic.
-        """
-        del state, action, next_state, time
-        return 0.0
-
-    def disease_penalty(
-        self,
-        state: CropRotationState,
-        action: CropAction,
-        next_state: CropRotationState,
-        time: TimeIndex,
-    ) -> Reward:
-        """Placeholder disease-related penalty.
-
-        TODO: Replace with a scientifically specified disease damage function.
-        """
-        del state, action, next_state, time
-        return 0.0
-
-    def soil_penalty(
-        self,
-        state: CropRotationState,
-        action: CropAction,
-        next_state: CropRotationState,
-        time: TimeIndex,
-    ) -> Reward:
-        """Placeholder soil-related penalty or bonus.
-
-        TODO: Replace with a specified soil health or nutrient term.
-        """
-        del state, action, next_state, time
-        return 0.0
+    ) -> None:
+        num_fields = self.parameters.structural.num_fields
+        if state.num_fields != num_fields or next_state.num_fields != num_fields:
+            raise ValueError("State field count does not match model parameters.")
+        if len(action.crops) != num_fields:
+            raise ValueError("Action field count does not match model parameters.")

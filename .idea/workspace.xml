@@ -5,10 +5,33 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ae1bc5d4-4747-46b2-af12-74dfb231ee58" name="Changes" comment="Project and environment created">
-      <change beforePath="$PROJECT_DIR$/.idea/CRP_MDP.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/CRP_MDP.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/base.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/configs/base.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/experiment_01.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/configs/experiment_01.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/small_test.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/configs/small_test.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/run_main_experiment.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run_main_experiment.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/run_small_example.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run_small_example.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/core/actions.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/core/actions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/core/states.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/core/states.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/core/types.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/core/types.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/experiments/run_experiment.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/experiments/run_experiment.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/models/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/models/crop_rotation_mdp.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/models/crop_rotation_mdp.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/rewards/reward_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/rewards/reward_builder.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/simulation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/simulation/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/solvers/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/solvers/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/solvers/backward_induction.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/solvers/backward_induction.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/transitions/disease_dynamics.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/transitions/disease_dynamics.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/transitions/soil_dynamics.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/transitions/soil_dynamics.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/transitions/transition_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/transitions/transition_builder.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/mdp_project/utils/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/utils/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/utils/validation.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/utils/validation.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_crop_rotation_model.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_crop_rotation_model.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_rewards.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_rewards.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_solvers.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_solvers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_transitions.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_transitions.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,7 +48,7 @@
     <option name="inlineChatModeId" value="Ask" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="64" />
+    <option name="cachedIndexableFilesCount" value="67" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -59,6 +82,7 @@
   &quot;keyToString&quot;: {
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.run_small_example.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
@@ -89,7 +113,12 @@
       <option name="presentableId" value="Default" />
       <updated>1776930512660</updated>
       <workItem from="1776930513695" duration="480000" />
-      <workItem from="1776935600246" duration="8700000" />
+      <workItem from="1776935600246" duration="8722000" />
+      <workItem from="1777118346161" duration="4067000" />
+      <workItem from="1777271696391" duration="5179000" />
+      <workItem from="1777464158144" duration="5797000" />
+      <workItem from="1777966646163" duration="615000" />
+      <workItem from="1777979176213" duration="5168000" />
     </task>
     <task id="LOCAL-00001" summary="Project and environment created">
       <option name="closed" value="true" />
@@ -110,6 +139,7 @@
     <option name="LAST_COMMIT_MESSAGE" value="Project and environment created" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/CRP_MDP$run_small_example.coverage" NAME="run_small_example Coverage Results" MODIFIED="1777980353406" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
     <SUITE FILE_PATH="coverage/CRP_MDP$main.coverage" NAME="main Coverage Results" MODIFIED="1776930976938" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
   <component name="github-copilot-workspace">

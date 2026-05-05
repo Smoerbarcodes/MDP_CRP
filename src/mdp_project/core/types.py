@@ -18,6 +18,7 @@ Reward: TypeAlias = float
 Value: TypeAlias = float
 Probability: TypeAlias = float
 TimeIndex: TypeAlias = int
+ObjectiveVector: TypeAlias = Mapping[str, float]
 
 Transition: TypeAlias = tuple[StateT, Probability]
 TransitionList: TypeAlias = Sequence[Transition[StateT]]

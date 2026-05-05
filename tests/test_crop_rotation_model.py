@@ -1,35 +1,59 @@
-"""Tests for crop-rotation MDP scaffold construction."""
+"""Tests for the baseline crop-rotation model."""
 
 from __future__ import annotations
 
-from mdp_project.core.actions import CropAction
+from mdp_project.core.actions import CropRegime, CropRotationAction
 from mdp_project.core.states import CropRotationState
 from mdp_project.models.crop_rotation_mdp import CropRotationMDP
+from mdp_project.models.crop_rotation_params import baseline_crop_rotation_parameters
+from mdp_project.transitions.soil_dynamics import SoilDynamics
 from mdp_project.utils.validation import validate_transition_probabilities
 
 
-def test_crop_rotation_mdp_constructs_with_placeholder_crops() -> None:
-    mdp = CropRotationMDP(horizon=2, crops=("crop_a", "crop_b"))
+def test_admissible_actions_respect_z_bar_rule() -> None:
+    parameters = baseline_crop_rotation_parameters(num_fields=2, z_bar=0)
+    mdp = CropRotationMDP(horizon=2, parameters=parameters)
+    state = CropRotationState.from_tuples(((0, 0), (1, 0)))
 
-    assert mdp.horizon == 2
-    assert isinstance(mdp.initial_state(), CropRotationState)
+    actions = mdp.actions(state, time=0)
 
-
-def test_crop_rotation_mdp_actions_are_crop_actions() -> None:
-    mdp = CropRotationMDP(horizon=2, crops=("crop_a", "crop_b"))
-
-    actions = mdp.actions(mdp.initial_state(), time=0)
-
-    assert actions == (CropAction("crop_a"), CropAction("crop_b"))
+    assert actions == (
+        CropRotationAction((CropRegime.POTATO, CropRegime.WHEAT)),
+        CropRotationAction((CropRegime.WHEAT, CropRegime.WHEAT)),
+    )
 
 
-def test_crop_rotation_mdp_transition_and_reward_scaffold() -> None:
-    mdp = CropRotationMDP(horizon=2, crops=("crop_a",))
+def test_potato_intensity_update_matches_baseline_table() -> None:
+    parameters = baseline_crop_rotation_parameters(num_fields=1)
+    dynamics = SoilDynamics(parameters.structural)
+
+    expected = {
+        0: {CropRegime.WHEAT: 0, CropRegime.POTATO: 2},
+        1: {CropRegime.WHEAT: 0, CropRegime.POTATO: 3},
+        2: {CropRegime.WHEAT: 1, CropRegime.POTATO: 3},
+        3: {CropRegime.WHEAT: 2, CropRegime.POTATO: 3},
+    }
+    for z, crop_updates in expected.items():
+        for crop, next_z in crop_updates.items():
+            assert dynamics.next_intensity(z, crop) == next_z
+
+
+def test_crop_rotation_mdp_transition_probabilities_sum_to_one() -> None:
+    parameters = baseline_crop_rotation_parameters(num_fields=2)
+    mdp = CropRotationMDP(horizon=2, parameters=parameters)
     state = mdp.initial_state()
-    action = mdp.actions(state, time=0)[0]
+    action = CropRotationAction((CropRegime.POTATO, CropRegime.WHEAT))
 
     transitions = mdp.transition_probabilities(state, action, time=0)
-    validate_transition_probabilities(transitions)
-    reward = mdp.reward(state, action, transitions[0][0], time=0)
 
-    assert reward == 0.0
+    validate_transition_probabilities(transitions)
+
+
+def test_crop_rotation_states_are_reachable_from_initial_state() -> None:
+    parameters = baseline_crop_rotation_parameters(num_fields=2)
+    mdp = CropRotationMDP(horizon=2, parameters=parameters)
+
+    states = mdp.states()
+
+    assert mdp.initial_state() in states
+    assert len(states) > 1

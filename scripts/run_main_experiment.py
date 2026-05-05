@@ -1,4 +1,4 @@
-"""Command-line entry point for the main scaffold experiment."""
+"""Command-line entry point for the main configured experiment."""
 
 from __future__ import annotations
 
@@ -14,11 +14,12 @@ from mdp_project.experiments.run_experiment import run_experiment  # noqa: E402
 
 
 def main() -> None:
-    """Run the configured experiment scaffold."""
+    """Run the configured experiment."""
     summary = run_experiment(
         config_path=PROJECT_ROOT / "configs" / "experiment_01.yaml",
         base_config_path=PROJECT_ROOT / "configs" / "base.yaml",
     )
+    print("Main experiment completed.")
     print(summary)
 
 

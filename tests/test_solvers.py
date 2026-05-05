@@ -1,64 +1,75 @@
-"""Tests for solver scaffolding."""
+"""Tests for the milestone-one backward induction solver."""
 
 from __future__ import annotations
 
-from collections.abc import Sequence
-
-from mdp_project.core.actions import CropAction
-from mdp_project.core.states import GenericState
-from mdp_project.core.types import Reward, TimeIndex, TransitionList
-from mdp_project.models.finite_horizon_mdp import FiniteHorizonMDP
+from mdp_project.models.crop_rotation_mdp import CropRotationMDP
+from mdp_project.models.crop_rotation_params import baseline_crop_rotation_parameters
+from mdp_project.models.toy_mdp import ToyMDP
 from mdp_project.solvers.backward_induction import BackwardInductionSolver
+from mdp_project.solvers.multiobjective_backward_induction import (
+    MultiObjectiveBackwardInductionSolver,
+    WeightedSumScalarization,
+)
 
 
-class TinyMDP(FiniteHorizonMDP[GenericState, CropAction]):
-    """Tiny deterministic MDP with one rewarding action."""
+def test_backward_induction_returns_expected_structure() -> None:
+    mdp = ToyMDP(horizon=2, discount_factor=1.0)
 
-    def __init__(self) -> None:
-        super().__init__(horizon=1, discount_factor=1.0)
-        self.start = GenericState("start")
-        self.end = GenericState("end")
-        self.good = CropAction("good")
-        self.bad = CropAction("bad")
-
-    def initial_state(self) -> GenericState:
-        return self.start
-
-    def actions(self, state: GenericState, time: TimeIndex) -> Sequence[CropAction]:
-        if self.is_terminal(state, time):
-            return ()
-        return (self.good, self.bad)
-
-    def transition_probabilities(
-        self,
-        state: GenericState,
-        action: CropAction,
-        time: TimeIndex,
-    ) -> TransitionList[GenericState]:
-        del state, action, time
-        return ((self.end, 1.0),)
-
-    def reward(
-        self,
-        state: GenericState,
-        action: CropAction,
-        next_state: GenericState,
-        time: TimeIndex,
-    ) -> Reward:
-        del state, next_state, time
-        return 1.0 if action == self.good else 0.0
-
-
-def test_backward_induction_selects_best_action_on_tiny_mdp() -> None:
-    mdp = TinyMDP()
     result = BackwardInductionSolver().solve(mdp)
 
-    assert result.objective_value == 1.0
-    selected_action = result.policy.action(
+    assert result.objective_value == 2.0
+    assert result.runtime_seconds is not None
+    assert result.metadata["solver"] == "backward_induction"
+    assert result.metadata["num_states"] == 2
+    assert (0, mdp.initial_state()) in result.value_function
+
+
+def test_backward_induction_matches_hand_computed_toy_policy() -> None:
+    mdp = ToyMDP(horizon=2, discount_factor=1.0)
+
+    result = BackwardInductionSolver().solve(mdp)
+
+    initial_action = result.policy.action(
         mdp.initial_state(),
         0,
         mdp.actions(mdp.initial_state(), 0),
     )
+    goal_action = result.policy.action(mdp.goal, 1, mdp.actions(mdp.goal, 1))
 
-    assert selected_action == mdp.good
-    assert result.metadata["solver"] == "backward_induction"
+    assert initial_action == mdp.invest
+    assert goal_action == mdp.harvest
+    assert result.value_function[(1, mdp.goal)] == 3.0
+    assert result.value_function[(0, mdp.low)] == 2.0
+
+
+def test_backward_induction_runs_on_small_crop_rotation_instance() -> None:
+    parameters = baseline_crop_rotation_parameters(num_fields=2)
+    mdp = CropRotationMDP(horizon=2, parameters=parameters)
+
+    result = BackwardInductionSolver().solve(mdp)
+
+    assert result.objective_value is not None
+    assert result.metadata["num_states"] > 1
+    assert (0, mdp.initial_state()) in result.value_function
+
+
+def test_multiobjective_solver_runs_multiple_scalarizations() -> None:
+    parameters = baseline_crop_rotation_parameters(num_fields=2)
+    mdp = CropRotationMDP(horizon=2, parameters=parameters)
+    scalarizations = (
+        WeightedSumScalarization("profit", {"gross_margin": 1.0}),
+        WeightedSumScalarization(
+            "balanced",
+            {
+                "gross_margin": 1.0,
+                "environmental_input": -1.0,
+                "high_pressure_count": -100.0,
+            },
+        ),
+    )
+
+    result = MultiObjectiveBackwardInductionSolver(scalarizations).solve(mdp)
+
+    assert set(result.results) == {"profit", "balanced"}
+    assert result.results["profit"].objective_value is not None
+    assert result.results["balanced"].objective_value is not None

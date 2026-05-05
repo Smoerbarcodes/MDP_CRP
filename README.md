@@ -1,25 +1,33 @@
 # CRP MDP
 
-Research codebase for a finite-horizon Markov Decision Process project on crop
-rotation planning.
+Research codebase for a finite-horizon Markov Decision Process project on
+potato crop-rotation planning.
 
-The package uses a `src/` layout and separates MDP model definitions from
-solvers, simulation, experiments, and plotting. This first milestone provides a
-high-quality scaffold only: interfaces, signatures, docstrings, tests, and
-explicit TODO markers for the scientific model details.
+The current baseline implements the stylised model from Sections 3 and 4 of the
+paper draft:
+
+- farm state `((z^1, q^1), ..., (z^M, q^M))`
+- crop-regime actions `P` potato and `W` wheat for each field
+- state-dependent admissibility: potato is feasible only when `z <= z_bar`
+- deterministic potato-intensity update using `Gamma(alpha_z z + eta_z 1{k=P})`
+- two-stage health-pressure transition with local carryover and spatial pressure
+- stage objective components for gross margin, environmental input, nitrogen,
+  fungicide, and high-pressure field-year counts
+- exact finite-horizon backward induction
+- multi-objective weighted-sum meta-solver that repeatedly runs backward
+  induction under different scalarizations
 
 ## Structure
 
-- `src/mdp_project/core/`: state, action, policy, and shared type definitions
-- `src/mdp_project/models/`: abstract MDP interfaces and crop-rotation scaffold
-- `src/mdp_project/solvers/`: solver interfaces and backward induction scaffold
-- `src/mdp_project/simulation/`: rollout and policy evaluation utilities
-- `src/mdp_project/rewards/`: reward composition placeholders
-- `src/mdp_project/transitions/`: transition composition placeholders
+- `src/mdp_project/core/`: immutable state, action, policy, and type definitions
+- `src/mdp_project/models/`: finite-horizon interfaces, toy MDP, crop MDP, parameters
+- `src/mdp_project/transitions/`: intensity and health-pressure transition logic
+- `src/mdp_project/rewards/`: stage objective-vector construction
+- `src/mdp_project/solvers/`: backward induction and multi-objective meta-solver
+- `src/mdp_project/simulation/`: rollout and simulation-based evaluation
 - `src/mdp_project/experiments/`: config-driven experiment runner
-- `src/mdp_project/visualization/`: plotting placeholders
-- `configs/`: YAML configurations for small and main runs
-- `tests/`: unit tests for scaffold behavior
+- `configs/`: baseline and small test YAML configurations
+- `tests/`: transition, reward, solver, and crop-model tests
 
 ## Setup
 
@@ -29,22 +37,57 @@ python -m venv .venv
 python -m pip install -e ".[dev]"
 ```
 
-## Run
+## Run The Baseline Experiment
+
+```powershell
+python scripts/run_main_experiment.py
+```
+
+The default `configs/experiment_01.yaml` inherits `configs/base.yaml`, builds
+the four-field, five-year baseline crop-rotation MDP, and solves it once per
+configured scalarization.
+
+## Scalarizations
+
+Weighted sums are configured in YAML:
+
+```yaml
+scalarizations:
+  - name: profit_environment_health
+    weights:
+      gross_margin: 1.0
+      environmental_input: -1.0
+      high_pressure_count: -250.0
+```
+
+The crop model always constructs the full objective vector first. Weights and
+component discounts live in scalarization specs, so sensitivity analysis can
+change trade-offs without editing transition or reward code.
+
+## Run The Toy Smoke Test
 
 ```powershell
 python scripts/run_small_example.py
-python scripts/run_main_experiment.py
+```
+
+This still runs the tiny toy MDP, which is useful for checking the generic
+solver and simulation path.
+
+## Run Tests
+
+```powershell
 python -m pytest
 ```
 
-## Milestone 1 Includes
+## Sensitivity Analysis Entry Points
 
-- Base MDP and finite-horizon MDP interfaces
-- Crop-rotation MDP scaffold with placeholder transition and reward builders
-- Backward induction control flow for enumerable finite-horizon MDPs
-- Rollout and repeated policy-evaluation scaffolds
-- YAML config loading, logging, random seed, and validation utilities
-- Tests that check structure and placeholder behavior
+- intensity and admissibility: `configs/base.yaml` under `transition` and `model`
+- local carryover probabilities: `crop_rotation_params.py`
+- spatial thresholds and infection matrix: `crop_rotation_params.py` or config
+- gross margin and input burdens: `rewards/reward_builder.py`
+- baseline yields, prices, costs, and multipliers: `crop_rotation_params.py`
+- objective selection and weights: YAML `scalarizations`
 
-No real crop biology, agricultural parameterization, transition dynamics, or
-calibrated reward formulas are implemented yet.
+The committed-market problem in the paper is not implemented yet. It should
+attach as a new reward/objective builder using the same state and transition
+kernel.

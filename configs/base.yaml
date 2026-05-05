@@ -1,9 +1,15 @@
 project:
   name: crp_mdp
-  description: Base configuration for the MDP research package.
+  description: Base configuration for the finite-horizon MDP research package.
+
+model_name: crop_rotation_mdp
+horizon: 5
+discount_factor: 1.0
+seed: 123
+solver_name: backward_induction
+n_simulations: 5
 
 runtime:
-  random_seed: 123
   log_level: INFO
 
 paths:
@@ -11,21 +17,36 @@ paths:
   data_processed: data/processed
   outputs: outputs
 
-mdp:
-  horizon: 5
-  discount_factor: 1.0
-
-solver:
-  name: backward_induction
-
-simulation:
-  num_rollouts: 10
-
 model:
-  crops:
-    - placeholder_crop_a
-    - placeholder_crop_b
-  initial_last_crop:
-  initial_disease_pressure: 0.0
-  initial_soil_health_index: 0.0
-  notes: "Placeholder fields only; replace after scientific specification."
+  num_fields: 4
+  z_bar: 0
+  initial_state:
+    - [0, 0]
+    - [0, 0]
+    - [0, 0]
+    - [0, 0]
+
+transition:
+  alpha_z: 0.65
+  eta_z: 2.0
+  delta_1: 0.25
+  delta_2: 1.0
+
+reward:
+  combine_environmental_inputs: true
+
+scalarizations:
+  - name: profit_only
+    weights:
+      gross_margin: 1.0
+    component_discounts:
+      gross_margin: 1.0
+  - name: profit_environment_health
+    weights:
+      gross_margin: 1.0
+      environmental_input: -1.0
+      high_pressure_count: -250.0
+    component_discounts:
+      gross_margin: 1.0
+      environmental_input: 1.0
+      high_pressure_count: 1.0
