@@ -2,7 +2,7 @@ project:
   name: baseline_open_market
 
 model_name: crop_rotation_mdp
-horizon: 5
+horizon: 9
 discount_factor: 1.0
 seed: 2026
 n_simulations: 10

@@ -91,3 +91,85 @@ python -m pytest
 The committed-market problem in the paper is not implemented yet. It should
 attach as a new reward/objective builder using the same state and transition
 kernel.
+
+## Policy Analysis Workflow
+
+Optimization and analysis are separated into five explicit configuration types.
+Single-policy evaluation and multi-policy comparison construct or load fixed
+policies and do not rerun backward induction. The only workflow scripts that
+call backward induction are `solve_policy` and `approximate_pareto_frontier`.
+
+1. Define or edit a model configuration:
+
+```text
+configs/models/base_model.yaml
+```
+
+Model configs define the concrete MDP instance: horizon, discount factor,
+initial state, configurable transition/reward settings, available objectives,
+default evaluation objectives, and crop identifiers.
+
+2. Solve and save one optimized policy:
+
+```powershell
+python -m mdp_project.scripts.solve_policy --config configs/solve/solve_policy_example.yaml
+```
+
+The artifact is written to `outputs/solved_policies/<policy_run_name>/` with
+`policy.pkl`, optional `value_function.pkl`, `metadata.json`, and
+`config_snapshot.yaml`. Metadata includes the model-config path and SHA-256
+hash, solve-config snapshot, solver name, scalarization weights, objective
+order, horizon, discount factor, and artifact timestamp.
+
+3. Evaluate one configured policy:
+
+```powershell
+python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_policy_example.yaml
+```
+
+Outputs are written to `outputs/evaluations/<evaluation_run_name>/`. The policy
+can be a saved artifact, a fixed rotation, or the optional myopic policy. The
+evaluation objectives are independent from the optimization objectives used to
+create a saved artifact.
+
+4. Compare multiple policies on one model:
+
+```powershell
+python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_example.yaml
+```
+
+Outputs are written to `outputs/comparisons/<comparison_run_name>/`. Policy
+specifications use the same format as single-policy evaluation, so saved
+artifacts and fixed rotations can be mixed freely.
+
+5. Approximate the Pareto frontier by solving multiple scalarizations:
+
+```powershell
+python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental.yaml
+```
+
+Pareto tables, plots, and one saved policy artifact per scalarization are
+written to `outputs/pareto/<pareto_run_name>/`.
+
+Policy specs are extensible. A saved policy uses:
+
+```yaml
+policy:
+  type: saved_artifact
+  path: outputs/solved_policies/my_policy
+```
+
+A fixed rotation uses:
+
+```yaml
+policy:
+  type: fixed_rotation
+  potato_crop: P
+  wheat_crop: W
+  break_years: 2
+```
+
+When loading a saved artifact, the evaluator compares the artifact's stored
+model-config hash with the requested model config and warns if they differ.
+State/action incompatibilities fail during policy evaluation with a clear
+infeasible-action error.

@@ -4,34 +4,14 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ae1bc5d4-4747-46b2-af12-74dfb231ee58" name="Changes" comment="Project and environment created">
+    <list default="true" id="ae1bc5d4-4747-46b2-af12-74dfb231ee58" name="Changes" comment="Project and environment created&#10;&#10;The baseline model is implemented">
+      <change afterPath="$PROJECT_DIR$/configs/pareto/pareto_frontier_profit_environmental.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/test_benchmark_policies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/configs/base.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/configs/base.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/configs/experiment_01.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/configs/experiment_01.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/configs/small_test.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/configs/small_test.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/run_main_experiment.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run_main_experiment.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/run_small_example.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run_small_example.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/core/actions.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/core/actions.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/core/states.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/core/states.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/core/types.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/core/types.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/experiments/run_experiment.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/experiments/run_experiment.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/models/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/models/crop_rotation_mdp.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/models/crop_rotation_mdp.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/rewards/reward_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/rewards/reward_builder.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/simulation/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/simulation/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/solvers/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/solvers/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/solvers/backward_induction.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/solvers/backward_induction.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/transitions/disease_dynamics.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/transitions/disease_dynamics.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/transitions/soil_dynamics.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/transitions/soil_dynamics.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/transitions/transition_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/transitions/transition_builder.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/utils/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/utils/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/utils/validation.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/utils/validation.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_crop_rotation_model.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_crop_rotation_model.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_rewards.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_rewards.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_solvers.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_solvers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_transitions.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_transitions.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,7 +28,7 @@
     <option name="inlineChatModeId" value="Ask" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="67" />
+    <option name="cachedIndexableFilesCount" value="427" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -82,21 +62,179 @@
   &quot;keyToString&quot;: {
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python -m mdp_project.scripts.analyze_policy --config configs/analyze_policy.yaml.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_example.yaml.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental.yaml.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental_example.yaml.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_proft_environmental_example.yaml.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_example.yaml.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python -m mdp_project.scripts.compare_policy_to_benchmarks --config configs/compare_policy_to_benchmarks_example.yaml.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_policy_example.yaml.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python -m mdp_project.scripts.solve_policy --config configs/solve/solve_policy_example.yaml.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python -m mdp_project.scripts.solve_policy --config configs/solve_policy_example1.yaml.executor&quot;: &quot;Run&quot;,
+    &quot;Python.run_main_experiment.executor&quot;: &quot;Run&quot;,
     &quot;Python.run_small_example.executor&quot;: &quot;Run&quot;,
+    &quot;Python.solve_policy.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/au680709/OneDrive - Aarhus universitet/PhD/CRP/CRP_MDP/configs/pareto&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\au680709\OneDrive - Aarhus universitet\PhD\CRP\CRP_MDP\configs\pareto" />
+      <recent name="C:\Users\au680709\OneDrive - Aarhus universitet\PhD\CRP\CRP_MDP\configs" />
+      <recent name="C:\Users\au680709\OneDrive - Aarhus universitet\PhD\CRP\CRP_MDP\src\mdp_project\scripts" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental.yaml">
+    <configuration name="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_example.yaml" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="CRP_MDP" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="mdp_project.scripts.approximate_pareto_frontier" />
+      <option name="PARAMETERS" value="--config configs/pareto/pareto_frontier_example.yaml" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="true" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental_example.yaml" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="CRP_MDP" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="mdp_project.scripts.approximate_pareto_frontier" />
+      <option name="PARAMETERS" value="--config configs/pareto/pareto_frontier_profit_environmental_example.yaml" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="true" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental.yaml" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="CRP_MDP" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="mdp_project.scripts.approximate_pareto_frontier" />
+      <option name="PARAMETERS" value="--config configs/pareto/pareto_frontier_profit_environmental.yaml" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="true" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_proft_environmental_example.yaml" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="CRP_MDP" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="mdp_project.scripts.approximate_pareto_frontier" />
+      <option name="PARAMETERS" value="--config configs/pareto/pareto_frontier_proft_environmental_example.yaml" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="true" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_policy_example.yaml" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="CRP_MDP" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="mdp_project.scripts.evaluate_policy" />
+      <option name="PARAMETERS" value="--config configs/evaluate/evaluate_policy_example.yaml" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="true" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental.yaml" />
+        <item itemvalue="Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental_example.yaml" />
+        <item itemvalue="Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental_example.yaml" />
+        <item itemvalue="Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_proft_environmental_example.yaml" />
+        <item itemvalue="Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_example.yaml" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -118,7 +256,17 @@
       <workItem from="1777271696391" duration="5179000" />
       <workItem from="1777464158144" duration="5797000" />
       <workItem from="1777966646163" duration="615000" />
-      <workItem from="1777979176213" duration="5168000" />
+      <workItem from="1777979176213" duration="5699000" />
+      <workItem from="1779092898066" duration="3661000" />
+      <workItem from="1779100318668" duration="2237000" />
+      <workItem from="1779177397184" duration="5788000" />
+      <workItem from="1779191893599" duration="1794000" />
+      <workItem from="1779344966215" duration="23310000" />
+      <workItem from="1779437212659" duration="5364000" />
+      <workItem from="1779447262932" duration="3671000" />
+      <workItem from="1779699149535" duration="7491000" />
+      <workItem from="1779711764500" duration="6852000" />
+      <workItem from="1779779699636" duration="693000" />
     </task>
     <task id="LOCAL-00001" summary="Project and environment created">
       <option name="closed" value="true" />
@@ -128,7 +276,15 @@
       <option name="project" value="LOCAL" />
       <updated>1776930883733</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Project and environment created&#10;&#10;The baseline model is implemented">
+      <option name="closed" value="true" />
+      <created>1777984522936</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1777984522936</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -136,11 +292,24 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Project and environment created" />
-    <option name="LAST_COMMIT_MESSAGE" value="Project and environment created" />
+    <MESSAGE value="Project and environment created&#10;&#10;The baseline model is implemented" />
+    <option name="LAST_COMMIT_MESSAGE" value="Project and environment created&#10;&#10;The baseline model is implemented" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/CRP_MDP$run_small_example.coverage" NAME="run_small_example Coverage Results" MODIFIED="1777980353406" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_solve_policy___config_configs_solve_solve_policy_example_yaml.coverage" NAME="python -m mdp_project.scripts.solve_policy --config configs/solve/solve_policy_example.yaml Coverage Results" MODIFIED="1779448295138" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_evaluate_policy___config_configs_evaluate_evaluate_policy_example_yaml.coverage" NAME="python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_policy_example.yaml Coverage Results" MODIFIED="1779713254105" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_approximate_pareto_frontier___config_configs_pareto_pareto_frontier_example_yaml.coverage" NAME="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_example.yaml Coverage Results" MODIFIED="1779715121248" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_approximate_pareto_frontier___config_configs_pareto_pareto_frontier_profit_environmental_example_yaml.coverage" NAME="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental_example.yaml Coverage Results" MODIFIED="1779716953321" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_analyze_policy___config_configs_analyze_policy_yaml.coverage" NAME="python -m mdp_project.scripts.analyze_policy --config configs/analyze_policy.yaml Coverage Results" MODIFIED="1779362756314" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_approximate_pareto_frontier___config_configs_pareto_pareto_frontier_profit_environmental_yaml.coverage" NAME="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental.yaml Coverage Results" MODIFIED="1779716971358" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/CRP_MDP$main.coverage" NAME="main Coverage Results" MODIFIED="1776930976938" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$run_small_example.coverage" NAME="run_small_example Coverage Results" MODIFIED="1777980353406" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$solve_policy.coverage" NAME="solve_policy Coverage Results" MODIFIED="1779192171904" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/mdp_project/scripts" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_approximate_pareto_frontier___config_configs_pareto_pareto_frontier_proft_environmental_example_yaml.coverage" NAME="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_proft_environmental_example.yaml Coverage Results" MODIFIED="1779716820891" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$run_main_experiment.coverage" NAME="run_main_experiment Coverage Results" MODIFIED="1779093918942" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_compare_policies___config_configs_compare_compare_policies_example_yaml.coverage" NAME="python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_example.yaml Coverage Results" MODIFIED="1779713719597" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_compare_policy_to_benchmarks___config_configs_compare_policy_to_benchmarks_example_yaml.coverage" NAME="python -m mdp_project.scripts.compare_policy_to_benchmarks --config configs/compare_policy_to_benchmarks_example.yaml Coverage Results" MODIFIED="1779364381688" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_solve_policy___config_configs_solve_policy_example1_yaml.coverage" NAME="python -m mdp_project.scripts.solve_policy --config configs/solve_policy_example1.yaml Coverage Results" MODIFIED="1779361986799" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

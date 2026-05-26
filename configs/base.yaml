@@ -3,7 +3,7 @@ project:
   description: Base configuration for the finite-horizon MDP research package.
 
 model_name: crop_rotation_mdp
-horizon: 5
+horizon: 9
 discount_factor: 1.0
 seed: 123
 solver_name: backward_induction

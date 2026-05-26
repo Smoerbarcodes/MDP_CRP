@@ -1,0 +1,38 @@
+model_config_path: ../models/base_model.yaml
+
+pareto:
+  pareto_run_name: baseline_pareto_example
+  output_dir: outputs/pareto
+  solver_name: backward_induction
+  random_seed: 2026
+  save_policy_artifacts: false
+  save_value_function: false
+  save_q_values: false
+  scalarizations:
+    mode: explicit
+    objective_names:
+      - gross_margin
+      - environmental_input
+    weights:
+      - name: profit_only
+        values: [ 1.0, 0.0 ]
+      - name: environmental_input_only
+        values: [ 0.0, 1.0 ]
+      - name: profit_environment_1
+        values: [ 0.25, -0.75 ]
+      - name: profit_environment_2
+        values: [ 0.5, -0.5 ]
+      - name: profit_environment_3
+        values: [ 0.75, -0.25 ]
+  evaluation_objectives:
+    - gross_margin
+    - environmental_input
+  objective_directions:
+    gross_margin: maximize
+    environmental_input: minimize
+  pareto_plots:
+    objective_pairs:
+      - [gross_margin, environmental_input]
+  policy_regime:
+    balanced_tolerance: 0.15
+    dominance_ratio: 1.5

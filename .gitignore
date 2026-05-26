@@ -24,6 +24,15 @@ outputs/logs/*
 outputs/figures/*
 outputs/tables/*
 outputs/runs/*
+outputs/analysis/*
+outputs/solved_policies/*
+outputs/policy_analysis/*
+outputs/benchmark_comparisons/*
+outputs/pareto/*
+outputs/evaluations/*
+outputs/comparisons/*
+outputs/policy_comparisons/*
+pytest-cache-files-analysis-smoke/*
 
 # Keep directory placeholders if added later
 !.gitkeep
