@@ -1,7 +1,7 @@
 model_config_path: ../models/base_model.yaml
 
 pareto:
-  pareto_run_name: baseline_pareto_example
+  pareto_run_name: profit_environmental_pareto_example
   output_dir: outputs/pareto
   solver_name: backward_induction
   random_seed: 2026
