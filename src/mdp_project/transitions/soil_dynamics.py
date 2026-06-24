@@ -25,13 +25,12 @@ class SoilDynamics:
         return self.gamma(continuous_index)
 
     def gamma(self, value: float) -> int:
-        """Discretise the continuous intensity index onto ``{0, 1, 2, 3}``."""
-        thresholds = self.parameters.gamma_thresholds
-        levels = self.parameters.z_levels
-        if value < thresholds[0]:
-            return levels[0]
-        if value < thresholds[1]:
-            return levels[1]
-        if value < thresholds[2]:
-            return levels[2]
-        return levels[3]
+        """Discretise the continuous intensity index onto configured levels."""
+        for level, threshold in zip(
+            self.parameters.z_levels[:-1],
+            self.parameters.gamma_thresholds,
+            strict=True,
+        ):
+            if value < threshold:
+                return level
+        return self.parameters.z_levels[-1]

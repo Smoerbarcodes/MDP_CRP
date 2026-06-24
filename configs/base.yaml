@@ -19,6 +19,8 @@ paths:
 
 model:
   num_fields: 4
+  z_levels: [0, 1, 2, 3]
+  gamma_thresholds: [0.75, 1.50, 2.25]
   z_bar: 0
   initial_state:
     - [0, 0]

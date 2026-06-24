@@ -11,6 +11,9 @@ from mdp_project.solvers.multiobjective_backward_induction import (
     WeightedSumScalarization,
 )
 
+Z_LEVELS = (0, 1, 2, 3)
+GAMMA_THRESHOLDS = (0.75, 1.50, 2.25)
+
 
 def test_backward_induction_returns_expected_structure() -> None:
     mdp = ToyMDP(horizon=2, discount_factor=1.0)
@@ -43,7 +46,11 @@ def test_backward_induction_matches_hand_computed_toy_policy() -> None:
 
 
 def test_backward_induction_runs_on_small_crop_rotation_instance() -> None:
-    parameters = baseline_crop_rotation_parameters(num_fields=2)
+    parameters = baseline_crop_rotation_parameters(
+        num_fields=2,
+        z_levels=Z_LEVELS,
+        gamma_thresholds=GAMMA_THRESHOLDS,
+    )
     mdp = CropRotationMDP(horizon=2, parameters=parameters)
 
     result = BackwardInductionSolver().solve(mdp)
@@ -54,7 +61,11 @@ def test_backward_induction_runs_on_small_crop_rotation_instance() -> None:
 
 
 def test_multiobjective_solver_runs_multiple_scalarizations() -> None:
-    parameters = baseline_crop_rotation_parameters(num_fields=2)
+    parameters = baseline_crop_rotation_parameters(
+        num_fields=2,
+        z_levels=Z_LEVELS,
+        gamma_thresholds=GAMMA_THRESHOLDS,
+    )
     mdp = CropRotationMDP(horizon=2, parameters=parameters)
     scalarizations = (
         WeightedSumScalarization("profit", {"gross_margin": 1.0}),

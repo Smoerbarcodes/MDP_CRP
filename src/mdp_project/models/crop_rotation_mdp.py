@@ -6,12 +6,9 @@ from collections.abc import Sequence
 from itertools import product
 
 from mdp_project.core.actions import CropRegime, CropRotationAction
-from mdp_project.core.states import CropRotationState
+from mdp_project.core.states import CropRotationState, FieldState
 from mdp_project.core.types import Reward, TimeIndex, TransitionList
-from mdp_project.models.crop_rotation_params import (
-    CropRotationParameters,
-    baseline_crop_rotation_parameters,
-)
+from mdp_project.models.crop_rotation_params import CropRotationParameters
 from mdp_project.models.finite_horizon_mdp import FiniteHorizonMDP
 from mdp_project.rewards.reward_builder import RewardBuilder, StageObjectives
 from mdp_project.transitions.transition_builder import TransitionBuilder
@@ -22,20 +19,20 @@ class CropRotationMDP(FiniteHorizonMDP[CropRotationState, CropRotationAction]):
 
     def __init__(
         self,
+        parameters: CropRotationParameters,
         horizon: int = 5,
         discount_factor: float = 1.0,
-        parameters: CropRotationParameters | None = None,
         transition_builder: TransitionBuilder | None = None,
         reward_builder: RewardBuilder | None = None,
     ) -> None:
         super().__init__(horizon=horizon, discount_factor=discount_factor)
-        self.parameters = parameters or baseline_crop_rotation_parameters()
+        self.parameters = parameters
         self.transition_builder = transition_builder or TransitionBuilder(
             self.parameters
         )
         self.reward_builder = reward_builder or RewardBuilder(self.parameters)
         self._transition_cache: dict[
-            tuple[CropRotationState, CropRotationAction, TimeIndex],
+            tuple[CropRotationState, CropRotationAction],
             TransitionList[CropRotationState],
         ] = {}
         self._reachable_states_cache: tuple[CropRotationState, ...] | None = None
@@ -73,7 +70,7 @@ class CropRotationMDP(FiniteHorizonMDP[CropRotationState, CropRotationAction]):
     ) -> TransitionList[CropRotationState]:
         """Return transition probabilities for the crop-rotation model."""
         self.validate_time_index(time)
-        key = (state, action, time)
+        key = (state, action)
         if key not in self._transition_cache:
             self._transition_cache[key] = self.transition_builder.build(
                 state=state,
@@ -117,6 +114,18 @@ class CropRotationMDP(FiniteHorizonMDP[CropRotationState, CropRotationAction]):
     def states(self) -> tuple[CropRotationState, ...]:
         """Enumerate states reachable from the configured initial condition."""
         if self._reachable_states_cache is None:
+            structural = self.parameters.structural
+            if structural.z_bar >= max(structural.z_levels):
+                local_states = tuple(
+                    FieldState(z=z, q=q)
+                    for z in structural.z_levels
+                    for q in structural.q_levels
+                )
+                self._reachable_states_cache = tuple(
+                    CropRotationState(tuple(fields))
+                    for fields in product(local_states, repeat=structural.num_fields)
+                )
+                return self._reachable_states_cache
             seen: set[CropRotationState] = {self.initial_state()}
             frontier: set[CropRotationState] = {self.initial_state()}
             for time in self.stages():
@@ -134,3 +143,20 @@ class CropRotationMDP(FiniteHorizonMDP[CropRotationState, CropRotationAction]):
                 frontier = next_frontier
             self._reachable_states_cache = tuple(seen)
         return self._reachable_states_cache
+
+    def states_by_time(self) -> dict[TimeIndex, tuple[CropRotationState, ...]]:
+        distributions: dict[TimeIndex, set[CropRotationState]] = {
+            0: {self.initial_state()}
+        }
+
+        for time in self.stages():
+            next_states: set[CropRotationState] = set()
+            for state in distributions[time]:
+                for action in self.actions(state, time):
+                    for next_state, _probability in self.transition_probabilities(
+                        state, action, time
+                    ):
+                        next_states.add(next_state)
+            distributions[time + 1] = next_states
+
+        return {time: tuple(states) for time, states in distributions.items()}

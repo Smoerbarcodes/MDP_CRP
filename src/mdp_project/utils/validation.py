@@ -26,8 +26,7 @@ def validate_transition_probabilities(
 
     if abs(total_probability - 1.0) > tolerance:
         raise ValueError(
-            "Transition probabilities must sum to one; "
-            f"got {total_probability:.12f}."
+            f"Transition probabilities must sum to one; got {total_probability:.12f}."
         )
 
 
@@ -45,6 +44,16 @@ def validate_crop_rotation_parameters(
     structural = parameters.structural
     health = parameters.health
 
+    if not structural.z_levels:
+        raise ValueError("z_levels must not be empty.")
+    if len(structural.z_levels) != len(structural.gamma_thresholds) + 1:
+        raise ValueError(
+            "z_levels must contain exactly one more value than gamma_thresholds."
+        )
+    if tuple(sorted(structural.z_levels)) != structural.z_levels:
+        raise ValueError("z_levels must be sorted.")
+    if tuple(sorted(structural.gamma_thresholds)) != structural.gamma_thresholds:
+        raise ValueError("gamma_thresholds must be sorted.")
     if len(structural.field_parameters) != structural.num_fields:
         raise ValueError("Field parameter count must match num_fields.")
     if len(health.infection_matrix) != structural.num_fields:

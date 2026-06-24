@@ -26,7 +26,7 @@ class StructuralParameters:
     q_levels: tuple[int, ...]
     alpha_z: float
     eta_z: float
-    gamma_thresholds: tuple[float, float, float]
+    gamma_thresholds: tuple[float, ...]
     z_bar: int
     field_parameters: tuple[FieldParameters, ...]
     initial_state: CropRotationState
@@ -65,8 +65,7 @@ class ProductionParameters:
     def expected_yield_shock(self) -> float:
         """Mean multiplicative yield shock."""
         return sum(
-            value * probability
-            for value, probability in self.yield_shock_distribution
+            value * probability for value, probability in self.yield_shock_distribution
         )
 
 
@@ -81,10 +80,12 @@ class CropRotationParameters:
 
 def baseline_crop_rotation_parameters(
     *,
-    num_fields: int = 4,
+    num_fields: int,
+    z_levels: tuple[int, ...],
+    gamma_thresholds: tuple[float, ...],
     alpha_z: float = 0.65,
     eta_z: float = 2.0,
-    z_bar: int = 0,
+    z_bar: int = 3,
     delta_1: float = 0.25,
     delta_2: float = 1.0,
     combine_environmental_inputs: bool = True,
@@ -93,7 +94,6 @@ def baseline_crop_rotation_parameters(
     if not 1 <= num_fields <= 4:
         raise ValueError("The baseline parameter tables support 1 to 4 fields.")
 
-    z_levels = (0, 1, 2, 3)
     q_levels = (0, 1, 2)
     field_parameters = (
         FieldParameters(area=2.0, efficiency=1.05),
@@ -135,7 +135,7 @@ def baseline_crop_rotation_parameters(
             CropRegime.WHEAT: 0.0,
         },
         rotation_response={
-            CropRegime.POTATO: {0: 1.00, 1: 0.95, 2: 0.87, 3: 0.78},
+            CropRegime.POTATO: {0: 1.00, 1: 0.9, 2: 0.75, 3: 0.6},
             CropRegime.WHEAT: {0: 1.00, 1: 1.00, 2: 1.00, 3: 1.00},
         },
         health_factor={
@@ -163,7 +163,7 @@ def baseline_crop_rotation_parameters(
             q_levels=q_levels,
             alpha_z=alpha_z,
             eta_z=eta_z,
-            gamma_thresholds=(0.75, 1.50, 2.25),
+            gamma_thresholds=gamma_thresholds,
             z_bar=z_bar,
             field_parameters=field_parameters,
             initial_state=initial_state,

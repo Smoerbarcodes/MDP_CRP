@@ -34,15 +34,29 @@ class BackwardInductionSolver(BaseSolver[StateT, ActionT], Generic[StateT, Actio
         enumeration with approximate, sampled, or problem-specific methods.
         """
         started_at = perf_counter()
-        states = self.states or self._enumerate_states(mdp)
+        states_by_time_method = getattr(mdp, "states_by_time", None)
+
+        if callable(states_by_time_method):
+            states_by_time = states_by_time_method()
+            states = tuple(
+                {
+                    state
+                    for states_at_time in states_by_time.values()
+                    for state in states_at_time
+                }
+            )
+        else:
+            states = self.states or self._enumerate_states(mdp)
+            states_by_time = {time: states for time in range(mdp.horizon + 1)}
 
         value_function: dict[tuple[TimeIndex, StateT], Value] = {
-            (mdp.horizon, state): 0.0 for state in states
+            (mdp.horizon, state): 0.0
+            for state in states_by_time.get(mdp.horizon, states)
         }
         policy_table: dict[tuple[TimeIndex, StateT], ActionT] = {}
 
         for time in mdp.backward_stages():
-            for state in states:
+            for state in states_by_time.get(time, ()):
                 if mdp.is_terminal(state, time):
                     value_function[(time, state)] = 0.0
                     continue

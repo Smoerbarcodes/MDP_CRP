@@ -9,9 +9,17 @@ from mdp_project.models.crop_rotation_params import baseline_crop_rotation_param
 from mdp_project.transitions.soil_dynamics import SoilDynamics
 from mdp_project.utils.validation import validate_transition_probabilities
 
+Z_LEVELS = (0, 1, 2, 3)
+GAMMA_THRESHOLDS = (0.75, 1.50, 2.25)
+
 
 def test_admissible_actions_respect_z_bar_rule() -> None:
-    parameters = baseline_crop_rotation_parameters(num_fields=2, z_bar=0)
+    parameters = baseline_crop_rotation_parameters(
+        num_fields=2,
+        z_levels=Z_LEVELS,
+        gamma_thresholds=GAMMA_THRESHOLDS,
+        z_bar=0,
+    )
     mdp = CropRotationMDP(horizon=2, parameters=parameters)
     state = CropRotationState.from_tuples(((0, 0), (1, 0)))
 
@@ -24,7 +32,11 @@ def test_admissible_actions_respect_z_bar_rule() -> None:
 
 
 def test_potato_intensity_update_matches_baseline_table() -> None:
-    parameters = baseline_crop_rotation_parameters(num_fields=1)
+    parameters = baseline_crop_rotation_parameters(
+        num_fields=1,
+        z_levels=Z_LEVELS,
+        gamma_thresholds=GAMMA_THRESHOLDS,
+    )
     dynamics = SoilDynamics(parameters.structural)
 
     expected = {
@@ -39,7 +51,11 @@ def test_potato_intensity_update_matches_baseline_table() -> None:
 
 
 def test_crop_rotation_mdp_transition_probabilities_sum_to_one() -> None:
-    parameters = baseline_crop_rotation_parameters(num_fields=2)
+    parameters = baseline_crop_rotation_parameters(
+        num_fields=2,
+        z_levels=Z_LEVELS,
+        gamma_thresholds=GAMMA_THRESHOLDS,
+    )
     mdp = CropRotationMDP(horizon=2, parameters=parameters)
     state = mdp.initial_state()
     action = CropRotationAction((CropRegime.POTATO, CropRegime.WHEAT))
@@ -50,7 +66,11 @@ def test_crop_rotation_mdp_transition_probabilities_sum_to_one() -> None:
 
 
 def test_crop_rotation_states_are_reachable_from_initial_state() -> None:
-    parameters = baseline_crop_rotation_parameters(num_fields=2)
+    parameters = baseline_crop_rotation_parameters(
+        num_fields=2,
+        z_levels=Z_LEVELS,
+        gamma_thresholds=GAMMA_THRESHOLDS,
+    )
     mdp = CropRotationMDP(horizon=2, parameters=parameters)
 
     states = mdp.states()

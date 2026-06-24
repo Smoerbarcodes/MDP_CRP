@@ -19,21 +19,47 @@ pareto:
         values: [ 1.0, 0.0 ]
       - name: environmental_input_only
         values: [ 0.0, -1.0 ]
-      - name: profit_environment_1_-16.5
-        values: [ 1.0, -16.5 ]
+      - name: profit_environment_1_-15.5
+        values: [ 1.0, -15.5 ]
+      - name: profit_environment_1_-16
+        values: [ 1.0, -16.0 ]
+      - name: profit_environment_1_-17
+        values: [ 1.0, -17.0 ]
       - name: profit_environment_1_-18
         values: [ 1.0, -18.0 ]
-      - name: profit_environment_1_-19.5
-        values: [ 1.0, -19.5 ]
   evaluation_objectives:
     - gross_margin
     - environmental_input
+    - high_pressure_count
   objective_directions:
     gross_margin: maximize
     environmental_input: minimize
+    high_pressure_count: minimize
   pareto_plots:
     objective_pairs:
       - [gross_margin, environmental_input]
+      - [gross_margin, high_pressure_count]
+      - [environmental_input, high_pressure_count]
+    plot_configured_policies: true
+    policies:
+      - name: fixed_rotation_2_break_year
+        type: fixed_rotation
+        potato_crop: P
+        wheat_crop: W
+        break_years: 2
+        start_with: potato
+      - name: fixed_rotation_3_break_years
+        type: fixed_rotation
+        potato_crop: P
+        wheat_crop: W
+        break_years: 3
+        start_with: potato
+      - name: fixed_rotation_4_break_years
+        type: fixed_rotation
+        potato_crop: P
+        wheat_crop: W
+        break_years: 4
+        start_with: potato
   policy_regime:
     balanced_tolerance: 0.15
     dominance_ratio: 1.5

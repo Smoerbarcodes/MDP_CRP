@@ -6,8 +6,8 @@ from itertools import product
 
 import pytest
 
-from mdp_project.analysis.benchmark_policies import FixedRotationPolicy
 from mdp_project.core.actions import CropRegime, CropRotationAction
+from mdp_project.policies.policy_factory import FixedRotationPolicy
 
 P = CropRegime.POTATO
 W = CropRegime.WHEAT

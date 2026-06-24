@@ -1,0 +1,49 @@
+model_config_path: ../models/base_model_no_restrictions.yaml
+
+compare:
+  comparison_run_name: policy_comparisons_to_fixed_no_restrictions
+  output_dir: outputs/comparisons
+  evaluation_objectives:
+    - gross_margin
+    - environmental_input
+    - high_pressure_count
+  evaluation:
+    method: exact
+    num_replications: 100
+    random_seed: 2026
+  heatmaps:
+    enabled: true
+    policy_names: []
+    time_steps: [0,5,8]
+    selected_fields: [2]
+    x_dimension: z
+    y_dimension: q
+    fixed_values: {}
+  reporting_scalarization:
+    name: profit_environment_health
+    weights:
+      gross_margin: 1.0
+      environmental_input: -15.0
+      high_pressure_count: -5000.0
+  policies:
+    - name: optimized_profit_environment_health_1_-15_-5k_no_restrictions
+      type: saved_artifact
+      path: outputs/solved_policies/profit_environment_health_1_-15_-5k_no_restrictions
+    - name: fixed_rotation_2_break_years
+      type: fixed_rotation
+      potato_crop: P
+      wheat_crop: W
+      break_years: 2
+      start_with: potato
+    - name: fixed_rotation_3_break_years
+      type: fixed_rotation
+      potato_crop: P
+      wheat_crop: W
+      break_years: 3
+      start_with: potato
+    - name: fixed_rotation_4_break_years
+      type: fixed_rotation
+      potato_crop: P
+      wheat_crop: W
+      break_years: 4
+      start_with: potato
