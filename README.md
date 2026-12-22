@@ -1,547 +1,100 @@
-# CRP MDP
+# Markov Decision Processes for Crop Rotation Problems
 
-Research codebase for a finite-horizon Markov Decision Process (MDP) for
-potato crop-rotation planning.
+This repository accompanies the paper *Markov Decision Processes for Crop Rotation Problems*. It implements a finite-horizon, multi-objective crop-rotation MDP, the four-field potato–wheat case study, and workflows for reproducing the paper and evaluating alternative policies.
 
-This README has three purposes:
+## Reproducing the paper
 
-1. introduce the baseline crop-rotation model;
-2. document the five-phase research workflow;
-3. maintain a development log of completed work and next priorities.
-
-The five-phase workflow described below is the source of truth for current
-development. Older experiment scripts are retained only as compatibility and
-smoke-test entry points.
-
-## Research Objective
-
-The project studies crop-rotation decisions across multiple fields when current
-crop choices affect future potato intensity, disease pressure, production, and
-environmental outcomes.
-
-The implementation separates:
-
-- the **model**, which defines states, actions, transitions, and objective
-  components;
-- the **solver**, which optimizes a scalarized finite-horizon objective;
-- the **policy artifact**, which stores a solved decision rule;
-- the **evaluation**, which measures any saved or fixed policy independently
-  of how it was created;
-- the **analysis**, which compares policies and approximates objective
-  trade-offs.
-
-This separation is important. Evaluation and comparison must not silently
-rerun optimization, and changing reporting objectives must not change a saved
-policy.
-
-## Baseline Model
-
-The current baseline implements the stylised crop-rotation model from Sections
-3 and 4 of the paper draft.
-
-### State
-
-The farm state is
-
-```text
-((z^1, q^1), ..., (z^M, q^M))
-```
-
-where, for each field:
-
-- `z` is the discretized potato-intensity state;
-- `q` is the health or disease-pressure state;
-- `M` is the configured number of fields.
-
-The baseline model configuration uses:
-
-- four fields;
-- potato-intensity levels `z = {0, 1, 2, 3}`;
-- disease-pressure levels `q = {0, 1, 2}`;
-- a nine-stage horizon;
-- discount factor `1.0`;
-- initial local state `(z, q) = (0, 0)` for every field.
-
-### Actions And Admissibility
-
-Each field receives one crop-regime action per stage:
-
-- `P`: potato;
-- `W`: wheat.
-
-Potato is admissible on a field only when:
-
-```text
-z <= z_bar
-```
-
-The action for the farm is the joint crop allocation across all fields.
-
-### Potato-Intensity Dynamics
-
-The continuous potato-intensity index is updated deterministically:
-
-```text
-alpha_z * z + eta_z * 1{crop = P}
-```
-
-It is then mapped to a configured discrete level by `Gamma`. The baseline
-configuration is:
-
-```yaml
-model:
-  num_fields: 4
-  z_levels: [0, 1, 2, 3]
-  gamma_thresholds: [0.75, 1.50, 2.25]
-
-transition:
-  alpha_z: 0.65
-  eta_z: 2.0
-```
-
-Field count and potato-intensity discretization are therefore changed through
-the model configuration, not by editing Python model code.
-
-### Disease-Pressure Dynamics
-
-Disease pressure follows a two-stage stochastic transition:
-
-1. local carryover based on the field's current state and crop;
-2. spatial pressure from the other fields through the infection matrix.
-
-The current probability tables, field characteristics, and infection matrix
-are defined in
-`src/mdp_project/models/crop_rotation_params.py`.
-
-### Objective Components
-
-The reward builder constructs the complete stage objective vector before any
-optimization weights are applied:
-
-- `gross_margin`;
-- `environmental_input`;
-- `high_pressure_count`;
-- `nitrogen`;
-- `fungicide`.
-
-Optimization uses weighted sums of selected components. Positive weights
-maximize a component; negative weights penalize it. Evaluation objectives are
-configured separately and may differ from the objectives used to optimize a
-saved policy.
-
-### Solution Method
-
-The baseline is solved exactly by finite-horizon backward induction.
-
-The current Pareto workflow is a weighted-sum approximation: it solves the MDP
-once for each configured scalarization and evaluates the resulting policies on
-a common objective set. It is not yet a dedicated Pareto-front algorithm.
-
-## Five-Phase Workflow
-
-The workflow uses one model configuration and four workflow configuration
-types. Only phases 2 and 5 call backward induction.
-
-### Phase 1: Configure The Model
-
-Start from:
-
-```text
-configs/models/base_model.yaml
-```
-
-The model configuration defines the concrete MDP instance:
-
-- horizon and discount factor;
-- field count;
-- intensity levels and discretization thresholds;
-- initial state and potato-admissibility threshold;
-- transition settings;
-- reward settings;
-- available and default evaluation objectives;
-- crop identifiers.
-
-Build and validate the model configuration with:
+Use **CPython 3.13.5**, the version recorded in the paper-run environment. From the repository root, create and activate a virtual environment. On Windows PowerShell, use:
 
 ```powershell
-python -m mdp_project.scripts.validate_config configs/models/base_model.yaml
-```
-
-Alternative model configurations should be separate files under
-`configs/models/`. This makes sensitivity cases reproducible and prevents
-baseline parameters from being overwritten.
-
-### Phase 2: Solve And Save A Policy
-
-Example configuration:
-
-```text
-configs/solve/solve_policy_example.yaml
-```
-
-Run:
-
-```powershell
-python -m mdp_project.scripts.solve_policy --config configs/solve/solve_policy_example.yaml
-```
-
-The solver:
-
-1. loads the referenced model configuration;
-2. constructs the MDP;
-3. applies the configured weighted-sum scalarization;
-4. solves by backward induction;
-5. saves the policy artifact.
-
-Artifacts are written to:
-
-```text
-outputs/solved_policies/<policy_run_name>/
-```
-
-An artifact can contain:
-
-- `policy.pkl`;
-- `value_function.pkl`;
-- `q_values.pkl` when requested;
-- `metadata.json`;
-- `config_snapshot.yaml`.
-
-Metadata records the model-config path and hash, solver, scalarization,
-objective order, horizon, discount factor, solve configuration, and creation
-time.
-
-### Phase 3: Evaluate One Policy
-
-Example configurations:
-
-```text
-configs/evaluate/evaluate_policy_example.yaml
-configs/evaluate/evaluate_fixed_rotation_example.yaml
-```
-
-Run:
-
-```powershell
-python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_policy_example.yaml
-```
-
-The evaluated policy may be:
-
-- a saved optimized artifact;
-- a fixed rotation;
-- a myopic scalarized policy.
-
-Evaluation can be exact, simulation-based, or both. It does not call backward
-induction for saved or fixed policies.
-
-Outputs are written to:
-
-```text
-outputs/evaluations/<evaluation_run_name>/
-```
-
-Current outputs include objective totals, objective values by time, state
-marginals, terminal-state distributions, trajectory summaries, rotation
-summaries, heatmaps, plots, and mechanism diagnostics when the required value
-function is available.
-
-### Phase 4: Compare Policies
-
-Example configuration:
-
-```text
-configs/compare/compare_policies_example.yaml
-```
-
-Run:
-
-```powershell
-python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_example.yaml
-```
-
-Saved artifacts and fixed rotations can be mixed in one comparison. Every
-policy is evaluated on the same model and objective set.
-
-Outputs are written to:
-
-```text
-outputs/comparisons/<comparison_run_name>/
-```
-
-The comparison workflow does not optimize policies. Its purpose is to compare
-already-defined decision rules consistently.
-
-### Phase 5: Approximate The Pareto Frontier
-
-Example configurations:
-
-```text
-configs/pareto/pareto_frontier_example.yaml
-configs/pareto/pareto_frontier_profit_environmental.yaml
-configs/pareto/pareto_frontier_profit_disease.yaml
-```
-
-Run:
-
-```powershell
-python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_example.yaml
-```
-
-For each configured scalarization, the workflow:
-
-1. solves the MDP by backward induction;
-2. saves or reuses the corresponding policy artifact;
-3. evaluates the policy on a common objective set;
-4. writes the approximate Pareto points and classifications;
-5. produces configured pairwise trade-off plots.
-
-Outputs are written to:
-
-```text
-outputs/pareto/<pareto_run_name>/
-```
-
-By default, policies created during the run are stored below:
-
-```text
-outputs/pareto/<pareto_run_name>/solved_policies/
-```
-
-## Policy Configuration
-
-A saved policy:
-
-```yaml
-policy:
-  name: profit_only
-  type: saved_artifact
-  path: outputs/solved_policies/profit_only
-```
-
-A fixed rotation:
-
-```yaml
-policy:
-  name: fixed_rotation_break_2
-  type: fixed_rotation
-  potato_crop: P
-  wheat_crop: W
-  break_years: 2
-```
-
-A myopic policy:
-
-```yaml
-policy:
-  name: myopic_example
-  type: myopic
-  scalarization:
-    type: weighted_sum
-    objectives: [gross_margin, environmental_input]
-    weights: [1.0, -1.0]
-```
-
-When a saved artifact is loaded, its stored model-config hash is compared with
-the requested model configuration. A mismatch produces a warning.
-State/action incompatibilities fail during evaluation rather than being
-silently repaired.
-
-## Project Structure
-
-- `configs/models/`: concrete MDP configurations;
-- `configs/solve/`: single-policy optimization configurations;
-- `configs/evaluate/`: single-policy evaluation configurations;
-- `configs/compare/`: multi-policy comparison configurations;
-- `configs/pareto/`: weighted-sum Pareto approximation configurations;
-- `src/mdp_project/core/`: states, actions, policies, and shared types;
-- `src/mdp_project/models/`: finite-horizon model interfaces and parameters;
-- `src/mdp_project/transitions/`: intensity and disease transition logic;
-- `src/mdp_project/rewards/`: stage objective construction;
-- `src/mdp_project/solvers/`: backward induction and scalarized MDP views;
-- `src/mdp_project/io/`: policy artifact serialization;
-- `src/mdp_project/policies/`: fixed, myopic, saved, and configured policies;
-- `src/mdp_project/analysis/`: policy evaluation, diagnostics, summaries, and plots;
-- `src/mdp_project/scripts/`: the five-phase command-line entry points;
-- `tests/`: model, transition, reward, solver, policy, and workflow tests;
-- `outputs/`: generated artifacts and analysis results.
-
-## Setup And Verification
-
-Create the environment and install the package:
-
-```powershell
-python -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
 ```
 
-Run all tests:
+On macOS or Linux, use:
 
-```powershell
-python -B -m pytest
+```sh
+python3.13 -m venv .venv
+source .venv/bin/activate
 ```
 
-Run lint checks:
+Install the package and run the canonical reproduction:
 
-```powershell
-python -m ruff check --no-cache src tests scripts
+```sh
+python -m pip install -e .
+python run_paper_workflow.py --verify
 ```
 
-Run the small generic solver smoke test:
+The workflow solves the policies, runs the sensitivity and restriction analyses, evaluates the risk profiles, and generates the figures, tables and policy bundles. Allow several hours for the full run. The original complete run took about eight hours on its workstation. Regenerated sections and their shared policies go to `Paper_outputs/reproduced/`. Detailed intermediate numerical outputs go to `Paper_outputs/reproduced/analysis/`. The `--verify` option checks the regenerated results against the bundled references.
 
-```powershell
-python -B scripts/run_small_example.py
+## Available workflows
+
+1. **Reproduce all paper outputs.** Run `python run_paper_workflow.py --verify`. The analysis settings are in `configs/paper/settings.yaml`. Outputs use the paper directories described above.
+2. **Reproduce selected paper outputs.** Run `python run_paper_components.py baseline fixed-rotations --verify`. Select any combination of `baseline`, `fixed-rotations`, `baseline-pareto`, `profitability`, `disease-sensitivity`, `potato-restrictions`, `nitrogen-limit`, and `risk-profile`. The runner automatically includes the baseline solve for the fixed rotations and the baseline frontier for disease sensitivity, potato restrictions, and the risk profile. The component `profitability` covers both crop profitability and crop response. Selected components write their results to the same paper directories as the full run.
+3. **Solve a single scalarisation.** Run `python -m mdp_project.scripts.solve_policy --config configs/solve.yaml`. Set `model_config_path`, `solve.solver_name`, and `solve.scalarization` in the YAML. The command prints the initial scalarised value and saves an artifact under `policies/generated/<policy_run_name>/`.
+4. **Evaluate a single policy.** Run `python -m mdp_project.scripts.evaluate_policy --config configs/evaluate.yaml`. The example evaluates the bundled gross-margin policy. To select another paper policy, use the `evaluation_path` in its figure or table's `*_policies.csv`, or in the section's `*_policy_registry.csv`. For a generated policy, use its artifact directory or policy pickle. Set the path in `evaluate.policy.path` or pass it with `--policy`. Set `model_config_path`, `evaluation_objectives`, and `evaluate.evaluation.method` to configure the evaluation. Use `exact`, `simulation`, or `both`. The results go to `outputs/evaluations/<evaluation_run_name>/`.
+5. **Compare policies.** Run `python -m mdp_project.scripts.compare_policies --config configs/compare.yaml`. The example compares a dynamic gross-margin policy with fixed rotations of one to four break years on the same model. Edit `compare.policies` to select saved artifacts or fixed rotations, and use `compare.evaluation` to set the shared evaluation method. The results go to `outputs/comparisons/<comparison_run_name>/`.
+
+Policy artifacts include Python pickles. Load artifacts from sources you trust and keep each pickle with its metadata and configuration snapshot.
+
+## Mathematical model
+
+The MDP allocates potato or wheat to each field each year over nine decision stages. Each field has a potato-intensity state and a potato-disease state. Potato intensity changes deterministically with crop choice. Disease evolves stochastically from local carryover and spatial interaction between fields. The main objectives are expected total gross margin and expected total nitrogen leaching. Weighted-sum scalarisation combines objectives for backward induction. The Pareto analysis varies those weights by dichotomic search. A dynamic policy can adapt to the current state and remaining horizon. Fixed-rotation benchmarks follow prescribed crop schedules and use the model's feasible-action fallback when needed. See the paper for the full formulation.
+
+## Configuration files
+
+| Location | Contents |
+| --- | --- |
+| `configs/models/baseline.yaml` | Paper baseline, including field count, initial states, intensity levels, transition settings, and available objectives |
+| `configs/models/potato_restrictions.yaml` and `nitrogen_limit.yaml` | Paper models for the potato-intensity restriction and the farm-level nitrogen input limit. The nitrogen-cap model inherits the baseline initial state. |
+| `configs/solve.yaml`, `evaluate.yaml`, and `compare.yaml` | Generic workflow examples |
+| `configs/paper/` | Paper baseline solve, scenario catalog, Pareto settings, comparison definitions, and plot settings |
+
+For an alternative farm, copy `configs/models/baseline.yaml` to `configs/models/alternative.yaml`, copy `configs/solve.yaml` to `configs/solve_alternative.yaml`, and set its `model_config_path` to `models/alternative.yaml`. Give the solve a distinct `policy_run_name` and run `python -m mdp_project.scripts.solve_policy --config configs/solve_alternative.yaml`. Apply the same pattern to the evaluation and comparison YAML files. Paths to models and policies can be absolute or relative to the YAML that references them.
+
+Use `model.field_areas` and `model.field_efficiencies` for farm dimensions and productivity, `model.z_bar` for the planting restriction, and `transition` for the intensity update, disease probabilities, and infection matrix. Under `reward.production`, crop-keyed tables accept `P` and `W` overrides for baseline yield, prices, variable costs, nitrogen and fungicide rates, leaching rates, and intensity or disease response factors. The `environmental_costs` table accepts nitrogen and fungicide cost overrides. The scenario catalog contains worked examples of model overrides. Scalarisation uses signed weights. Use a negative weight on nitrogen to penalise leaching in the maximisation problem.
+
+The paper's profitability and crop-response comparison uses policies optimised solely for gross margin in their respective scenarios. The comparison evaluates those policies on the common unrestricted baseline model.
+
+## Model inputs and provenance
+
+All numerical inputs for the paper case study are included. The workflow requires no external datasets. The baseline code supplies the stylised farm structure, agronomic and economic inputs, and disease-transition tables in `src/mdp_project/models/crop_rotation_params.py`. The repository records these values as case-study assumptions and contains no parameter-by-parameter empirical source or calibration record. The paper scenario catalog specifies the alternative disease probabilities, crop returns and crop responses. The nitrogen caps are analysis scenarios.
+
+## Risk profiles and reproducibility
+
+The risk profile reports the exact mean and standard deviation of the nine-year farm-level totals for gross margin and nitrogen leaching under each policy. The calculation conditions on the baseline initial state and uses the MDP's transition probabilities and rewards. The results are in `pareto_risk_profile.csv` and `pareto_risk_profile.tex`.
+
+With the same configuration and software versions, exact optimisations and evaluations should match to floating-point tolerance. Timing, metadata timestamps, paths and rendered pixels can vary by machine. The verification option checks the gross-margin optimum, fixed-rotation performance, Pareto point counts and coordinates, sensitivity and restriction results, and the exact risk profiles. Omit `--verify` for a paper run with changed settings.
+
+For simulations in the generic evaluation and comparison workflows, set `evaluation.random_seed` and `evaluation.num_replications` under the corresponding workflow section.
+
+## Output structure
+
+| Location | Contents |
+| --- | --- |
+| `Paper_outputs/<section>/` | Reference figures and tables, their `*_policies.csv` files, and a section policy registry |
+| `Paper_outputs/policies/` | Shared reference policy bundles |
+| `Paper_outputs/reproduced/` | Regenerated sections, policy bundles and detailed analysis results |
+| `policies/generated/` | Policies generated by the single-scalarisation workflow |
+| `outputs/` | General policy evaluation and comparison results |
+
+The paper sections are `baseline`, `pareto_frontier`, `sensitivity/disease`, `sensitivity/crop_characteristics`, `production_restrictions/potato_intensity`, `production_restrictions/nitrogen_limits`, and `risk_profiles`. Resolve the `evaluation_path` column from the root of that snapshot and pass the resulting directory as the policy artifact path for evaluation. See the [paper output guide](Paper_outputs/README.md) for the policy CSV schemas.
+
+Each shared bundle contains a reloadable `policy.pkl` and provenance in `metadata.json`. Its evaluation directories contain a model snapshot, exact objective totals and per-field metrics in `evaluation.json`, and joint state occupancy in `state_occupancy.csv.gz`. The latter contains every positive `Pr(S_t = s)` from the configured initial state, including the terminal stage. Planting counts use the action probabilities at decision stages. Intensity counts use the state at planting, and high-disease counts use the state after each season's transition.
+
+The policy SHA-256 identifies the action prescribed at each decision stage and structurally defined state. Evaluations use a separate model-context identifier so the same policy can link to several scenarios. Regenerated section indexes include evaluated Pareto trials as well as retained points. The existing reference figures and tables predate this archive, so their indexes cover the recovered policies. To promote reviewed outputs to the reference, copy their section files together with the shared policy and evaluation bundles listed by the index.
+
+## Installation and tests
+
+`pyproject.toml` records the tested runtime dependency versions. Install the test extra and run the lightweight suite with:
+
+```sh
+python -m pip install -e ".[test]"
+python -m pytest
 ```
 
-The older `scripts/run_main_experiment.py`, `configs/base.yaml`, and
-`configs/experiment_01.yaml` are compatibility entry points. New research runs
-should use the five-phase workflow.
+The test suite includes small MDP and workflow checks and re-evaluates the bundled baseline policy. Use the paper workflow with `--verify` for a complete numerical comparison.
 
-## Development Log
+## Citation and release
 
-### Completed By 2026-06-24
-
-- Implemented the finite-horizon crop-rotation MDP.
-- Implemented potato-intensity and disease-pressure transitions.
-- Implemented the gross-margin, environmental-input, nitrogen, fungicide, and
-  high-pressure objective components.
-- Implemented exact backward induction.
-- Implemented weighted-sum scalarization without embedding weights in the
-  model or reward logic.
-- Separated model configuration, optimization, evaluation, comparison, and
-  Pareto approximation into five explicit phases.
-- Added saving and loading of policy artifacts with configuration hashes and
-  readable metadata.
-- Added exact and simulation-based policy evaluation.
-- Added fixed-rotation and optional myopic benchmark policies.
-- Added policy comparisons, summaries, heatmaps, diagnostics, and Pareto plots.
-- Consolidated configuration loading and model construction.
-- Consolidated configured policy creation into one policy module.
-- Removed obsolete compatibility wrappers and duplicate helpers.
-- Moved field count, potato-intensity levels, and discretization thresholds
-  from hard-coded model implementation into model configuration.
-- Added an isolated smoke test covering all five workflow phases.
-- Verified the code with Ruff and 27 passing tests.
-
-## Next Work
-
-The items below are planned directions, not implemented features.
-
-### 1. Improve Computation Time
-
-Priority: high.
-
-Before changing algorithms, establish reproducible timing and memory
-benchmarks for representative horizons, field counts, and admissibility
-settings.
-
-Candidate improvements:
-
-- profile state enumeration, transition construction, reward evaluation, and
-  backward-induction loops separately;
-- measure the benefit and memory cost of transition and reward caches;
-- avoid constructing states that are unreachable at a given time;
-- reduce repeated objective-vector calculations across scalarizations;
-- reuse compatible value calculations and policy artifacts where mathematically
-  valid;
-- parallelize independent scalarization solves;
-- add benchmark tests that detect computational regressions.
-
-Any optimization must preserve transition probabilities, rewards, selected
-actions, and objective values on the existing regression cases.
-
-### 2. Improve Pareto-Front Generation
-
-Priority: high.
-
-The current method uses a manually specified weighted-sum grid. This can miss
-non-convex parts of a Pareto frontier and may spend many solves in regions that
-produce duplicate policies.
-
-Planned investigation:
-
-- normalize or scale objectives explicitly before generating weights;
-- detect and remove duplicate objective points and duplicate policies;
-- identify dominated points robustly;
-- adaptively refine scalarizations where neighboring solutions differ;
-- compare weighted sums with epsilon-constraint or other multi-objective
-  methods;
-- store solve provenance so a frontier can be resumed incrementally;
-- define convergence and coverage diagnostics for approximate frontiers.
-
-The model, solver, and evaluation interfaces should remain separate so new
-Pareto algorithms can orchestrate existing solves rather than rewriting model
-logic.
-
-### 3. Add Reproducible Sensitivity Analysis
-
-Priority: high.
-
-The first parameterization step is complete: field count, intensity levels,
-and intensity thresholds now live in model YAML.
-
-Next steps:
-
-- define named sensitivity scenarios as model configurations;
-- add configuration support for remaining scientific parameter tables where
-  variation is needed;
-- create a runner that varies one parameter or parameter group at a time;
-- record model-config hashes and parameter values with every result;
-- compare policy changes as well as objective changes;
-- add plots and tables for sensitivity ranges and scenario comparisons;
-- distinguish structural sensitivity, biological uncertainty, economic
-  uncertainty, and preference-weight sensitivity.
-
-Parameters should move to YAML only when there is a concrete sensitivity need.
-Large probability tables may remain typed Python data or move to dedicated
-data files if YAML becomes difficult to validate.
-
-### 4. Strengthen Scientific Validation
-
-Priority: medium.
-
-- add regression tests for selected baseline policies and objective values;
-- document units for all production and environmental parameters;
-- verify probability tables and economic assumptions against the paper draft;
-- add validation for configured levels against reward and transition table
-  domains;
-- document how `q` should be interpreted in reported health outcomes;
-- define baseline result tables that can be reproduced before each release.
-
-### 5. Extend The Research Model
-
-Priority: later.
-
-- implement the committed-market problem as a new reward/objective extension;
-- investigate additional crops or rotation actions;
-- consider uncertainty in prices, yields, and biological parameters;
-- support alternative initial states and heterogeneous field scenarios;
-- evaluate whether the current exact state representation remains practical as
-  the model grows.
-
-These extensions should reuse the existing state-transition-policy workflow
-unless the research question requires a different model.
-
-### 6. Retire Remaining Compatibility Code
-
-Priority: low.
-
-The old experiment runner is still useful as a toy smoke test and may be used
-by old notebooks. Remove it only after checking external notebooks and scripts
-for imports of:
-
-- `mdp_project.experiments.run_experiment`;
-- `scripts/run_main_experiment.py`;
-- `configs/base.yaml`;
-- `configs/experiment_01.yaml`.
-
-## Maintaining This README
-
-When a substantial feature or structural change is completed:
-
-1. update the relevant workflow or model section;
-2. add a dated bullet under **Development Log**;
-3. remove or revise the corresponding item under **Next Work**;
-4. record the verification commands and test count;
-5. avoid documenting planned behavior as if it already exists.
+See [CITATION.cff](CITATION.cff) for citation metadata. Confirm the final paper author list and publication identifiers before archiving. An open-source license decision is pending.

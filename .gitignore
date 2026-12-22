@@ -3,6 +3,9 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.pytest-tmp*/
+.pytest_tmp*/
+pytest-cache-codex/
 pytest-cache-files-*/
 .mypy_cache/
 .ruff_cache/
@@ -13,29 +16,17 @@ htmlcov/
 .venv/
 venv/
 
-# PyCharm
-.idea/workspace.xml
-
-# Local data and generated outputs
-data/raw/*
-data/processed/*
-data/external/*
-outputs/logs/*
-outputs/figures/*
-outputs/tables/*
-outputs/runs/*
-outputs/analysis/*
-outputs/solved_policies/*
-outputs/policy_analysis/*
-outputs/benchmark_comparisons/*
-outputs/pareto/*
-outputs/evaluations/*
-outputs/comparisons/*
-outputs/policy_comparisons/*
-pytest-cache-files-analysis-smoke/*
-
-# Keep directory placeholders if added later
-!.gitkeep
-
-# Notebooks
+.idea/
+.release-audit/
+.tmp_codex_access_check/
+.Rhistory
 .ipynb_checkpoints/
+build/
+dist/
+
+# Regenerated results and policy artifacts
+/outputs/*
+!/outputs/.gitkeep
+/policies/generated/*
+!/policies/generated/.gitkeep
+/Paper_outputs/reproduced/

@@ -4,9 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pandas as pd
 import pytest
 import yaml
 
+from mdp_project.analysis.sensitivity_workflow import (
+    load_scenario_catalog,
+    run_sensitivity_analysis,
+)
 from mdp_project.config.model_config import build_mdp_from_model_config
 from mdp_project.config.workflows import (
     pareto_scalarizations_from_config,
@@ -76,6 +81,7 @@ def test_separated_policy_workflows_smoke(
         fixed_metadata = evaluate_configured_policy(evaluate_fixed_config_path)
         fixed_dir = Path(fixed_metadata["output_directory"])
         assert (fixed_dir / "objective_evaluation.csv").exists()
+        assert not pd.read_csv(fixed_dir / "risk_summary.csv").empty
 
         compare_config_path = base_dir / "compare.yaml"
         compare_config_path.write_text(
@@ -98,7 +104,19 @@ def test_separated_policy_workflows_smoke(
     pareto_dir = Path(pareto_metadata["output_directory"])
     assert (pareto_dir / "pareto_points.csv").exists()
     assert (pareto_dir / "solved_policies" / "profit_only" / "policy.pkl").exists()
-    assert (pareto_dir / "solved_policies" / "balanced" / "policy.pkl").exists()
+    assert (
+        pareto_dir / "solved_policies" / "environmental_input_only" / "policy.pkl"
+    ).exists()
+    pareto_metadata_file = yaml.safe_load((pareto_dir / "metadata.json").read_text())
+    assert pareto_metadata_file["search_objective_pair"] == [
+        "gross_margin",
+        "environmental_input",
+    ]
+    pareto_points = pd.read_csv(pareto_dir / "pareto_points.csv")
+    assert pareto_points["oriented_value_1"].is_monotonic_increasing
+    assert not pareto_points.duplicated(
+        subset=["oriented_value_1", "oriented_value_2"]
+    ).any()
 
 
 def test_pareto_validation_catches_weight_length_mismatch() -> None:
@@ -117,6 +135,42 @@ def test_pareto_validation_catches_weight_length_mismatch() -> None:
 def test_policy_validation_catches_unknown_policy_type() -> None:
     with pytest.raises(ValueError, match="Unknown policy type"):
         validate_policy_config({"type": "mystery_policy"})
+
+
+def test_sensitivity_catalog_contains_standalone_scenarios() -> None:
+    catalog = load_scenario_catalog()
+    scenario_ids = {scenario.scenario_id for scenario in catalog.scenarios}
+
+    assert "baseline" in scenario_ids
+    assert "more_critical_disease" in scenario_ids
+    assert "more_persistent_disease" in scenario_ids
+    assert "potato_more_profitable" in scenario_ids
+    assert not any("__" in scenario_id for scenario_id in scenario_ids)
+
+
+def test_sensitivity_scalarization_smoke(tmp_path: Path) -> None:
+    metadata = run_sensitivity_analysis(
+        scenario_ids=["baseline"],
+        mode="scalarization",
+        output_dir=tmp_path / "sensitivity",
+        include_fixed_rotations=True,
+        fixed_rotations=(2,),
+        small_test=True,
+    )
+    run_dir = tmp_path / "sensitivity" / "baseline" / "scalarization"
+    aggregate_dir = tmp_path / "sensitivity" / "_aggregate" / "scalarization"
+
+    assert metadata["modes"]["scalarization"]["baseline_reference"]["gross_margin"]
+    assert (run_dir / "scenario_config_used.yaml").exists()
+    assert (run_dir / "policy_evaluations.csv").exists()
+    assert (run_dir / "solved_policies" / "gross_margin_only" / "policy.pkl").exists()
+    assert (aggregate_dir / "summary_table.tex").exists()
+    table_text = (aggregate_dir / "summary_table.tex").read_text(encoding="utf-8")
+    assert r"\begin{tabularx}" in table_text
+    assert "Baseline" in table_text
+    assert "Gross-margin (change from baseline)" in table_text
+    results = pd.read_csv(run_dir / "summary.csv")
+    assert set(results["policy_type"]) == {"optimized", "fixed_rotation"}
 
 
 def _model_config() -> dict:
@@ -217,7 +271,7 @@ def _evaluate_fixed_config(base_dir: Path, model_config_path: Path) -> dict:
                 "wheat_crop": "W",
                 "break_years": 1,
             },
-            "evaluation": {"method": "exact"},
+            "evaluation": {"method": "simulation", "random_seed": 123},
             "heatmaps": {"enabled": False},
             "diagnostics": {"enabled": False},
         },

@@ -7,6 +7,7 @@ from typing import Any
 
 import pandas as pd
 
+from mdp_project.analysis.plot_style import state_variable_output_name
 from mdp_project.analysis.policy_evaluation import PolicyEvaluationResult
 from mdp_project.core.states import CropRotationState
 from mdp_project.solvers.multiobjective_backward_induction import (
@@ -75,7 +76,7 @@ def scalarized_policy_value(
 
 
 def disease_summary_metrics(result: PolicyEvaluationResult) -> dict[str, float | None]:
-    """Compute disease-pressure metrics when crop states expose ``q``."""
+    """Compute disease-pressure metrics when crop states expose disease levels."""
     if not result.state_distributions:
         return {}
 
@@ -97,7 +98,7 @@ def disease_summary_metrics(result: PolicyEvaluationResult) -> dict[str, float |
             distribution, "q", max_q
         )
     return {
-        "expected_terminal_disease_q": terminal_expected_q,
+        "expected_terminal_potato_disease_level": terminal_expected_q,
         "terminal_severe_disease_probability_per_field": terminal_severe_probability,
         "expected_high_risk_disease_field_years": high_risk_field_years,
     }
@@ -106,7 +107,7 @@ def disease_summary_metrics(result: PolicyEvaluationResult) -> dict[str, float |
 def expected_component_by_time_frame(
     results: list[PolicyEvaluationResult],
 ) -> pd.DataFrame:
-    """Return expected z/q components over time for policies with crop states."""
+    """Return expected crop-state components over time for policies with crop states."""
     rows: list[dict[str, Any]] = []
     for result in results:
         for time, distribution in result.state_distributions.items():
@@ -134,8 +135,12 @@ def _expected_components(
             continue
         fields_seen = max(fields_seen, state.num_fields)
         for field in state.fields:
-            totals["expected_z_per_field"] += probability * field.z
-            totals["expected_q_per_field"] += probability * field.q
+            totals[f"expected_{state_variable_output_name('z')}_per_field"] += (
+                probability * field.z
+            )
+            totals[f"expected_{state_variable_output_name('q')}_per_field"] += (
+                probability * field.q
+            )
     if not fields_seen:
         return {}
     return {key: value / fields_seen for key, value in totals.items()}

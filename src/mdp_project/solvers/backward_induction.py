@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterable
 from time import perf_counter
-from typing import Generic
+from typing import Any, Generic
+
+import numpy as np
 
 from mdp_project.core.policies import DeterministicPolicy
 from mdp_project.core.types import ActionT, StateT, TimeIndex, Value
@@ -21,8 +24,18 @@ class BackwardInductionSolver(BaseSolver[StateT, ActionT], Generic[StateT, Actio
     reachable-state exploration from the initial state.
     """
 
-    def __init__(self, states: Iterable[StateT] | None = None) -> None:
+    def __init__(
+        self,
+        states: Iterable[StateT] | None = None,
+        *,
+        profile: bool | None = None,
+    ) -> None:
         self.states = tuple(states) if states is not None else None
+        self.profile = (
+            os.environ.get("MDP_PROFILE", "").lower() in {"1", "true", "yes"}
+            if profile is None
+            else profile
+        )
 
     def solve(
         self,
@@ -34,8 +47,29 @@ class BackwardInductionSolver(BaseSolver[StateT, ActionT], Generic[StateT, Actio
         enumeration with approximate, sampled, or problem-specific methods.
         """
         started_at = perf_counter()
+        profile_timings: dict[str, float] = {}
+        state_indices_by_time_method = getattr(mdp, "state_indices_by_time", None)
+        state_from_index = getattr(mdp, "state_from_index", None)
+        transition_indices = getattr(mdp, "transition_indices_probabilities", None)
+        use_indexed_solver = (
+            self.states is None
+            and callable(state_indices_by_time_method)
+            and callable(state_from_index)
+            and callable(transition_indices)
+            and hasattr(mdp, "num_indexed_states")
+        )
+        if use_indexed_solver:
+            return self._solve_indexed(
+                mdp=mdp,
+                started_at=started_at,
+                profile_timings=profile_timings,
+                state_indices_by_time_method=state_indices_by_time_method,
+                state_from_index=state_from_index,
+            )
+
         states_by_time_method = getattr(mdp, "states_by_time", None)
 
+        state_started_at = perf_counter()
         if callable(states_by_time_method):
             states_by_time = states_by_time_method()
             states = tuple(
@@ -48,22 +82,35 @@ class BackwardInductionSolver(BaseSolver[StateT, ActionT], Generic[StateT, Actio
         else:
             states = self.states or self._enumerate_states(mdp)
             states_by_time = {time: states for time in range(mdp.horizon + 1)}
+        if self.profile:
+            profile_timings["state_enumeration_seconds"] = (
+                perf_counter() - state_started_at
+            )
 
-        value_function: dict[tuple[TimeIndex, StateT], Value] = {
-            (mdp.horizon, state): 0.0
-            for state in states_by_time.get(mdp.horizon, states)
+        value_by_time: dict[TimeIndex, dict[StateT, Value]] = {
+            mdp.horizon: {
+                state: 0.0 for state in states_by_time.get(mdp.horizon, states)
+            }
         }
         policy_table: dict[tuple[TimeIndex, StateT], ActionT] = {}
+        if self.profile:
+            profile_timings["initialization_seconds"] = (
+                perf_counter() - started_at
+                - profile_timings.get("state_enumeration_seconds", 0.0)
+            )
 
+        backward_started_at = perf_counter()
         for time in mdp.backward_stages():
+            current_values: dict[StateT, Value] = {}
+            continuation_values = value_by_time.get(time + 1, {})
             for state in states_by_time.get(time, ()):
                 if mdp.is_terminal(state, time):
-                    value_function[(time, state)] = 0.0
+                    current_values[state] = 0.0
                     continue
 
                 available_actions = mdp.actions(state, time)
                 if not available_actions:
-                    value_function[(time, state)] = 0.0
+                    current_values[state] = 0.0
                     continue
 
                 best_action: ActionT | None = None
@@ -75,7 +122,7 @@ class BackwardInductionSolver(BaseSolver[StateT, ActionT], Generic[StateT, Actio
                         state=state,
                         action=action,
                         time=time,
-                        value_function=value_function,
+                        continuation_values=continuation_values,
                     )
                     if action_value > best_value:
                         best_value = action_value
@@ -86,21 +133,153 @@ class BackwardInductionSolver(BaseSolver[StateT, ActionT], Generic[StateT, Actio
                         "No best action selected despite feasible actions."
                     )
 
-                value_function[(time, state)] = best_value
+                current_values[state] = best_value
                 policy_table[(time, state)] = best_action
+            value_by_time[time] = current_values
 
+        if self.profile:
+            profile_timings["backward_induction_seconds"] = (
+                perf_counter() - backward_started_at
+            )
+
+        flatten_started_at = perf_counter()
+        value_function: dict[tuple[TimeIndex, StateT], Value] = {
+            (time, state): value
+            for time, values in value_by_time.items()
+            for state, value in values.items()
+        }
+        if self.profile:
+            profile_timings["value_flatten_seconds"] = (
+                perf_counter() - flatten_started_at
+            )
         initial_state = mdp.initial_state()
         runtime_seconds = perf_counter() - started_at
+        metadata = {
+            "solver": "backward_induction",
+            "num_states": len(states),
+            "horizon": mdp.horizon,
+        }
+        if self.profile:
+            metadata["profile_timings_seconds"] = profile_timings
         return SolverResult(
             policy=DeterministicPolicy(action_table=policy_table),
             value_function=value_function,
             objective_value=value_function.get((0, initial_state)),
             runtime_seconds=runtime_seconds,
-            metadata={
-                "solver": "backward_induction",
-                "num_states": len(states),
-                "horizon": mdp.horizon,
-            },
+            metadata=metadata,
+        )
+
+    def _solve_indexed(
+        self,
+        *,
+        mdp: FiniteHorizonMDP[StateT, ActionT],
+        started_at: float,
+        profile_timings: dict[str, float],
+        state_indices_by_time_method: Any,
+        state_from_index: Any,
+    ) -> SolverResult[StateT, ActionT]:
+        """Run backward induction using compact state indices when available."""
+        state_started_at = perf_counter()
+        state_indices_by_time = state_indices_by_time_method()
+        states = tuple(
+            {
+                state_index
+                for indices_at_time in state_indices_by_time.values()
+                for state_index in indices_at_time
+            }
+        )
+        if self.profile:
+            profile_timings["state_enumeration_seconds"] = (
+                perf_counter() - state_started_at
+            )
+
+        num_indexed_states = int(mdp.num_indexed_states)
+        value_arrays: dict[TimeIndex, np.ndarray] = {
+            mdp.horizon: np.zeros(num_indexed_states, dtype=float)
+        }
+        policy_table: dict[tuple[TimeIndex, StateT], ActionT] = {}
+        if self.profile:
+            profile_timings["initialization_seconds"] = (
+                perf_counter()
+                - started_at
+                - profile_timings.get("state_enumeration_seconds", 0.0)
+            )
+
+        backward_started_at = perf_counter()
+        for time in mdp.backward_stages():
+            current_values = np.zeros(
+                num_indexed_states,
+                dtype=float,
+            )
+            continuation_values = value_arrays[time + 1]
+            continuation_is_zero = time + 1 == mdp.horizon
+            for state_index in state_indices_by_time.get(time, ()):
+                state = state_from_index(state_index)
+                if mdp.is_terminal(state, time):
+                    continue
+
+                available_actions = mdp.actions(state, time)
+                if not available_actions:
+                    continue
+
+                best_action: ActionT | None = None
+                best_value = float("-inf")
+                for action in available_actions:
+                    action_value = self._expected_action_value_indexed(
+                        mdp=mdp,
+                        state=state,
+                        action=action,
+                        time=time,
+                        continuation_values=continuation_values,
+                        continuation_is_zero=continuation_is_zero,
+                    )
+                    if action_value > best_value:
+                        best_value = action_value
+                        best_action = action
+
+                if best_action is None:
+                    raise RuntimeError(
+                        "No best action selected despite feasible actions."
+                    )
+
+                current_values[state_index] = best_value
+                policy_table[(time, state)] = best_action
+            value_arrays[time] = current_values
+
+        if self.profile:
+            profile_timings["backward_induction_seconds"] = (
+                perf_counter() - backward_started_at
+            )
+
+        flatten_started_at = perf_counter()
+        value_function: dict[tuple[TimeIndex, StateT], Value] = {}
+        for time, indices_at_time in state_indices_by_time.items():
+            values = value_arrays[time]
+            for state_index in indices_at_time:
+                state = state_from_index(state_index)
+                value_function[(time, state)] = float(values[state_index])
+        if self.profile:
+            profile_timings["value_flatten_seconds"] = (
+                perf_counter() - flatten_started_at
+            )
+
+        initial_state = mdp.initial_state()
+        initial_index = mdp.state_index(initial_state)
+        runtime_seconds = perf_counter() - started_at
+        metadata = {
+            "solver": "backward_induction",
+            "num_states": len(states),
+            "horizon": mdp.horizon,
+            "indexed_solver": True,
+        }
+        if self.profile:
+            metadata["profile_timings_seconds"] = profile_timings
+        return SolverResult(
+            policy=DeterministicPolicy(action_table=policy_table),
+            value_function=value_function,
+            objective_value=float(value_arrays[0][initial_index]),
+            runtime_seconds=runtime_seconds,
+            metadata=metadata,
         )
 
     def _expected_action_value(
@@ -109,22 +288,72 @@ class BackwardInductionSolver(BaseSolver[StateT, ActionT], Generic[StateT, Actio
         state: StateT,
         action: ActionT,
         time: TimeIndex,
-        value_function: dict[tuple[TimeIndex, StateT], Value],
+        continuation_values: dict[StateT, Value],
     ) -> Value:
         """Compute one Bellman backup for a state-action pair."""
         transitions = mdp.transition_probabilities(state, action, time)
-        validate_transition_probabilities(transitions)
+        if not getattr(mdp, "transitions_are_validated", False):
+            validate_transition_probabilities(transitions)
+
+        expected_reward = getattr(mdp, "expected_reward", None)
+        if callable(expected_reward):
+            expected_value = expected_reward(state, action, time)
+            for next_state, probability in transitions:
+                expected_value += (
+                    probability
+                    * mdp.discount_factor
+                    * continuation_values.get(next_state, 0.0)
+                )
+            return expected_value
 
         expected_value = 0.0
         for next_state, probability in transitions:
             # Standard finite-horizon Bellman recursion:
             # Q_t(s, a) = E[r_t(s, a, S') + gamma * V_{t+1}(S')].
             immediate_reward = mdp.reward(state, action, next_state, time)
-            continuation_value = value_function.get((time + 1, next_state), 0.0)
+            continuation_value = continuation_values.get(next_state, 0.0)
             expected_value += probability * (
                 immediate_reward + mdp.discount_factor * continuation_value
             )
         return expected_value
+
+    def _expected_action_value_indexed(
+        self,
+        mdp: FiniteHorizonMDP[StateT, ActionT],
+        state: StateT,
+        action: ActionT,
+        time: TimeIndex,
+        continuation_values: np.ndarray,
+        continuation_is_zero: bool,
+    ) -> Value:
+        """Compute one Bellman backup with indexed transition arrays."""
+        expected_reward = getattr(mdp, "expected_reward", None)
+        if not callable(expected_reward):
+            return self._expected_action_value(
+                mdp=mdp,
+                state=state,
+                action=action,
+                time=time,
+                continuation_values={
+                    mdp.state_from_index(index): value
+                    for index, value in enumerate(continuation_values)
+                    if value != 0.0
+                },
+            )
+
+        next_indices, probabilities = mdp.transition_indices_probabilities(
+            state,
+            action,
+            time,
+        )
+        expected_value = expected_reward(state, action, time)
+        if continuation_is_zero or mdp.discount_factor == 0.0:
+            return expected_value
+
+        return expected_value + mdp.discount_factor * float(
+            np.dot(probabilities, continuation_values[next_indices])
+        )
+
 
     def _enumerate_states(
         self,

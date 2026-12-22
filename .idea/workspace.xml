@@ -4,25 +4,68 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ae1bc5d4-4747-46b2-af12-74dfb231ee58" name="Changes" comment="Project and environment created&#10;&#10;The baseline model is implemented&#10;&#10;Workflow is separated into 5 steps">
-      <change afterPath="$PROJECT_DIR$/configs/compare/compare_policies_no_restrictions.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/configs/models/base_model_no_restrictions.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/configs/pareto/pareto_frontier_profit_disease.yaml" afterDir="false" />
+    <list default="true" id="cbb80e9c-d684-4c1f-86ed-089d6440a00f" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/CRP_MDP.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/CRP_MDP.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/configs/base.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/configs/base.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/configs/pareto/pareto_frontier_profit_environmental.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/configs/pareto/pareto_frontier_profit_environmental.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/experiments/run_experiment.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/experiments/run_experiment.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/base.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/compare/compare_policies_example.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/compare/compare_policies_no_restrictions.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/evaluate/evaluate_fixed_rotation_example.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/evaluate/evaluate_policy_example.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/experiment_01.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/models/base_model.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/models/base_model_no_restrictions.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/pareto/pareto_frontier_example.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/pareto/pareto_frontier_profit_disease.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/pareto/pareto_frontier_profit_environmental.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/small_test.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/solve/solve_policy_example.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/external/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/processed/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/raw/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/exploratory_analysis.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/figures/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/logs/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/runs/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/tables/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/run_main_experiment.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/run_small_example.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/analysis/diagnostics.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/analysis/diagnostics.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/analysis/pareto_analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/analysis/pareto_analysis.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/analysis/plotting.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/analysis/plotting.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/analysis/policy_evaluation.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/analysis/policy_evaluation.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/analysis/policy_heatmaps.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/analysis/policy_heatmaps.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/analysis/policy_summaries.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/analysis/policy_summaries.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/config/model_config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/config/model_config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/config/workflows.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/config/workflows.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/core/actions.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/core/actions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/experiments/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/experiments/run_experiment.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/io/policy_io.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/io/policy_io.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/mdp_project/models/crop_rotation_mdp.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/models/crop_rotation_mdp.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/mdp_project/models/crop_rotation_params.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/models/crop_rotation_params.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/policies/policy_factory.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/policies/policy_factory.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/rewards/reward_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/rewards/reward_builder.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/scripts/approximate_pareto_frontier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/scripts/approximate_pareto_frontier.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/scripts/compare_policies.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/scripts/compare_policies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/scripts/evaluate_policy.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/scripts/evaluate_policy.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/scripts/solve_policy.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/scripts/solve_policy.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/scripts/validate_config.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/mdp_project/solvers/backward_induction.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/solvers/backward_induction.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/transitions/soil_dynamics.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/transitions/soil_dynamics.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mdp_project/utils/validation.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/utils/validation.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_benchmark_policies.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_benchmark_policies.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_crop_rotation_model.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_crop_rotation_model.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/solvers/multiobjective_backward_induction.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/solvers/multiobjective_backward_induction.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/transitions/transition_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mdp_project/transitions/transition_builder.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/utils/logging_utils.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/utils/random_seeds.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/visualization/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/mdp_project/visualization/plot_results.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_analysis_smoke.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_analysis_smoke.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/test_rewards.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_rewards.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_solvers.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_solvers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_transitions.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_transitions.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,15 +74,11 @@
   </component>
   <component name="CopilotPersistence">
     <persistenceIdMap>
-      <entry key="_C:/Users/au680709/OneDrive - Aarhus universitet/PhD/CRP/CRP_MDP" value="3CkXOq17Q3m7WdVn5JsW8LioR2V" />
+      <entry key="_C:/Users/au680709/OneDrive - Aarhus universitet/PhD/CRP/CRP_MDP" value="3MvIDRW6mOwE1JIKYEbi0wy5ZiI" />
     </persistenceIdMap>
   </component>
-  <component name="CopilotUserSelectedChatMode">
-    <option name="chatModeId" value="Ask" />
-    <option name="inlineChatModeId" value="Ask" />
-  </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="1066" />
+    <option name="cachedIndexableFilesCount" value="8528" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -61,9 +100,10 @@
     <urls />
   </component>
   <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 4
 }</component>
-  <component name="ProjectId" id="3CkXOq17Q3m7WdVn5JsW8LioR2V" />
+  <component name="ProjectId" id="3MvIDRW6mOwE1JIKYEbi0wy5ZiI" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -71,50 +111,22 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.analyze_policy --config configs/analyze_policy.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_example.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental_example.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_proft_environmental_example.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_example.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_no_restrictions.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.compare_policy_to_benchmarks --config configs/compare_policy_to_benchmarks_example.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_fixed_rotation_example.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_policy_example.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.solve_policy --config configs/solve/solve_policy_example.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.python -m mdp_project.scripts.solve_policy --config configs/solve_policy_example1.yaml.executor&quot;: &quot;Run&quot;,
-    &quot;Python.run_main_experiment.executor&quot;: &quot;Run&quot;,
-    &quot;Python.run_small_example.executor&quot;: &quot;Run&quot;,
-    &quot;Python.solve_policy.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python run_paper_workflow.py --verify.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;revised&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/au680709/OneDrive - Aarhus universitet/PhD/CRP/CRP_MDP/configs/pareto&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;#1 on revised&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
-  <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\au680709\OneDrive - Aarhus universitet\PhD\CRP\CRP_MDP\configs\pareto" />
-      <recent name="C:\Users\au680709\OneDrive - Aarhus universitet\PhD\CRP\CRP_MDP\configs\compare" />
-      <recent name="C:\Users\au680709\OneDrive - Aarhus universitet\PhD\CRP\CRP_MDP\configs\models" />
-      <recent name="C:\Users\au680709\OneDrive - Aarhus universitet\PhD\CRP\CRP_MDP\configs" />
-      <recent name="C:\Users\au680709\OneDrive - Aarhus universitet\PhD\CRP\CRP_MDP\src\mdp_project\scripts" />
-    </key>
-  </component>
-  <component name="RunManager" selected="Python.python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_example.yaml">
-    <configuration name="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental.yaml" type="PythonConfigurationType" factoryName="Python" temporary="true">
+  <component name="RunManager">
+    <configuration name="python run_paper_workflow.py --verify" type="PythonConfigurationType" factoryName="Python" temporary="true">
       <module name="CRP_MDP" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -130,122 +142,18 @@
       <option name="DEBUG_JUST_MY_CODE" value="false" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="mdp_project.scripts.approximate_pareto_frontier" />
-      <option name="PARAMETERS" value="--config configs/pareto/pareto_frontier_profit_environmental.yaml" />
+      <option name="SCRIPT_NAME" value="run_paper_workflow.py" />
+      <option name="PARAMETERS" value="--verify" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="true" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_example.yaml" type="PythonConfigurationType" factoryName="Python" temporary="true">
-      <module name="CRP_MDP" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="mdp_project.scripts.compare_policies" />
-      <option name="PARAMETERS" value="--config configs/compare/compare_policies_example.yaml" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="true" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_fixed_rotation_example.yaml" type="PythonConfigurationType" factoryName="Python" temporary="true">
-      <module name="CRP_MDP" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="mdp_project.scripts.evaluate_policy" />
-      <option name="PARAMETERS" value="--config configs/evaluate/evaluate_fixed_rotation_example.yaml" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="true" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_policy_example.yaml" type="PythonConfigurationType" factoryName="Python" temporary="true">
-      <module name="CRP_MDP" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="mdp_project.scripts.evaluate_policy" />
-      <option name="PARAMETERS" value="--config configs/evaluate/evaluate_policy_example.yaml" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="true" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="python -m mdp_project.scripts.solve_policy --config configs/solve/solve_policy_example.yaml" type="PythonConfigurationType" factoryName="Python" temporary="true">
-      <module name="CRP_MDP" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="mdp_project.scripts.solve_policy" />
-      <option name="PARAMETERS" value="--config configs/solve/solve_policy_example.yaml" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="true" />
+      <option name="MODULE_MODE" value="false" />
       <option name="REDIRECT_INPUT" value="false" />
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_example.yaml" />
-        <item itemvalue="Python.python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_policy_example.yaml" />
-        <item itemvalue="Python.python -m mdp_project.scripts.solve_policy --config configs/solve/solve_policy_example.yaml" />
-        <item itemvalue="Python.python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental.yaml" />
-        <item itemvalue="Python.python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_example.yaml" />
+        <item itemvalue="Python.python run_paper_workflow.py --verify" />
       </list>
     </recent_temporary>
   </component>
@@ -259,106 +167,21 @@
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="ae1bc5d4-4747-46b2-af12-74dfb231ee58" name="Changes" comment="" />
-      <created>1776930512660</created>
+      <changelist id="cbb80e9c-d684-4c1f-86ed-089d6440a00f" name="Changes" comment="" />
+      <created>1796224502111</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1776930512660</updated>
-      <workItem from="1776930513695" duration="480000" />
-      <workItem from="1776935600246" duration="8722000" />
-      <workItem from="1777118346161" duration="4067000" />
-      <workItem from="1777271696391" duration="5179000" />
-      <workItem from="1777464158144" duration="5797000" />
-      <workItem from="1777966646163" duration="615000" />
-      <workItem from="1777979176213" duration="5699000" />
-      <workItem from="1779092898066" duration="3661000" />
-      <workItem from="1779100318668" duration="2237000" />
-      <workItem from="1779177397184" duration="5788000" />
-      <workItem from="1779191893599" duration="1794000" />
-      <workItem from="1779344966215" duration="23310000" />
-      <workItem from="1779437212659" duration="5364000" />
-      <workItem from="1779447262932" duration="3671000" />
-      <workItem from="1779699149535" duration="7491000" />
-      <workItem from="1779711764500" duration="6852000" />
-      <workItem from="1779779699636" duration="21443000" />
-      <workItem from="1779868046146" duration="9749000" />
-      <workItem from="1779889349249" duration="1942000" />
-      <workItem from="1779959700493" duration="19991000" />
-      <workItem from="1780038050273" duration="6656000" />
-      <workItem from="1780047209718" duration="15966000" />
-      <workItem from="1781429102774" duration="298000" />
-      <workItem from="1781446529974" duration="760000" />
-      <workItem from="1782298057863" duration="1381000" />
+      <updated>1796224502111</updated>
+      <workItem from="1796224505139" duration="3419000" />
+      <workItem from="1797424157128" duration="692000" />
     </task>
-    <task id="LOCAL-00001" summary="Project and environment created">
-      <option name="closed" value="true" />
-      <created>1776930883733</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1776930883733</updated>
-    </task>
-    <task id="LOCAL-00002" summary="Project and environment created&#10;&#10;The baseline model is implemented">
-      <option name="closed" value="true" />
-      <created>1777984522936</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1777984522936</updated>
-    </task>
-    <task id="LOCAL-00003" summary="Project and environment created&#10;&#10;The baseline model is implemented&#10;&#10;Workflow is separated into 5 steps">
-      <option name="closed" value="true" />
-      <created>1779780536551</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1779780536551</updated>
-    </task>
-    <task id="LOCAL-00004" summary="Project and environment created&#10;&#10;The baseline model is implemented&#10;&#10;Workflow is separated into 5 steps">
-      <option name="closed" value="true" />
-      <created>1779780802896</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1779780802896</updated>
-    </task>
-    <task id="LOCAL-00005" summary="Project and environment created&#10;&#10;The baseline model is implemented&#10;&#10;Workflow is separated into 5 steps">
-      <option name="closed" value="true" />
-      <created>1779796133295</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1779796133295</updated>
-    </task>
-    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="Project and environment created" />
-    <MESSAGE value="Project and environment created&#10;&#10;The baseline model is implemented" />
-    <MESSAGE value="Project and environment created&#10;&#10;The baseline model is implemented&#10;&#10;Workflow is separated into 5 steps" />
-    <option name="LAST_COMMIT_MESSAGE" value="Project and environment created&#10;&#10;The baseline model is implemented&#10;&#10;Workflow is separated into 5 steps" />
-  </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_solve_policy___config_configs_solve_solve_policy_example_yaml.coverage" NAME="python -m mdp_project.scripts.solve_policy --config configs/solve/solve_policy_example.yaml Coverage Results" MODIFIED="1780058257178" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_evaluate_policy___config_configs_evaluate_evaluate_policy_example_yaml.coverage" NAME="python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_policy_example.yaml Coverage Results" MODIFIED="1780063104623" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_approximate_pareto_frontier___config_configs_pareto_pareto_frontier_example_yaml.coverage" NAME="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_example.yaml Coverage Results" MODIFIED="1779715121248" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_approximate_pareto_frontier___config_configs_pareto_pareto_frontier_profit_environmental_example_yaml.coverage" NAME="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental_example.yaml Coverage Results" MODIFIED="1779716953321" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_analyze_policy___config_configs_analyze_policy_yaml.coverage" NAME="python -m mdp_project.scripts.analyze_policy --config configs/analyze_policy.yaml Coverage Results" MODIFIED="1779362756314" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_approximate_pareto_frontier___config_configs_pareto_pareto_frontier_profit_environmental_yaml.coverage" NAME="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_profit_environmental.yaml Coverage Results" MODIFIED="1780058020750" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$main.coverage" NAME="main Coverage Results" MODIFIED="1776930976938" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_evaluate_policy___config_configs_evaluate_evaluate_fixed_rotation_example_yaml.coverage" NAME="python -m mdp_project.scripts.evaluate_policy --config configs/evaluate/evaluate_fixed_rotation_example.yaml Coverage Results" MODIFIED="1780047910639" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$run_small_example.coverage" NAME="run_small_example Coverage Results" MODIFIED="1777980353406" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$solve_policy.coverage" NAME="solve_policy Coverage Results" MODIFIED="1779192171904" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/mdp_project/scripts" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_approximate_pareto_frontier___config_configs_pareto_pareto_frontier_proft_environmental_example_yaml.coverage" NAME="python -m mdp_project.scripts.approximate_pareto_frontier --config configs/pareto/pareto_frontier_proft_environmental_example.yaml Coverage Results" MODIFIED="1779716820891" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$run_main_experiment.coverage" NAME="run_main_experiment Coverage Results" MODIFIED="1779093918942" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_compare_policies___config_configs_compare_compare_policies_example_yaml.coverage" NAME="python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_example.yaml Coverage Results" MODIFIED="1780063280742" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_compare_policy_to_benchmarks___config_configs_compare_policy_to_benchmarks_example_yaml.coverage" NAME="python -m mdp_project.scripts.compare_policy_to_benchmarks --config configs/compare_policy_to_benchmarks_example.yaml Coverage Results" MODIFIED="1779364381688" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_compare_policies___config_configs_compare_compare_policies_no_restrictions_yaml.coverage" NAME="python -m mdp_project.scripts.compare_policies --config configs/compare/compare_policies_no_restrictions.yaml Coverage Results" MODIFIED="1780042794027" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/CRP_MDP$python__m_mdp_project_scripts_solve_policy___config_configs_solve_policy_example1_yaml.coverage" NAME="python -m mdp_project.scripts.solve_policy --config configs/solve_policy_example1.yaml Coverage Results" MODIFIED="1779361986799" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/CRP_MDP$python_run_paper_workflow_py___verify.coverage" NAME="python run_paper_workflow.py --verify Coverage Results" MODIFIED="1796224734832" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

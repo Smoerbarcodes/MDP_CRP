@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from itertools import product
 from typing import Any
@@ -32,6 +33,17 @@ class TransitionBuilder:
         tuple[tuple[int, ...], tuple[CropRegime, ...]],
         tuple[tuple[float, ...], ...],
     ] = field(default_factory=dict, init=False)
+    _field_state_cache: dict[tuple[int, int], FieldState] = field(
+        default_factory=dict,
+        init=False,
+    )
+    _state_cache: dict[tuple[tuple[int, ...], tuple[int, ...]], CropRotationState] = (
+        field(default_factory=dict, init=False)
+    )
+    _next_intensity_cache: dict[tuple[int, CropRegime], int] = field(
+        default_factory=dict,
+        init=False,
+    )
 
     def __post_init__(self) -> None:
         self.disease_dynamics = DiseaseDynamics(
@@ -46,6 +58,16 @@ class TransitionBuilder:
                 repeat=self.parameters.structural.num_fields,
             )
         )
+        self._field_state_cache = {
+            (z, q): FieldState(z=z, q=q)
+            for z in self.parameters.structural.z_levels
+            for q in self.parameters.structural.q_levels
+        }
+        self._next_intensity_cache = {
+            (z, crop): self.soil_dynamics.next_intensity(z, crop)
+            for z in self.parameters.structural.z_levels
+            for crop in CropRegime
+        }
 
     def build(
         self,
@@ -63,7 +85,7 @@ class TransitionBuilder:
         self._validate_state_action(state, action)
 
         z_next = tuple(
-            self.soil_dynamics.next_intensity(field.z, crop)
+            self._next_intensity_cache[(field.z, crop)]
             for field, crop in zip(state.fields, action.crops, strict=True)
         )
         local_probabilities = np.fromiter(
@@ -82,12 +104,7 @@ class TransitionBuilder:
 
         return tuple(
             (
-                CropRotationState(
-                    tuple(
-                        FieldState(z=z, q=q)
-                        for z, q in zip(z_next, realised_q, strict=True)
-                    )
-                ),
+                self._state(z_next, realised_q),
                 float(probability),
             )
             for realised_q, probability in zip(
@@ -97,6 +114,95 @@ class TransitionBuilder:
             )
             if probability > 0.0
         )
+
+    def build_indexed(
+        self,
+        state: CropRotationState,
+        action: CropRotationAction,
+        time: TimeIndex,
+        state_index: Callable[[tuple[int, ...], tuple[int, ...]], int],
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Return next-state indices and probabilities for the transition kernel."""
+        next_indices, probabilities, _q_marginals = self.build_indexed_with_marginals(
+            state=state,
+            action=action,
+            time=time,
+            state_index=state_index,
+        )
+        return next_indices, probabilities
+
+    def build_indexed_with_marginals(
+        self,
+        state: CropRotationState,
+        action: CropRotationAction,
+        time: TimeIndex,
+        state_index: Callable[[tuple[int, ...], tuple[int, ...]], int],
+    ) -> tuple[np.ndarray, np.ndarray, tuple[tuple[float, ...], ...]]:
+        """Return indexed transitions plus field-level next-q marginals."""
+        del time
+        self._validate_state_action(state, action)
+
+        z_next = tuple(
+            self._next_intensity_cache[(field.z, crop)]
+            for field, crop in zip(state.fields, action.crops, strict=True)
+        )
+        local_probabilities = np.fromiter(
+            (
+                self.disease_dynamics.intermediate_probability(
+                    state=state,
+                    action=action,
+                    intermediate_q=intermediate_q,
+                )
+                for intermediate_q in self._q_vectors
+            ),
+            dtype=float,
+            count=len(self._q_vectors),
+        )
+        final_probabilities = local_probabilities @ self._spatial_matrix(action)
+        positive = final_probabilities > 0.0
+        next_indices = np.fromiter(
+            (
+                state_index(z_next, realised_q)
+                for realised_q, keep in zip(self._q_vectors, positive, strict=True)
+                if keep
+            ),
+            dtype=np.int32,
+            count=int(positive.sum()),
+        )
+        probabilities = final_probabilities[positive].astype(float, copy=False)
+        q_marginals = [
+            [0.0 for _q in self.parameters.structural.q_levels]
+            for _field in range(self.parameters.structural.num_fields)
+        ]
+        for realised_q, probability in zip(
+            self._q_vectors,
+            final_probabilities,
+            strict=True,
+        ):
+            if probability <= 0.0:
+                continue
+            for field_index, q in enumerate(realised_q):
+                q_marginals[field_index][q] += float(probability)
+        return (
+            next_indices,
+            probabilities,
+            tuple(tuple(field_marginal) for field_marginal in q_marginals),
+        )
+
+    def _state(
+        self,
+        z_values: tuple[int, ...],
+        q_values: tuple[int, ...],
+    ) -> CropRotationState:
+        cache_key = (z_values, q_values)
+        if cache_key not in self._state_cache:
+            self._state_cache[cache_key] = CropRotationState(
+                tuple(
+                    self._field_state_cache[(z, q)]
+                    for z, q in zip(z_values, q_values, strict=True)
+                )
+            )
+        return self._state_cache[cache_key]
 
     def _spatial_matrix(self, action: CropRotationAction) -> Any:
         """Return matrix P(realised q | intermediate q) for an action."""

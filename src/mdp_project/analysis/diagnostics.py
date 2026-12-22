@@ -7,6 +7,7 @@ from typing import Any
 
 import pandas as pd
 
+from mdp_project.analysis.plot_style import state_variable_display_name
 from mdp_project.core.actions import CropRotationAction
 from mdp_project.core.states import CropRotationState
 from mdp_project.models.finite_horizon_mdp import FiniteHorizonMDP
@@ -92,7 +93,7 @@ def marginal_value_frame(
                     "scalarization": scalarization_name,
                     "time": time,
                     "selected_field": selected_field,
-                    "component": component,
+                    "component": state_variable_display_name(component),
                     "level": level,
                     "state": _state_label(state),
                     "value": value,

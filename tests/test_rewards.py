@@ -54,8 +54,10 @@ def test_crop_rotation_objective_vector_for_one_wheat_field() -> None:
 
     objectives = builder.objective_vector(state, action, next_state, time=0)
 
-    assert objectives.gross_margin == 2.0 * 8000.0 * 1.05 * 0.22 - 2.0 * 900.0
-    assert objectives.nitrogen == 2.0 * 120.0
+    expected_revenue = 2.0 * 8000.0 * 1.05 * 0.24
+    expected_cost = 2.0 * (500.0 + 120.0 * 1.34)
+    assert objectives.gross_margin == expected_revenue - expected_cost
+    assert objectives.nitrogen == 2.0 * 120.0 * 0.08
     assert objectives.fungicide == 0.0
     assert objectives.environmental_input == objectives.nitrogen
     assert objectives.high_pressure_count == 1.0

@@ -28,6 +28,7 @@ class FixedRotationPolicy(BasePolicy):
     break_years: int
     potato_crop: CropRegime = CropRegime.POTATO
     wheat_crop: CropRegime = CropRegime.WHEAT
+    start_with: CropRegime = CropRegime.POTATO
 
     def action(
         self,
@@ -45,9 +46,11 @@ class FixedRotationPolicy(BasePolicy):
             return first_action
 
         cycle_length = self.break_years + 1
+        start_crop = _crop_regime(self.start_with)
+        potato_phase = 0 if start_crop == self.potato_crop else self.break_years
         target_crops = tuple(
             self.potato_crop
-            if (time + field_index) % cycle_length == 0
+            if (time + field_index) % cycle_length == potato_phase
             else self.wheat_crop
             for field_index in range(len(first_action.crops))
         )
@@ -123,8 +126,9 @@ def build_policy_from_config(
     mdp: FiniteHorizonMDP,
     *,
     base_dir: str | Path,
-    evaluation_objectives: list[str] | None = None,
+    model_config: dict[str, Any] | None = None,
     model_config_sha256: str | None = None,
+    model_implementation_sha256: str | None = None,
 ) -> BuiltPolicy:
     """Construct or load a policy from a unified policy specification."""
     validate_policy_config(policy_config)
@@ -136,9 +140,10 @@ def build_policy_from_config(
             resolve_path(policy_config["path"], base_dir),
             mdp=mdp,
             objective_names=None,
+            model_config=model_config,
             model_config_sha256=model_config_sha256,
+            model_implementation_sha256=model_implementation_sha256,
         )
-        _warn_on_objective_difference(artifact, evaluation_objectives)
         policy_name = (
             name if name != "saved_artifact" else str(artifact.metadata["run_name"])
         )
@@ -156,10 +161,18 @@ def build_policy_from_config(
             policy_type="fixed_rotation",
             policy=FixedRotationPolicy(
                 break_years=int(policy_config["break_years"]),
-                potato_crop=CropRegime(str(policy_config["potato_crop"])),
-                wheat_crop=CropRegime(str(policy_config["wheat_crop"])),
+                potato_crop=_crop_regime(policy_config["potato_crop"]),
+                wheat_crop=_crop_regime(policy_config["wheat_crop"]),
+                start_with=_crop_regime(
+                    policy_config.get("start_with", policy_config["potato_crop"])
+                ),
             ),
-            metadata={"break_years": int(policy_config["break_years"])},
+            metadata={
+                "break_years": int(policy_config["break_years"]),
+                "start_with": str(
+                    policy_config.get("start_with", policy_config["potato_crop"])
+                ),
+            },
         )
 
     if policy_type == "myopic":
@@ -174,11 +187,12 @@ def build_policy_from_config(
     raise ValueError(f"Unknown policy type: {policy_type!r}.")
 
 
-def _warn_on_objective_difference(
-    artifact: PolicyArtifact,
-    evaluation_objectives: list[str] | None,
-) -> None:
-    """Saved policy optimization objectives may differ from evaluation objectives."""
-    del artifact, evaluation_objectives
-    # This is intentionally not an error. Evaluation objectives are independent
-    # from the scalarization objectives used to produce an optimized policy.
+def _crop_regime(value: Any) -> CropRegime:
+    if isinstance(value, CropRegime):
+        return value
+    text = str(value).lower()
+    if text in {"potato", "p"}:
+        return CropRegime.POTATO
+    if text in {"wheat", "w"}:
+        return CropRegime.WHEAT
+    return CropRegime(str(value))

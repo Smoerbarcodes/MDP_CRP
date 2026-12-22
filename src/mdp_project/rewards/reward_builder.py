@@ -89,6 +89,16 @@ class RewardBuilder:
             field_parameters = self.parameters.structural.field_parameters[field_index]
             production = self.parameters.production
 
+            fertilization = (
+                production.nitrogen[crop]
+                * production.nitrogen_adjustment[crop][field.z]
+            )
+
+            realised_fungicide = (
+                production.fungicide[crop]
+                * production.fungicide_adjustment[crop][realised_field.q]
+            )
+
             expected_yield = (
                 field_parameters.area
                 * production.baseline_yield[crop]
@@ -99,21 +109,86 @@ class RewardBuilder:
             )
             gross_margin += (
                 production.output_price[crop] * expected_yield
-                - field_parameters.area * production.variable_cost[crop]
+                - field_parameters.area * (production.variable_cost[crop] + fertilization * production.environmental_costs["nitrogen_cost"] + realised_fungicide * production.environmental_costs["fungicide_cost"])
             )
 
-            nitrogen += (
-                field_parameters.area
-                * production.nitrogen[crop]
-                * production.nitrogen_adjustment[crop][field.z]
-            )
-            fungicide += (
-                field_parameters.area
-                * production.fungicide[crop]
-                * production.fungicide_adjustment[crop][field.q]
-            )
+            nitrogen += fertilization * field_parameters.area*production.leaching_rate[crop][field.z]
+            fungicide += realised_fungicide*field_parameters.area
             if realised_field.q == self.high_pressure_level:
                 high_pressure_count += 1.0
+
+        environmental_input = 0.0
+        if self.parameters.production.combine_environmental_inputs:
+            environmental_input = (
+                self.parameters.production.omega_n * nitrogen
+                + self.parameters.production.omega_f * fungicide
+            )
+        return StageObjectives(
+            gross_margin=gross_margin,
+            environmental_input=environmental_input,
+            high_pressure_count=high_pressure_count,
+            nitrogen=nitrogen,
+            fungicide=fungicide,
+        )
+
+    def expected_objective_vector(
+        self,
+        state: CropRotationState,
+        action: CropRotationAction,
+        next_q_marginals: tuple[tuple[float, ...], ...],
+        time: TimeIndex,
+    ) -> StageObjectives:
+        """Compute expected objectives from field-level next-q marginals."""
+        del time
+        self._validate_state_action(state, action)
+        if len(next_q_marginals) != self.parameters.structural.num_fields:
+            raise ValueError("Next-q marginals must match model field count.")
+
+        gross_margin = 0.0
+        nitrogen = 0.0
+        fungicide = 0.0
+        high_pressure_count = 0.0
+
+        q_levels = self.parameters.structural.q_levels
+        for field_index, (field, crop, q_marginal) in enumerate(
+            zip(state.fields, action.crops, next_q_marginals, strict=True)
+        ):
+            field_parameters = self.parameters.structural.field_parameters[field_index]
+            production = self.parameters.production
+
+            expected_health_factor = sum(
+                q_marginal[q] * production.health_factor[crop][q]
+                for q in q_levels
+            )
+
+            expected_fungicide = sum(
+                q_marginal[q]
+                * production.fungicide[crop]
+                * production.fungicide_adjustment[crop][q]
+                for q in q_levels
+            )
+
+            fertilization = (
+                    production.nitrogen[crop]
+                    * production.nitrogen_adjustment[crop][field.z]
+            )
+
+            expected_yield = (
+                field_parameters.area
+                * production.baseline_yield[crop]
+                * field_parameters.efficiency
+                * production.rotation_response[crop][field.z]
+                * expected_health_factor
+                * production.expected_yield_shock
+            )
+            gross_margin += (
+                production.output_price[crop] * expected_yield
+                - field_parameters.area * (production.variable_cost[crop] + fertilization * production.environmental_costs["nitrogen_cost"] + expected_fungicide * production.environmental_costs["fungicide_cost"])
+            )
+
+            nitrogen += fertilization * field_parameters.area*production.leaching_rate[crop][field.z]
+            fungicide += expected_fungicide * field_parameters.area
+            high_pressure_count += q_marginal[self.high_pressure_level]
 
         environmental_input = 0.0
         if self.parameters.production.combine_environmental_inputs:
@@ -137,6 +212,17 @@ class RewardBuilder:
     ) -> None:
         num_fields = self.parameters.structural.num_fields
         if state.num_fields != num_fields or next_state.num_fields != num_fields:
+            raise ValueError("State field count does not match model parameters.")
+        if len(action.crops) != num_fields:
+            raise ValueError("Action field count does not match model parameters.")
+
+    def _validate_state_action(
+        self,
+        state: CropRotationState,
+        action: CropRotationAction,
+    ) -> None:
+        num_fields = self.parameters.structural.num_fields
+        if state.num_fields != num_fields:
             raise ValueError("State field count does not match model parameters.")
         if len(action.crops) != num_fields:
             raise ValueError("Action field count does not match model parameters.")

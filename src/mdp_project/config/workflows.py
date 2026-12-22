@@ -12,17 +12,29 @@ from mdp_project.solvers.multiobjective_backward_induction import (
 )
 from mdp_project.utils.config import ConfigDict, load_config, load_config_with_base
 
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+CONFIG_ROOT = REPOSITORY_ROOT / "configs"
+GENERAL_OUTPUTS = REPOSITORY_ROOT / "outputs"
+GENERATED_POLICIES = REPOSITORY_ROOT / "policies" / "generated"
+
+
+def run_directory(root: str | Path, name: str) -> Path:
+    """Join an output root and a single run name without permitting path escapes."""
+    if not name or name in {".", ".."} or any(char in name for char in "/\\:"):
+        raise ValueError(f"Run name must be a single directory name: {name!r}")
+    root = Path(root).resolve()
+    target = root / name
+    if target.resolve().parent != root:
+        raise ValueError(f"Run directory must stay inside {root}")
+    return target
+
 
 def resolve_path(path: str | Path, base_dir: str | Path | None = None) -> Path:
-    """Resolve a path relative to ``base_dir`` first, then the working directory."""
+    """Resolve relative input paths against their configuration directory."""
     candidate = Path(path)
     if candidate.is_absolute():
         return candidate
-    if base_dir is not None:
-        relative_candidate = Path(base_dir) / candidate
-        if relative_candidate.exists():
-            return relative_candidate
-    return Path.cwd() / candidate
+    return (Path(base_dir) if base_dir is not None else Path.cwd()) / candidate
 
 
 def load_config_resolving_base(config_path: str | Path) -> ConfigDict:
@@ -155,6 +167,40 @@ def pareto_scalarizations_from_config(
     objective_names = list(scalarizations.get("objective_names", ()))
     if not objective_names:
         raise ValueError("Pareto scalarizations must define objective_names.")
+
+    if mode == "dichotomic":
+        if len(objective_names) != 2:
+            raise ValueError("Dichotomic Pareto search requires two objective_names.")
+        signs = {
+            **dict(pareto_config.get("objective_directions", {})),
+            **dict(scalarizations.get("signs", {})),
+        }
+        endpoint_weights = (
+            (1.0, 0.0),
+            (0.0, 1.0),
+        )
+        names = (
+            f"{objective_names[0]}_only",
+            f"{objective_names[1]}_only",
+        )
+        return [
+            WeightedSumScalarization(
+                name=name,
+                weights={
+                    objective: (
+                        -float(weight)
+                        if signs.get(objective, "maximize") == "minimize"
+                        else float(weight)
+                    )
+                    for objective, weight in zip(
+                        objective_names,
+                        weights,
+                        strict=True,
+                    )
+                },
+            )
+            for name, weights in zip(names, endpoint_weights, strict=True)
+        ]
 
     if mode == "explicit":
         rows = scalarizations.get("weights", [])

@@ -2,12 +2,23 @@
 
 from __future__ import annotations
 
+import json
+import re
 from itertools import combinations
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
+from matplotlib.figure import Figure
 
+from mdp_project.analysis.plot_style import (
+    fixed_rotation_math_label,
+    fixed_rotation_plain_label,
+    objective_axis_label,
+    objective_display_name,
+    save_figure,
+    state_variable_display_name,
+)
 from mdp_project.models.crop_rotation_params import FieldParameters
 
 
@@ -20,64 +31,107 @@ def plot_pareto_pairs(
     configured_rotations: pd.DataFrame | None = None,
 ) -> None:
     """Plot pairwise objective trade-offs and configured policy objectives."""
-    import matplotlib.pyplot as plt
 
     if pareto_points.empty or len(objective_names) < 2:
         return
 
-    color_map = _regime_colors(sorted(pareto_points["regime"].unique()))
     pairs = objective_pairs or list(combinations(objective_names, 2))
     for x_objective, y_objective in pairs:
-        fig, ax = plt.subplots(figsize=(7, 5))
-        for regime, regime_points in pareto_points.groupby("regime"):
+        fig = Figure(figsize=(7, 5))
+        ax = fig.subplots()
+        sorted_points = pareto_points.sort_values(x_objective).reset_index(drop=True)
+        label_entries: list[dict[str, Any]] = []
+        if not sorted_points.empty:
+            ax.plot(
+                sorted_points[x_objective],
+                sorted_points[y_objective],
+                color="#4C78A8",
+                linewidth=1.4,
+                alpha=0.85,
+                label="optimized dynamic frontier",
+            )
             ax.scatter(
-                regime_points[x_objective],
-                regime_points[y_objective],
-                label=regime,
+                sorted_points[x_objective],
+                sorted_points[y_objective],
                 s=60,
-                color=color_map[regime],
+                color="#4C78A8",
                 edgecolor="black",
                 linewidth=0.4,
             )
-            for _, row in regime_points.iterrows():
+            for policy_index, (_, row) in enumerate(
+                sorted_points.iterrows(),
+                start=1,
+            ):
+                policy_label = rf"$\pi_{{{policy_index}}}$"
                 ax.annotate(
-                    row["policy_name"],
+                    policy_label,
                     (row[x_objective], row[y_objective]),
                     textcoords="offset points",
                     xytext=(6, -4),
                     fontsize=6,
                 )
+                label_entries.append(
+                    _pareto_policy_label_entry(
+                        row,
+                        plot_label=f"pi_{policy_index}",
+                        policy_kind="dynamic",
+                        x_objective=x_objective,
+                        y_objective=y_objective,
+                    )
+                )
+
+        label_added: set[str] = set()
         if configured_rotations is not None:
             for _, row in configured_rotations.iterrows():
+                policy_type = str(row.get("policy_type", "benchmark"))
+                is_fixed = policy_type == "fixed_rotation"
+                marker = "D" if is_fixed else "s"
+                color = "#D62728" if is_fixed else "#6B7280"
+                label = "fixed rotation policy" if is_fixed else "benchmark policy"
+                plot_label = label if label not in label_added else None
+                label_added.add(label)
                 ax.scatter(
                     row[x_objective],
                     row[y_objective],
-                    label=f" {row['policy_name']}",
-                    s=60,
+                    label=plot_label,
+                    s=72,
+                    marker=marker,
                     color="none",
-                    edgecolor="red",
-                    linewidth=1,
+                    edgecolor=color,
+                    linewidth=1.2,
                 )
                 ax.annotate(
-                    f"{row['policy_name']}",
+                    _configured_pareto_label(row),
                     (row[x_objective], row[y_objective]),
                     textcoords="offset points",
                     xytext=(6, 4),
                     fontsize=6,
-                    color="red",
+                    color=color,
                 )
-        ax.set_xlabel(_objective_axis_label(x_objective, objective_directions))
-        ax.set_ylabel(_objective_axis_label(y_objective, objective_directions))
-        ax.set_title(f"{x_objective} vs {y_objective}")
-        ax.legend(title="Regime", fontsize=8)
+                label_entries.append(
+                    _pareto_policy_label_entry(
+                        row,
+                        plot_label=_plain_configured_pareto_label(row),
+                        policy_kind="fixed"
+                        if is_fixed
+                        else str(row.get("policy_type", "benchmark")),
+                        x_objective=x_objective,
+                        y_objective=y_objective,
+                    )
+                )
+        ax.set_xlabel(objective_axis_label(x_objective, objective_directions))
+        ax.set_ylabel(objective_axis_label(y_objective, objective_directions))
+        ax.legend(fontsize=8)
         ax.grid(True, alpha=0.25)
         fig.tight_layout()
-        fig.savefig(
-            output_dir
-            / f"pareto_pair_{_safe_name(x_objective)}_{_safe_name(y_objective)}.png",
-            dpi=200,
+        output_stem = f"pareto_pair_{_safe_name(x_objective)}_{_safe_name(y_objective)}"
+        save_figure(fig, output_dir / f"{output_stem}.png", dpi=200)
+        _write_pareto_policy_labels(
+            output_dir / f"{output_stem}_policy_labels.json",
+            objective_x=x_objective,
+            objective_y=y_objective,
+            labels=label_entries,
         )
-        plt.close(fig)
 
 
 def plot_expected_components(
@@ -85,14 +139,30 @@ def plot_expected_components(
     output_dir: Path,
 ) -> None:
     """Plot expected crop-state components over time when available."""
-    import matplotlib.pyplot as plt
 
     if expected_components.empty:
         return
-    for component in ["expected_z_per_field", "expected_q_per_field"]:
+    component_specs = [
+        (
+            "expected_potato_intensity_level_per_field",
+            ("expected_potato_intensity_level_per_field", "expected_z_per_field"),
+            "Expected potato-intensity level per field",
+        ),
+        (
+            "expected_potato_disease_level_per_field",
+            ("expected_potato_disease_level_per_field", "expected_q_per_field"),
+            "Expected potato-disease level per field",
+        ),
+    ]
+    for output_stem, candidate_columns, ylabel in component_specs:
+        component = next(
+            (column for column in candidate_columns if column in expected_components),
+            None,
+        )
         if component not in expected_components:
             continue
-        fig, ax = plt.subplots(figsize=(7, 4))
+        fig = Figure(figsize=(7, 4))
+        ax = fig.subplots()
         for policy_name, policy_frame in expected_components.groupby("policy_name"):
             ax.plot(
                 policy_frame["time"],
@@ -101,13 +171,11 @@ def plot_expected_components(
                 label=policy_name,
             )
         ax.set_xlabel("Time")
-        ax.set_ylabel(component.replace("_", " "))
-        ax.set_title(component.replace("_", " ").title())
+        ax.set_ylabel(ylabel)
         ax.grid(True, alpha=0.25)
         ax.legend(fontsize=8)
         fig.tight_layout()
-        fig.savefig(output_dir / f"{component}.png", dpi=200)
-        plt.close(fig)
+        save_figure(fig, output_dir / f"{output_stem}.png", dpi=200)
 
 
 def plot_objectives_by_time(
@@ -115,7 +183,6 @@ def plot_objectives_by_time(
     output_dir: Path,
 ) -> None:
     """Plot objective totals over time when available."""
-    import matplotlib.pyplot as plt
 
     if objective_by_time.empty:
         return
@@ -125,7 +192,8 @@ def plot_objectives_by_time(
         if col not in ["time", "policy_name", "evaluation_method", "policy_type"]
     ]
     for objective in objective_columns:
-        fig, ax = plt.subplots(figsize=(7, 4))
+        fig = Figure(figsize=(7, 4))
+        ax = fig.subplots()
         for policy_name, policy_frame in objective_by_time.groupby("policy_name"):
             ax.plot(
                 policy_frame["time"],
@@ -134,21 +202,24 @@ def plot_objectives_by_time(
                 label=policy_name,
             )
         ax.set_xlabel("Time")
-        ax.set_ylabel(objective.replace("_", " "))
-        ax.set_title(objective.replace("_", " ").title())
+        ax.set_ylabel(objective_display_name(objective))
         ax.grid(True, alpha=0.25)
         ax.legend(fontsize=8)
         fig.tight_layout()
-        fig.savefig(output_dir / f"{_safe_name(objective)}_over_time.png", dpi=200)
-        plt.close(fig)
+        save_figure(
+            fig,
+            output_dir / f"{_safe_name(objective)}_over_time.png",
+            dpi=200,
+        )
 
 
 def plot_objectives_total(
     objective_totals: pd.DataFrame,
     output_dir: Path,
+    *,
+    secondary_axis_objectives: list[str] | None = None,
 ) -> None:
     """Bar plot of objectives total."""
-    import matplotlib.pyplot as plt
     import numpy as np
 
     if objective_totals.empty:
@@ -165,11 +236,18 @@ def plot_objectives_total(
     if not objective_columns:
         return
 
-    secondary_axis_objectives = [
-        objective
-        for objective in objective_columns
-        if "disease" in objective.lower() or "pressure" in objective.lower()
-    ]
+    if secondary_axis_objectives is None:
+        secondary_axis_objectives = [
+            objective
+            for objective in objective_columns
+            if "disease" in objective.lower() or "pressure" in objective.lower()
+        ]
+    else:
+        secondary_axis_objectives = [
+            objective
+            for objective in secondary_axis_objectives
+            if objective in objective_columns
+        ]
 
     primary_axis_objectives = [
         objective
@@ -178,7 +256,8 @@ def plot_objectives_total(
     ]
     plotted_objectives = primary_axis_objectives + secondary_axis_objectives
 
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig = Figure(figsize=(10, 6))
+    ax = fig.subplots()
     ax_right = ax.twinx() if secondary_axis_objectives else None
 
     x = np.arange(len(plotted_objectives))
@@ -219,12 +298,19 @@ def plot_objectives_total(
     ax.set_xlabel("Objective")
     ax.set_ylabel("Total Objective Value")
     if ax_right is not None:
-        ax_right.set_ylabel("High-level disease count objective value")
+        ax_right.set_ylabel(
+            ", ".join(
+                objective_display_name(objective)
+                for objective in secondary_axis_objectives
+            )
+            + " objective value"
+        )
 
-    ax.set_title("Total Objectives by Policy")
     ax.set_xticks(x + width * (len(objective_totals) - 1) / 2)
     ax.set_xticklabels(
-        [_safe_name(obj) for obj in plotted_objectives], rotation=45, ha="right"
+        [objective_display_name(obj) for obj in plotted_objectives],
+        rotation=45,
+        ha="right",
     )
     ax.grid(True, alpha=0.25, axis="y")
     ax.legend(
@@ -235,8 +321,19 @@ def plot_objectives_total(
     )
 
     fig.tight_layout()
-    fig.savefig(output_dir / "total_objectives.png", dpi=200)
-    plt.close(fig)
+    suffix = (
+        "_with_"
+        + "_".join(_safe_name(objective) for objective in secondary_axis_objectives)
+        if secondary_axis_objectives
+        else ""
+    )
+    save_figure(
+        fig,
+        output_dir / f"total_objectives{suffix}.png",
+        dpi=200,
+    )
+    if secondary_axis_objectives:
+        save_figure(fig, output_dir / "total_objectives.png", dpi=200)
 
 
 def plot_heatmap(
@@ -250,7 +347,6 @@ def plot_heatmap(
     ax: Any | None = None,
 ) -> None:
     """Plot a categorical crop-choice heatmap from saved heatmap data."""
-    import matplotlib.pyplot as plt
     from matplotlib.colors import ListedColormap
 
     if heatmap_data.empty:
@@ -283,22 +379,16 @@ def plot_heatmap(
     cmap = ListedColormap(colours, name="crop_actions", N=len(colours))
     cmap.set_bad(color="white")
     if ax is None:
-        fig, ax = plt.subplots(figsize=(6, 5))
+        fig = Figure(figsize=(6, 5))
+        ax = fig.subplots()
     else:
         fig = ax.get_figure()
     image = ax.imshow(matrix, cmap=cmap, aspect="auto", origin="lower")
     ax.set_xticks(range(len(x_values)), labels=x_values)
     ax.set_yticks(range(len(y_values)), labels=y_values)
-    ax.set_xlabel(x_dimension)
-    ax.set_ylabel(y_dimension)
-    if field_param:
-        ax.set_title(
-            f"{title}\n"
-            f"(Field area: {field_param.area}, "
-            f"efficiency: {field_param.efficiency})"
-        )
-    else:
-        ax.set_title(title)
+    ax.set_xlabel(state_variable_display_name(x_dimension))
+    ax.set_ylabel(state_variable_display_name(y_dimension))
+    del title, field_param
     cbar_actions = [action for action in visible_actions if action in action_to_code]
     cbar = fig.colorbar(
         image, ax=ax, ticks=[action_to_code[action] for action in cbar_actions]
@@ -307,8 +397,7 @@ def plot_heatmap(
     cbar.set_label("Selected crop")
     if output_path is not None:
         fig.tight_layout()
-        fig.savefig(output_path, dpi=200)
-        plt.close(fig)
+        save_figure(fig, output_path, dpi=200)
 
 
 def plot_heatmaps_combined(
@@ -321,10 +410,10 @@ def plot_heatmaps_combined(
     field_param: Any = None,
 ) -> None:
     """Plot multiple heatmaps for different timesteps in a single figure."""
-    import matplotlib.pyplot as plt
 
     num_timesteps = len(frames_by_time)
-    fig, axes = plt.subplots(1, num_timesteps, figsize=(5 * num_timesteps, 4))
+    fig = Figure(figsize=(5 * num_timesteps, 4))
+    axes = fig.subplots(1, num_timesteps)
     if num_timesteps == 1:
         axes = [axes]
 
@@ -340,16 +429,9 @@ def plot_heatmaps_combined(
             field_param=None,
             ax=axes[idx],
         )
-    fig.suptitle(
-        f"{title}\n"
-        f"(Field area: {field_param.area}, "
-        f"efficiency: {field_param.efficiency})",
-        fontsize=12,
-        y=1.02,
-    )
-    plt.tight_layout()
-    plt.savefig(output_path, dpi=150, bbox_inches="tight")
-    plt.close()
+    del title, field_param
+    fig.tight_layout()
+    save_figure(fig, output_path, dpi=150, bbox_inches="tight")
 
 
 def _cell_value(
@@ -367,27 +449,95 @@ def _cell_value(
     return str(cell.iloc[0]["selected_crop"])
 
 
-def _objective_axis_label(
-    objective_name: str,
-    objective_directions: dict[str, str],
-) -> str:
-    direction = objective_directions.get(objective_name)
-    return f"{objective_name} ({direction})" if direction else objective_name
+def _configured_pareto_label(row: pd.Series) -> str:
+    break_years = _fixed_break_years(row)
+    if row.get("policy_type") == "fixed_rotation" and break_years is not None:
+        return fixed_rotation_math_label(break_years)
+    return str(row.get("policy_name", "configured"))
 
 
-def _regime_colors(regimes: list[str]) -> dict[str, str]:
-    palette = [
-        "#4C78A8",
-        "#F58518",
-        "#54A24B",
-        "#B279A2",
-        "#E45756",
-        "#72B7B2",
-        "#FF9DA6",
-    ]
+def _plain_configured_pareto_label(row: pd.Series) -> str:
+    break_years = _fixed_break_years(row)
+    if row.get("policy_type") == "fixed_rotation" and break_years is not None:
+        return fixed_rotation_plain_label(break_years)
+    return str(row.get("policy_name", "configured"))
+
+
+def _fixed_break_years(row: pd.Series) -> int | None:
+    if pd.notna(row.get("break_years")):
+        return int(row["break_years"])
+    policy_name = str(row.get("policy_name", ""))
+    match = re.search(r"fixed_rotation_(?:break_)?(\d+)", policy_name)
+    if match:
+        return int(match.group(1))
+    match = re.search(r"break_(\d+)", policy_name)
+    if match:
+        return int(match.group(1))
+    return None
+
+
+def _pareto_policy_label_entry(
+    row: pd.Series,
+    *,
+    plot_label: str,
+    policy_kind: str,
+    x_objective: str,
+    y_objective: str,
+) -> dict[str, Any]:
     return {
-        regime: palette[index % len(palette)] for index, regime in enumerate(regimes)
+        "plot_label": plot_label,
+        "policy_name": _json_value(row.get("policy_name")),
+        "policy_type": policy_kind,
+        "source_policy_type": _json_value(row.get("policy_type")),
+        "objective_x": x_objective,
+        "objective_y": y_objective,
+        "x_value": _json_value(row.get(x_objective)),
+        "y_value": _json_value(row.get(y_objective)),
+        "break_years": _fixed_break_years(row),
+        "scalarization": _row_scalarization(row) if policy_kind == "dynamic" else None,
     }
+
+
+def _row_scalarization(row: pd.Series) -> dict[str, Any] | None:
+    weights = {
+        str(column).removeprefix("weight_"): _json_value(row.get(column))
+        for column in row.index
+        if str(column).startswith("weight_") and pd.notna(row.get(column))
+    }
+    scalarization: dict[str, Any] = {}
+    if weights:
+        scalarization["weights"] = weights
+    if "lambda_weight" in row and pd.notna(row.get("lambda_weight")):
+        scalarization["lambda_weight"] = _json_value(row.get("lambda_weight"))
+    return scalarization or None
+
+
+def _write_pareto_policy_labels(
+    path: Path,
+    *,
+    objective_x: str,
+    objective_y: str,
+    labels: list[dict[str, Any]],
+) -> None:
+    payload = {
+        "objective_x": objective_x,
+        "objective_y": objective_y,
+        "policies": labels,
+    }
+    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
+def _json_value(value: Any) -> Any:
+    if value is None:
+        return None
+    try:
+        if pd.isna(value):
+            return None
+    except TypeError:
+        pass
+    if hasattr(value, "item"):
+        return value.item()
+    return value
 
 
 def _safe_name(value: str) -> str:

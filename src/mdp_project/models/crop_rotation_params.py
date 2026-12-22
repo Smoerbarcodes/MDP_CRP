@@ -56,6 +56,8 @@ class ProductionParameters:
     health_factor: Mapping[CropRegime, Mapping[int, float]]
     nitrogen_adjustment: Mapping[CropRegime, Mapping[int, float]]
     fungicide_adjustment: Mapping[CropRegime, Mapping[int, float]]
+    environmental_costs: Mapping[str, float]
+    leaching_rate: Mapping[CropRegime, Mapping[int, float]]
     yield_shock_distribution: tuple[tuple[float, float], ...]
     omega_n: float
     omega_f: float
@@ -101,8 +103,9 @@ def baseline_crop_rotation_parameters(
         FieldParameters(area=6.0, efficiency=1.01),
         FieldParameters(area=5.0, efficiency=1.10),
     )[:num_fields]
+    baseline_initial_fields = ((0, 0), (3, 0), (2, 0), (1, 0))
     initial_state = CropRotationState.from_tuples(
-        tuple((0, 0) for _ in range(num_fields))
+        baseline_initial_fields[:num_fields]
     )
 
     infection_matrix = (
@@ -119,27 +122,27 @@ def baseline_crop_rotation_parameters(
             CropRegime.WHEAT: 8000.0,
         },
         output_price={
-            CropRegime.POTATO: 0.18,
-            CropRegime.WHEAT: 0.22,
+            CropRegime.POTATO: 0.15,
+            CropRegime.WHEAT: 0.24,
         },
         variable_cost={
-            CropRegime.POTATO: 3500.0,
-            CropRegime.WHEAT: 900.0,
+            CropRegime.POTATO: 2200,
+            CropRegime.WHEAT: 500,
         },
         nitrogen={
             CropRegime.POTATO: 180.0,
             CropRegime.WHEAT: 120.0,
         },
         fungicide={
-            CropRegime.POTATO: 1.0,
+            CropRegime.POTATO: 0.5,
             CropRegime.WHEAT: 0.0,
         },
         rotation_response={
-            CropRegime.POTATO: {0: 1.00, 1: 0.9, 2: 0.75, 3: 0.6},
+            CropRegime.POTATO: {0: 1.00, 1: 0.95, 2: 0.85, 3: 0.65},
             CropRegime.WHEAT: {0: 1.00, 1: 1.00, 2: 1.00, 3: 1.00},
         },
         health_factor={
-            CropRegime.POTATO: {0: 1.00, 1: 0.80, 2: 0.45},
+            CropRegime.POTATO: {0: 1.00, 1: 0.85, 2: 0.6},
             CropRegime.WHEAT: {0: 1.00, 1: 1.00, 2: 1.00},
         },
         nitrogen_adjustment={
@@ -147,8 +150,16 @@ def baseline_crop_rotation_parameters(
             CropRegime.WHEAT: {0: 1.00, 1: 1.00, 2: 1.00, 3: 1.00},
         },
         fungicide_adjustment={
-            CropRegime.POTATO: {0: 1.00, 1: 1.25, 2: 1.60},
+            CropRegime.POTATO: {0: 0.2, 1: 1.00, 2: 1.60},
             CropRegime.WHEAT: {0: 1.00, 1: 1.00, 2: 1.00},
+        },
+        environmental_costs={
+            "nitrogen_cost": 1.34,
+            "fungicide_cost": 125
+        },
+        leaching_rate={
+            CropRegime.POTATO: {0: 0.13, 1: 0.15, 2: 0.18, 3: 0.25},
+            CropRegime.WHEAT: {0: 0.08, 1: 0.08, 2: 0.08, 3: 0.08},
         },
         yield_shock_distribution=((0.85, 0.20), (1.00, 0.60), (1.15, 0.20)),
         omega_n=1.0,

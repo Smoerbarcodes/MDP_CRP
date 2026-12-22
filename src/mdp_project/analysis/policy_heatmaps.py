@@ -7,6 +7,7 @@ from typing import Any
 
 import pandas as pd
 
+from mdp_project.analysis.plot_style import state_variable_output_name
 from mdp_project.core.actions import CropRotationAction
 from mdp_project.core.policies import BasePolicy
 from mdp_project.core.states import CropRotationState
@@ -84,6 +85,19 @@ def policy_heatmap_frame(
             row["selected_crop"] = action.as_strings()[selected_field]
             rows.append(row)
     return pd.DataFrame(rows)
+
+
+def heatmap_output_frame(
+    frame: pd.DataFrame,
+    x_dimension: str,
+    y_dimension: str,
+) -> pd.DataFrame:
+    """Return heatmap data with user-facing state-variable column names."""
+    rename_map = {
+        dimension: state_variable_output_name(dimension)
+        for dimension in (x_dimension, y_dimension)
+    }
+    return frame.rename(columns=rename_map)
 
 
 def _state_from_dimensions(

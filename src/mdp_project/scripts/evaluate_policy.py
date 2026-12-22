@@ -10,6 +10,7 @@ from typing import Any
 import pandas as pd
 
 from mdp_project.analysis.diagnostics import action_gap_frame, marginal_value_frame
+from mdp_project.analysis.latex_tables import write_policy_performance_table
 from mdp_project.analysis.plotting import (
     plot_expected_components,
     plot_heatmaps_combined,
@@ -25,24 +26,35 @@ from mdp_project.analysis.policy_evaluation import (
     terminal_distribution_frame,
     trajectory_summary_frame,
 )
-from mdp_project.analysis.policy_heatmaps import policy_heatmap_frame
+from mdp_project.analysis.policy_heatmaps import (
+    heatmap_output_frame,
+    policy_heatmap_frame,
+)
 from mdp_project.analysis.policy_summaries import (
     expected_component_by_time_frame,
     policy_summary_frame,
 )
 from mdp_project.config.model_config import build_mdp, load_model_config
 from mdp_project.config.workflows import (
+    CONFIG_ROOT,
+    GENERAL_OUTPUTS,
     evaluation_objectives,
     load_config_resolving_base,
     require_model_config_path,
     resolve_path,
+    run_directory,
     validate_heatmap_config,
     workflow_section,
 )
 from mdp_project.policies.policy_factory import BuiltPolicy, build_policy_from_config
 
 
-def evaluate_configured_policy(config_path: str | Path) -> dict[str, Any]:
+def evaluate_configured_policy(
+    config_path: str | Path,
+    *,
+    output_dir: str | Path | None = None,
+    policy_path: Path | None = None,
+) -> dict[str, Any]:
     """Run single-policy evaluation from an explicit evaluation config."""
     config_path = Path(config_path)
     workflow_config = load_config_resolving_base(config_path)
@@ -58,17 +70,23 @@ def evaluate_configured_policy(config_path: str | Path) -> dict[str, Any]:
         horizon=mdp.horizon,
         num_fields=dict(model_config.get("model", {})).get("num_fields"),
     )
+    policy_config = dict(evaluate_config["policy"])
+    if policy_path is not None:
+        policy_config.update(type="saved_artifact", path=policy_path.resolve())
     built_policy = build_policy_from_config(
-        dict(evaluate_config["policy"]),
+        policy_config,
         mdp,
         base_dir=config_path.parent,
-        evaluation_objectives=objectives,
+        model_config=model_config,
         model_config_sha256=str(model_config.get("_model_config_sha256")),
+        model_implementation_sha256=str(
+            model_config.get("_model_implementation_sha256")
+        ),
     )
 
-    output_dir = Path(evaluate_config.get("output_dir", "outputs/evaluations"))
+    output_dir = output_dir or evaluate_config.get("output_dir", GENERAL_OUTPUTS / "evaluations")
     run_name = str(evaluate_config.get("evaluation_run_name", built_policy.name))
-    run_dir = output_dir / run_name
+    run_dir = run_directory(output_dir, run_name)
     tables_dir = run_dir
     heatmap_dir = run_dir / "heatmaps"
     diagnostics_dir = run_dir / "mechanism_diagnostics"
@@ -82,7 +100,7 @@ def evaluate_configured_policy(config_path: str | Path) -> dict[str, Any]:
         mdp,
         built_policy,
         primary_result,
-        results[1:] if len(results) > 1 else [],
+        [result for result in results if result.method == "simulation"],
         evaluate_config,
         run_dir,
         heatmap_dir,
@@ -97,10 +115,14 @@ def evaluate_configured_policy(config_path: str | Path) -> dict[str, Any]:
         "output_directory": str(run_dir),
         "model_config_path": str(model_config.get("_model_config_path")),
         "model_config_sha256": str(model_config.get("_model_config_sha256")),
+        "model_implementation_sha256": str(
+            model_config.get("_model_implementation_sha256")
+        ),
         "solver_called": False,
         "evaluation_methods": [result.method for result in results],
         "skipped_metrics": [
-            "Field health is not exposed separately; q is used for disease pressure.",
+            "Field health is not exposed separately; potato-disease level is used "
+            "for disease pressure.",
             "Low terminal health is skipped unless a health component is added.",
         ],
     }
@@ -179,9 +201,15 @@ def _write_single_policy_outputs(
         run_dir / "crop_frequency_summary.csv",
         index=False,
     )
-    policy_summary_frame([primary_result], scalarizations).to_csv(
+    rotation_summary = policy_summary_frame([primary_result], scalarizations)
+    rotation_summary.to_csv(
         run_dir / "rotation_summary.csv",
         index=False,
+    )
+    write_policy_performance_table(
+        rotation_summary,
+        run_dir / "rotation_summary_table.tex",
+        label="tab:rotation_summary",
     )
     state_marginals_frame(primary_result).to_csv(
         run_dir / "state_marginals_by_time.csv",
@@ -263,7 +291,10 @@ def _write_heatmaps(
             file_stem = (
                 f"heatmap_{built_policy.name}_field_{selected_field}_time_{time}"
             )
-            frame.to_csv(heatmap_dir / f"{file_stem}.csv", index=False)
+            heatmap_output_frame(frame, x_dimension, y_dimension).to_csv(
+                heatmap_dir / f"{file_stem}.csv",
+                index=False,
+            )
             plot_heatmaps_combined(
                 frames_by_time,
                 x_dimension,
@@ -357,14 +388,18 @@ def _write_risk_summary(
 
 
 def main() -> None:
+    """Run the single-policy evaluation command."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--config",
-        default="configs/evaluate/evaluate_policy_example.yaml",
+        default=CONFIG_ROOT / "evaluate.yaml",
         help="Path to evaluation YAML configuration.",
     )
+    parser.add_argument("--policy", type=Path, help="Override the saved policy file or directory.")
     args = parser.parse_args()
-    metadata = evaluate_configured_policy(args.config)
+    metadata = evaluate_configured_policy(
+        args.config, output_dir=GENERAL_OUTPUTS / "evaluations", policy_path=args.policy
+    )
     print(f"Policy evaluation saved to {metadata['output_directory']}")
 
 

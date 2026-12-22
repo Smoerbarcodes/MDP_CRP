@@ -33,6 +33,18 @@ class WeightedSumScalarization:
             )
         return scalar_reward
 
+    def scalarize_object(self, objectives: object, time: TimeIndex) -> float:
+        """Return the scalar reward from an object with objective attributes."""
+        scalar_reward = 0.0
+        for component_name, weight in self.weights.items():
+            discount = self.component_discounts.get(component_name, 1.0)
+            scalar_reward += (
+                weight
+                * (discount**time)
+                * float(getattr(objectives, component_name, 0.0))
+            )
+        return scalar_reward
+
 
 @dataclass(frozen=True, slots=True)
 class MultiObjectiveSolverResult(Generic[StateT, ActionT]):
@@ -54,6 +66,11 @@ class ScalarizedMDPView(FiniteHorizonMDP[StateT, ActionT], Generic[StateT, Actio
         super().__init__(horizon=mdp.horizon, discount_factor=1.0)
         self.mdp = mdp
         self.scalarization = scalarization
+        self.transitions_are_validated = getattr(
+            mdp,
+            "transitions_are_validated",
+            False,
+        )
 
     def initial_state(self) -> StateT:
         return self.mdp.initial_state()
@@ -69,6 +86,17 @@ class ScalarizedMDPView(FiniteHorizonMDP[StateT, ActionT], Generic[StateT, Actio
     ):
         return self.mdp.transition_probabilities(state, action, time)
 
+    def transition_indices_probabilities(
+        self,
+        state: StateT,
+        action: ActionT,
+        time: TimeIndex,
+    ):
+        transition_indices = getattr(self.mdp, "transition_indices_probabilities", None)
+        if not callable(transition_indices):
+            raise AttributeError("Underlying MDP does not expose indexed transitions.")
+        return transition_indices(state, action, time)
+
     def reward(
         self,
         state: StateT,
@@ -81,8 +109,26 @@ class ScalarizedMDPView(FiniteHorizonMDP[StateT, ActionT], Generic[StateT, Actio
             action,
             next_state,
             time,
-        ).as_dict()
-        return self.scalarization.scalarize(objectives, time)
+        )
+        return self.scalarization.scalarize_object(objectives, time)
+
+    def expected_reward(
+        self,
+        state: StateT,
+        action: ActionT,
+        time: TimeIndex,
+    ) -> float:
+        expected_objective_vector = getattr(self.mdp, "expected_objective_vector", None)
+        if callable(expected_objective_vector):
+            objectives = expected_objective_vector(state, action, time)
+            return self.scalarization.scalarize_object(objectives, time)
+
+        expected_value = 0.0
+        for next_state, probability in self.transition_probabilities(
+            state, action, time
+        ):
+            expected_value += probability * self.reward(state, action, next_state, time)
+        return expected_value
 
     def is_terminal(self, state: StateT, time: TimeIndex) -> bool:
         return self.mdp.is_terminal(state, time)
@@ -92,6 +138,35 @@ class ScalarizedMDPView(FiniteHorizonMDP[StateT, ActionT], Generic[StateT, Actio
         if callable(state_method):
             return tuple(state_method())
         return self._collect_reachable_states()
+
+    def states_by_time(self) -> dict[TimeIndex, tuple[StateT, ...]]:
+        states_by_time_method = getattr(self.mdp, "states_by_time", None)
+        if callable(states_by_time_method):
+            return states_by_time_method()
+        states = self.states()
+        return {time: states for time in range(self.horizon + 1)}
+
+    def state_indices_by_time(self) -> dict[TimeIndex, tuple[int, ...]]:
+        state_indices_by_time_method = getattr(self.mdp, "state_indices_by_time", None)
+        if not callable(state_indices_by_time_method):
+            raise AttributeError("Underlying MDP does not expose indexed states.")
+        return state_indices_by_time_method()
+
+    def state_from_index(self, state_index: int) -> StateT:
+        state_from_index_method = getattr(self.mdp, "state_from_index", None)
+        if not callable(state_from_index_method):
+            raise AttributeError("Underlying MDP does not expose indexed states.")
+        return state_from_index_method(state_index)
+
+    def state_index(self, state: StateT) -> int:
+        state_index_method = getattr(self.mdp, "state_index", None)
+        if not callable(state_index_method):
+            raise AttributeError("Underlying MDP does not expose indexed states.")
+        return state_index_method(state)
+
+    @property
+    def num_indexed_states(self) -> int:
+        return int(self.mdp.num_indexed_states)
 
     def _collect_reachable_states(self) -> tuple[StateT, ...]:
         seen: set[StateT] = {self.initial_state()}

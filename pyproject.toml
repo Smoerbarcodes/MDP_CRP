@@ -4,23 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mdp-project"
-version = "0.1.0"
-description = "Research package for Markov Decision Process models and solvers."
+version = "1.0.0"
+description = "Reproduction code for Markov Decision Processes for Crop Rotation Problems."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13,<3.14"
 dependencies = [
-    "numpy>=1.26",
-    "pandas>=2.1",
-    "PyYAML>=6.0",
-    "matplotlib>=3.8",
+    "numpy==2.4.4",
+    "pandas==3.0.2",
+    "PyYAML==6.0.3",
+    "matplotlib==3.10.8",
 ]
 
 [project.optional-dependencies]
-dev = [
-    "pytest>=7.4",
-    "ruff>=0.1",
-    "mypy>=1.7",
-]
+test = ["pytest==9.0.3"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -32,11 +28,7 @@ addopts = "-q -p no:cacheprovider"
 
 [tool.ruff]
 line-length = 88
-target-version = "py311"
+target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
-
-[tool.mypy]
-python_version = "3.11"
-packages = ["mdp_project"]

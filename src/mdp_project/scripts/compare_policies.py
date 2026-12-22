@@ -9,6 +9,8 @@ from typing import Any
 
 import pandas as pd
 
+from mdp_project.analysis.latex_tables import write_policy_performance_table
+from mdp_project.analysis.paper_policy_artifacts import PolicyRecorder
 from mdp_project.analysis.plotting import (
     plot_expected_components,
     plot_heatmap,
@@ -21,17 +23,23 @@ from mdp_project.analysis.policy_evaluation import (
     objective_by_time_frame,
     objective_totals_frame,
 )
-from mdp_project.analysis.policy_heatmaps import policy_heatmap_frame
+from mdp_project.analysis.policy_heatmaps import (
+    heatmap_output_frame,
+    policy_heatmap_frame,
+)
 from mdp_project.analysis.policy_summaries import (
     expected_component_by_time_frame,
     policy_summary_frame,
 )
 from mdp_project.config.model_config import build_mdp, load_model_config
 from mdp_project.config.workflows import (
+    CONFIG_ROOT,
+    GENERAL_OUTPUTS,
     evaluation_objectives,
     load_config_resolving_base,
     require_model_config_path,
     resolve_path,
+    run_directory,
     workflow_section,
 )
 from mdp_project.policies.policy_factory import BuiltPolicy, build_policy_from_config
@@ -40,7 +48,13 @@ from mdp_project.solvers.multiobjective_backward_induction import (
 )
 
 
-def compare_policies(config_path: str | Path) -> dict[str, Any]:
+def compare_policies(
+    config_path: str | Path,
+    *,
+    output_dir: str | Path | None = None,
+    policy_paths: dict[str, Path] | None = None,
+    policy_recorder: PolicyRecorder | None = None,
+) -> dict[str, Any]:
     """Compare saved artifacts, fixed rotations, and other configured policies."""
     config_path = Path(config_path)
     workflow_config = load_config_resolving_base(config_path)
@@ -54,20 +68,27 @@ def compare_policies(config_path: str | Path) -> dict[str, Any]:
     policy_configs = list(compare_config.get("policies", ()))
     if not policy_configs:
         raise ValueError("compare.policies must contain at least one policy.")
+    if policy_paths:
+        for policy_config in policy_configs:
+            if policy_config["name"] in policy_paths:
+                policy_config["path"] = policy_paths[policy_config["name"]]
     policies = [
         build_policy_from_config(
             dict(policy_config),
             mdp,
             base_dir=config_path.parent,
-            evaluation_objectives=objectives,
+            model_config=model_config,
             model_config_sha256=str(model_config.get("_model_config_sha256")),
+            model_implementation_sha256=str(
+                model_config.get("_model_implementation_sha256")
+            ),
         )
         for policy_config in policy_configs
     ]
 
-    output_dir = Path(compare_config.get("output_dir", "outputs/comparisons"))
+    output_dir = output_dir or compare_config.get("output_dir", GENERAL_OUTPUTS / "comparisons")
     run_name = str(compare_config.get("comparison_run_name", "policy_comparison"))
-    run_dir = output_dir / run_name
+    run_dir = run_directory(output_dir, run_name)
     plots_dir = run_dir / "plots"
     heatmap_dir = run_dir / "heatmaps"
     for directory in (run_dir, plots_dir, heatmap_dir):
@@ -75,16 +96,38 @@ def compare_policies(config_path: str | Path) -> dict[str, Any]:
 
     results = evaluate_all_policies(mdp, policies, compare_config, objectives)
     primary_results = results["exact"] or results["simulation"]
+    if policy_recorder is not None:
+        for built, config_row, evaluation in zip(policies, policy_configs, results["exact"], strict=True):
+            policy_recorder.record(
+                mdp, model_config, built.policy, evaluation,
+                scalarization=built.artifact.scalarization if built.artifact else None,
+                role="comparison",
+                scenario=config_row.get("scenario", "baseline"),
+                evaluation_scenario="baseline",
+                **{key: config_row[key] for key in ("break_years", "potato_crop", "wheat_crop", "start_with")
+                   if key in config_row},
+            )
 
     objectives_totals = objective_totals_frame(primary_results)
     objectives_totals.to_csv(run_dir / "objective_totals.csv", index=False)
-    plot_objectives_total(objectives_totals, plots_dir)
+    plot_config = dict(compare_config.get("plots", {}))
+    plot_objectives_total(
+        objectives_totals,
+        plots_dir,
+        secondary_axis_objectives=list(plot_config.get("secondary_axis_objectives", ()))
+        or None,
+    )
 
     scalarizations = _comparison_scalarizations(compare_config, policies)
     comparison = policy_summary_frame(primary_results, scalarizations)
     comparison = _attach_policy_metadata(comparison, policies)
     comparison.to_csv(run_dir / "policy_comparison.csv", index=False)
     comparison.to_csv(run_dir / "rotation_metric_comparison.csv", index=False)
+    write_policy_performance_table(
+        comparison,
+        run_dir / "policy_comparison_table.tex",
+        label="tab:policy_comparison",
+    )
     _risk_metric_summary(results["simulation"]).to_csv(
         run_dir / "risk_metric_comparison.csv",
         index=False,
@@ -112,6 +155,9 @@ def compare_policies(config_path: str | Path) -> dict[str, Any]:
         "output_directory": str(run_dir),
         "model_config_path": str(model_config.get("_model_config_path")),
         "model_config_sha256": str(model_config.get("_model_config_sha256")),
+        "model_implementation_sha256": str(
+            model_config.get("_model_implementation_sha256")
+        ),
         "solver_called": False,
     }
     (run_dir / "metadata.json").write_text(
@@ -234,7 +280,10 @@ def _write_comparison_heatmaps(
                     fixed_values=fixed_values,
                 )
                 file_stem = f"heatmap_{policy.name}_field_{selected_field}_time_{time}"
-                frame.to_csv(heatmap_dir / f"{file_stem}.csv", index=False)
+                heatmap_output_frame(frame, x_dimension, y_dimension).to_csv(
+                    heatmap_dir / f"{file_stem}.csv",
+                    index=False,
+                )
                 valid_frame = frame[frame["valid"]] if "valid" in frame else frame
                 plot_heatmap(
                     valid_frame,
@@ -246,14 +295,15 @@ def _write_comparison_heatmaps(
 
 
 def main() -> None:
+    """Run the policy-comparison command."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--config",
-        default="configs/compare/compare_policies_example.yaml",
+        default=CONFIG_ROOT / "compare.yaml",
         help="Path to comparison YAML configuration.",
     )
     args = parser.parse_args()
-    metadata = compare_policies(args.config)
+    metadata = compare_policies(args.config, output_dir=GENERAL_OUTPUTS / "comparisons")
     print(f"Policy comparison saved to {metadata['output_directory']}")
 
 

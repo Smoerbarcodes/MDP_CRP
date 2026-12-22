@@ -9,11 +9,14 @@ from __future__ import annotations
 
 import random
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass, field
+from math import fsum, sqrt
 from typing import TYPE_CHECKING, Any
 
 import pandas as pd
 
+from mdp_project.analysis.plot_style import state_variable_display_name
 from mdp_project.core.actions import CropRotationAction
 from mdp_project.core.policies import BasePolicy
 from mdp_project.core.states import CropRotationState
@@ -171,6 +174,79 @@ def evaluate_policy_exact(
     )
 
 
+def exact_policy_objective_summary(
+    mdp: FiniteHorizonMDP[StateT, ActionT],
+    policy: BasePolicy,
+    evaluation: PolicyEvaluationResult,
+    objective_names: Sequence[str],
+) -> list[dict[str, Any]]:
+    """Summarize undiscounted trajectory totals from an exact policy evaluation."""
+    if evaluation.method != "exact_forward":
+        raise ValueError("Exact objective moments require an exact forward evaluation.")
+
+    objective_indices = range(len(objective_names))
+    zero = (0.0,) * len(objective_names)
+    next_moments = {
+        state: (zero, zero) for state in evaluation.state_distributions[mdp.horizon]
+    }
+    for time in mdp.backward_stages():
+        moments = {}
+        for state, state_probability in evaluation.state_distributions[time].items():
+            if state_probability <= 0.0:
+                continue
+            actions = () if mdp.is_terminal(state, time) else mdp.actions(state, time)
+            if not actions:
+                moments[state] = next_moments[state]
+                continue
+
+            action = policy.action(state, time, actions)
+            branches = []
+            for next_state, probability in mdp.transition_probabilities(
+                state, action, time
+            ):
+                if probability <= 0.0:
+                    continue
+                future_means, future_variances = next_moments[next_state]
+                rewards = _objective_vector_as_dict(mdp, state, action, next_state, time)
+                branch_means = tuple(
+                    rewards.get(name, 0.0) + future_mean
+                    for name, future_mean in zip(objective_names, future_means, strict=True)
+                )
+                branches.append((probability, branch_means, future_variances))
+
+            means = tuple(
+                fsum(
+                    probability * branch_means[i]
+                    for probability, branch_means, _ in branches
+                )
+                for i in objective_indices
+            )
+            # Total variance combines variation within future trajectories and
+            # variation between their conditional means, including this stage's reward.
+            variances = tuple(
+                fsum(
+                    probability * (branch_variances[i] + (branch_means[i] - means[i]) ** 2)
+                    for probability, branch_means, branch_variances in branches
+                )
+                for i in objective_indices
+            )
+            moments[state] = means, variances
+        next_moments = moments
+
+    _, variances = next_moments[mdp.initial_state()]
+    return [
+        {
+            "policy_id": evaluation.policy_name,
+            "policy_name": evaluation.policy_name,
+            "policy_type": evaluation.policy_type,
+            "objective": name,
+            "mean": evaluation.objective_totals.get(name, 0.0),
+            "standard_deviation": sqrt(variance),
+        }
+        for name, variance in zip(objective_names, variances, strict=True)
+    ]
+
+
 def evaluate_policy_simulation(
     mdp: FiniteHorizonMDP[StateT, ActionT],
     policy: BasePolicy,
@@ -296,27 +372,88 @@ def objective_by_time_frame(results: list[PolicyEvaluationResult]) -> pd.DataFra
     return pd.DataFrame(rows)
 
 
+def simulation_objective_summary(
+    results: list[PolicyEvaluationResult],
+    objective_names: list[str] | None = None,
+) -> pd.DataFrame:
+    """Return sample means and standard deviations of simulated objective totals."""
+    rows: list[dict[str, Any]] = []
+    for result in results:
+        if result.method != "simulation":
+            continue
+        if not result.simulation_trajectories:
+            continue
+        trajectories = pd.DataFrame(result.simulation_trajectories)
+        if trajectories.empty or "replication" not in trajectories:
+            continue
+        objectives = objective_names or [
+            column
+            for column in trajectories.columns
+            if column
+            not in {
+                "policy_name",
+                "policy_type",
+                "replication",
+                "time",
+                "state",
+                "action",
+                "next_state",
+            }
+            and pd.api.types.is_numeric_dtype(trajectories[column])
+        ]
+        for objective_name in objectives:
+            if objective_name not in trajectories:
+                continue
+            totals = trajectories.groupby("replication", sort=True)[
+                objective_name
+            ].sum()
+            n_replications = int(totals.shape[0])
+            if n_replications < 1:
+                continue
+            mean = float(totals.mean())
+            standard_deviation = (
+                float(totals.std(ddof=1)) if n_replications > 1 else 0.0
+            )
+            rows.append(
+                {
+                    "policy_id": result.policy_name,
+                    "policy_name": result.policy_name,
+                    "policy_type": result.policy_type,
+                    "objective": objective_name,
+                    "mean": mean,
+                    "standard_deviation": standard_deviation,
+                    "n_replications": n_replications,
+                    "evaluation_mode": "simulation",
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def crop_state_marginals(
+    distribution: dict[StateT, float],
+) -> dict[tuple[int, str, int], float]:
+    """Marginalize joint crop states by field, component, and level."""
+    marginals: defaultdict[tuple[int, str, int], float] = defaultdict(float)
+    for state, probability in distribution.items():
+        if isinstance(state, CropRotationState):
+            for field_index, local_state in enumerate(state.fields):
+                marginals[field_index, "z", local_state.z] += probability
+                marginals[field_index, "q", local_state.q] += probability
+    return dict(marginals)
+
+
 def state_marginals_frame(result: PolicyEvaluationResult) -> pd.DataFrame:
     """Return marginal distributions over known crop-state components."""
     rows: list[dict[str, Any]] = []
     for time, distribution in result.state_distributions.items():
-        component_marginals: defaultdict[tuple[str, int], float] = defaultdict(float)
-        for state, probability in distribution.items():
-            if not isinstance(state, CropRotationState):
-                continue
-            for field_index, local_field in enumerate(state.fields):
-                component_marginals[(f"field_{field_index}_z", local_field.z)] += (
-                    probability
-                )
-                component_marginals[(f"field_{field_index}_q", local_field.q)] += (
-                    probability
-                )
-        for (component, value), probability in component_marginals.items():
+        for (field_index, component, value), probability in crop_state_marginals(
+            distribution
+        ).items():
             rows.append(
                 {
                     "policy_name": result.policy_name,
                     "time": time,
-                    "component": component,
+                    "component": state_variable_display_name(f"field_{field_index}_{component}"),
                     "value": value,
                     "probability": probability,
                 }
@@ -348,9 +485,11 @@ def trajectory_summary_frame(result: PolicyEvaluationResult) -> pd.DataFrame:
                 if max_q is not None and local_field.q == max_q:
                     severe_q_probability += probability
         if field_count:
-            row["expected_z_per_field"] = expected_z / field_count
-            row["expected_q_per_field"] = expected_q / field_count
-            row["probability_severe_q_per_field"] = severe_q_probability / field_count
+            row["expected_potato_intensity_level_per_field"] = expected_z / field_count
+            row["expected_potato_disease_level_per_field"] = expected_q / field_count
+            row["probability_severe_potato_disease_level_per_field"] = (
+                severe_q_probability / field_count
+            )
 
         action_distribution = result.action_distributions.get(time)
         if action_distribution:
