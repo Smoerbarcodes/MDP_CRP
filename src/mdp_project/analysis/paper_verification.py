@@ -9,7 +9,10 @@ from pathlib import Path
 import pandas as pd
 from pandas.testing import assert_frame_equal
 
-from mdp_project.analysis.paper_policy_artifacts import policy_registry_path
+from mdp_project.analysis.paper_policy_artifacts import (
+    IDENTITY_COLUMNS,
+    policy_registry_path,
+)
 from mdp_project.analysis.paper_workflow import PAPER_REFERENCE, SECTIONS
 
 RESULTS = {
@@ -100,7 +103,15 @@ def _comparable_data(path: Path) -> pd.DataFrame:
     columns = [
         column
         for column in data
-        if column not in {"artifact_path", "policy_artifact_path_if_available"}
+        if column
+        not in {
+            "artifact_path",
+            "policy_artifact_path_if_available",
+            *IDENTITY_COLUMNS,
+            "policy_hash",
+            "policy_hash_short",
+            "evaluation_context_hash",
+        }
         and not column.startswith("runtime_")
     ]
     return data[columns]

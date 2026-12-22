@@ -6,7 +6,11 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from mdp_project.analysis.paper_policy_artifacts import OBJECTIVES, PolicyRecorder
+from mdp_project.analysis.paper_policy_artifacts import (
+    OBJECTIVES,
+    PolicyRecorder,
+    policy_metadata,
+)
 from mdp_project.analysis.policy_evaluation import evaluate_policy_exact
 from mdp_project.config.model_config import build_mdp, load_model_config
 from mdp_project.config.workflows import (
@@ -21,7 +25,7 @@ from mdp_project.config.workflows import (
 )
 from mdp_project.io.policy_io import save_policy_artifact
 from mdp_project.solvers.backward_induction import BackwardInductionSolver
-from mdp_project.solvers.multiobjective_backward_induction import ScalarizedMDPView
+from mdp_project.solvers.complete_policy import CompletePolicyView
 
 
 def solve_and_save_policy(
@@ -42,7 +46,7 @@ def solve_and_save_policy(
     mdp = build_mdp(model_config)
     scalarization = scalarization_from_section(solve_config)
     objective_names = list(solve_config["scalarization"]["objectives"])
-    scalarized_mdp = ScalarizedMDPView(mdp=mdp, scalarization=scalarization)
+    scalarized_mdp = CompletePolicyView(mdp=mdp, scalarization=scalarization)
 
     result = BackwardInductionSolver().solve(scalarized_mdp)
     save_value_function = bool(solve_config.get("save_value_function", True))
@@ -67,7 +71,9 @@ def solve_and_save_policy(
 
     output_dir = output_dir or solve_config.get("output_dir", GENERATED_POLICIES)
     artifact_dir = run_directory(output_dir, run_name)
+    identity, _ = policy_metadata(mdp, model_config, result.policy, solved=True)
     save_policy_artifact(
+        identity=identity,
         artifact_dir=artifact_dir,
         policy=result.policy,
         scalarization=scalarization,
@@ -107,7 +113,7 @@ def _compute_q_values(
     scalarization: Any,
 ) -> dict[tuple[int, Any, Any], float]:
     q_values: dict[tuple[int, Any, Any], float] = {}
-    states = mdp.states() if callable(getattr(mdp, "states", None)) else ()
+    states = tuple(state for time, state in value_function if time == 0)
     objective_vector = getattr(mdp, "objective_vector", None)
     for time in mdp.stages():
         for state in states:

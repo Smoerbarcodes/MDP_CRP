@@ -63,6 +63,7 @@ def save_policy_artifact(
     model_implementation_sha256: str | None = None,
     solve_config_snapshot: dict[str, Any] | None = None,
     solver_metadata: dict[str, Any] | None = None,
+    identity: dict[str, Any] | None = None,
     objective_value: float | None = None,
     value_function: dict[tuple[int, Any], float] | None = None,
     q_values: dict[tuple[int, Any, Any], float] | None = None,
@@ -97,6 +98,7 @@ def save_policy_artifact(
     )
 
     metadata = {
+        **(identity or {}),
         "artifact_version": 1,
         "created_at_utc": datetime.now(UTC).isoformat(),
         "run_name": run_name,
@@ -167,7 +169,7 @@ def load_policy_artifact(
         if not metadata_path.exists():
             raise FileNotFoundError(f"Missing policy metadata: {metadata_path}")
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-        if "hash_schema" in metadata:
+        if "hash_schema" in metadata and "artifact_version" not in metadata:
             raise ValueError(
                 "Select the evaluation_path in a paper policy CSV "
                 f"for {artifact_path}"

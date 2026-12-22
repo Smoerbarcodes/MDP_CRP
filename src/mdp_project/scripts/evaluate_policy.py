@@ -11,6 +11,7 @@ import pandas as pd
 
 from mdp_project.analysis.diagnostics import action_gap_frame, marginal_value_frame
 from mdp_project.analysis.latex_tables import write_policy_performance_table
+from mdp_project.analysis.paper_policy_artifacts import policy_metadata
 from mdp_project.analysis.plotting import (
     plot_expected_components,
     plot_heatmaps_combined,
@@ -84,7 +85,9 @@ def evaluate_configured_policy(
         ),
     )
 
-    output_dir = output_dir or evaluate_config.get("output_dir", GENERAL_OUTPUTS / "evaluations")
+    output_dir = output_dir or evaluate_config.get(
+        "output_dir", GENERAL_OUTPUTS / "evaluations"
+    )
     run_name = str(evaluate_config.get("evaluation_run_name", built_policy.name))
     run_dir = run_directory(output_dir, run_name)
     tables_dir = run_dir
@@ -94,12 +97,19 @@ def evaluate_configured_policy(
     for directory in (tables_dir, heatmap_dir, diagnostics_dir, plots_dir):
         directory.mkdir(parents=True, exist_ok=True)
 
+    identity, _ = policy_metadata(
+        mdp,
+        model_config,
+        built_policy.policy,
+        saved=built_policy.artifact.metadata if built_policy.artifact else None,
+    )
     results = _evaluate_policy(mdp, built_policy, objectives, evaluate_config)
     primary_result = results[0]
     _write_single_policy_outputs(
         mdp,
         built_policy,
         primary_result,
+        identity,
         [result for result in results if result.method == "simulation"],
         evaluate_config,
         run_dir,
@@ -109,6 +119,7 @@ def evaluate_configured_policy(
     )
 
     metadata = {
+        **identity,
         "evaluation_run_name": run_name,
         "policy_name": built_policy.name,
         "policy_type": built_policy.policy_type,
@@ -180,6 +191,7 @@ def _write_single_policy_outputs(
     mdp: Any,
     built_policy: BuiltPolicy,
     primary_result: PolicyEvaluationResult,
+    identity: dict[str, Any],
     simulation_results: list[PolicyEvaluationResult],
     evaluate_config: dict[str, Any],
     run_dir: Path,
@@ -187,7 +199,7 @@ def _write_single_policy_outputs(
     diagnostics_dir: Path,
     plots_dir: Path,
 ) -> None:
-    objective_totals_frame([primary_result]).to_csv(
+    objective_totals_frame([primary_result]).assign(**identity).to_csv(
         run_dir / "objective_evaluation.csv",
         index=False,
     )
@@ -197,11 +209,13 @@ def _write_single_policy_outputs(
     scalarizations = []
     if built_policy.artifact is not None:
         scalarizations = [built_policy.artifact.scalarization]
-    policy_summary_frame([primary_result], scalarizations).to_csv(
+    rotation_summary = policy_summary_frame([primary_result], scalarizations).assign(
+        **identity
+    )
+    rotation_summary.to_csv(
         run_dir / "crop_frequency_summary.csv",
         index=False,
     )
-    rotation_summary = policy_summary_frame([primary_result], scalarizations)
     rotation_summary.to_csv(
         run_dir / "rotation_summary.csv",
         index=False,
@@ -395,7 +409,9 @@ def main() -> None:
         default=CONFIG_ROOT / "evaluate.yaml",
         help="Path to evaluation YAML configuration.",
     )
-    parser.add_argument("--policy", type=Path, help="Override the saved policy file or directory.")
+    parser.add_argument(
+        "--policy", type=Path, help="Override the saved policy file or directory."
+    )
     args = parser.parse_args()
     metadata = evaluate_configured_policy(
         args.config, output_dir=GENERAL_OUTPUTS / "evaluations", policy_path=args.policy

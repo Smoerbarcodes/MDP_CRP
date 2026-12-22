@@ -4,13 +4,18 @@ from __future__ import annotations
 
 import argparse
 import json
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
 from mdp_project.analysis.latex_tables import write_policy_performance_table
-from mdp_project.analysis.paper_policy_artifacts import PolicyRecorder
+from mdp_project.analysis.paper_policy_artifacts import (
+    IDENTITY_COLUMNS,
+    PolicyRecorder,
+    policy_metadata,
+)
 from mdp_project.analysis.plotting import (
     plot_expected_components,
     plot_heatmap,
@@ -23,6 +28,7 @@ from mdp_project.analysis.policy_evaluation import (
     objective_by_time_frame,
     objective_totals_frame,
 )
+from mdp_project.analysis.policy_fingerprint import compare_identities
 from mdp_project.analysis.policy_heatmaps import (
     heatmap_output_frame,
     policy_heatmap_frame,
@@ -86,7 +92,9 @@ def compare_policies(
         for policy_config in policy_configs
     ]
 
-    output_dir = output_dir or compare_config.get("output_dir", GENERAL_OUTPUTS / "comparisons")
+    output_dir = output_dir or compare_config.get(
+        "output_dir", GENERAL_OUTPUTS / "comparisons"
+    )
     run_name = str(compare_config.get("comparison_run_name", "policy_comparison"))
     run_dir = run_directory(output_dir, run_name)
     plots_dir = run_dir / "plots"
@@ -97,19 +105,71 @@ def compare_policies(
     results = evaluate_all_policies(mdp, policies, compare_config, objectives)
     primary_results = results["exact"] or results["simulation"]
     if policy_recorder is not None:
-        for built, config_row, evaluation in zip(policies, policy_configs, results["exact"], strict=True):
+        for built, config_row, evaluation in zip(
+            policies, policy_configs, results["exact"], strict=True
+        ):
             policy_recorder.record(
-                mdp, model_config, built.policy, evaluation,
+                mdp,
+                model_config,
+                built.policy,
+                evaluation,
                 scalarization=built.artifact.scalarization if built.artifact else None,
+                saved_metadata=built.artifact.metadata if built.artifact else None,
                 role="comparison",
                 scenario=config_row.get("scenario", "baseline"),
                 evaluation_scenario="baseline",
-                **{key: config_row[key] for key in ("break_years", "potato_crop", "wheat_crop", "start_with")
-                   if key in config_row},
+                **{
+                    key: config_row[key]
+                    for key in (
+                        "break_years",
+                        "potato_crop",
+                        "wheat_crop",
+                        "start_with",
+                    )
+                    if key in config_row
+                },
             )
 
+        identities = [
+            {
+                key: row[key]
+                for key in (*IDENTITY_COLUMNS, "policy_hash", "evaluation_context_hash")
+            }
+            for row in policy_recorder.rows[-len(policies) :]
+        ]
+    else:
+        identities = [
+            policy_metadata(
+                mdp,
+                model_config,
+                built.policy,
+                saved=built.artifact.metadata if built.artifact else None,
+            )[0]
+            for built in policies
+        ]
+    pairs = [
+        {
+            "policy_a": policies[i].name,
+            "policy_b": policies[j].name,
+            **compare_identities(identities[i], identities[j]),
+        }
+        for i, j in combinations(range(len(policies)), 2)
+    ]
+    pd.DataFrame(
+        pairs,
+        columns=[
+            "policy_a",
+            "policy_b",
+            "classification",
+            "policies_equal",
+            "same_context",
+            "same_reachable_records",
+        ],
+    ).to_csv(run_dir / "policy_equivalence.csv", index=False)
     objectives_totals = objective_totals_frame(primary_results)
-    objectives_totals.to_csv(run_dir / "objective_totals.csv", index=False)
+    pd.concat([objectives_totals, pd.DataFrame(identities)], axis=1).to_csv(
+        run_dir / "objective_totals.csv", index=False
+    )
     plot_config = dict(compare_config.get("plots", {}))
     plot_objectives_total(
         objectives_totals,
@@ -121,6 +181,7 @@ def compare_policies(
     scalarizations = _comparison_scalarizations(compare_config, policies)
     comparison = policy_summary_frame(primary_results, scalarizations)
     comparison = _attach_policy_metadata(comparison, policies)
+    comparison = pd.concat([comparison, pd.DataFrame(identities)], axis=1)
     comparison.to_csv(run_dir / "policy_comparison.csv", index=False)
     comparison.to_csv(run_dir / "rotation_metric_comparison.csv", index=False)
     write_policy_performance_table(
@@ -151,6 +212,7 @@ def compare_policies(
 
     metadata = {
         "comparison_run_name": run_name,
+        "policy_identities": identities,
         "policies_evaluated": [policy.name for policy in policies],
         "output_directory": str(run_dir),
         "model_config_path": str(model_config.get("_model_config_path")),

@@ -10,11 +10,11 @@ from time import perf_counter
 from typing import Any
 
 import pandas as pd
-from matplotlib.figure import Figure
 import yaml
+from matplotlib.figure import Figure
 
-from mdp_project.analysis.plot_style import save_figure
 from mdp_project.analysis.paper_policy_artifacts import PolicyRecorder
+from mdp_project.analysis.plot_style import save_figure
 from mdp_project.analysis.policy_evaluation import evaluate_policy_exact
 from mdp_project.config.model_config import build_mdp, load_model_config
 from mdp_project.io.policy_io import save_policy_artifact
@@ -22,8 +22,8 @@ from mdp_project.models.nitrogen_limit_crop_rotation_mdp import (
     NitrogenLimitCropRotationMDP,
 )
 from mdp_project.solvers.backward_induction import BackwardInductionSolver
+from mdp_project.solvers.complete_policy import CompletePolicyView
 from mdp_project.solvers.multiobjective_backward_induction import (
-    ScalarizedMDPView,
     WeightedSumScalarization,
 )
 
@@ -121,7 +121,7 @@ def _run_one_limit(
         )
         solve_started_at = perf_counter()
         result = BackwardInductionSolver().solve(
-            ScalarizedMDPView(mdp=mdp, scalarization=scalarization)
+            CompletePolicyView(mdp=mdp, scalarization=scalarization)
         )
         row["runtime_solution"] = perf_counter() - solve_started_at
 

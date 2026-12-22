@@ -12,6 +12,7 @@ def write_pareto_risk_table(
     csv_path: Path,
     output_path: Path,
     data_output_path: Path,
+    shared_labels: dict[str, tuple[int, str]] | None = None,
 ) -> None:
     """Write the exact gross-margin and leaching statistics of trajectory totals."""
     statistics = pd.read_csv(csv_path)
@@ -47,7 +48,15 @@ def write_pareto_risk_table(
     for row in values.itertuples(index=False):
         if row.policy_type == "optimized":
             dynamic_index += 1
-            latex, plain = _dynamic_label(row.policy_name, dynamic_index)
+            number, group = (
+                shared_labels[row.policy_name] if shared_labels else (dynamic_index, "")
+            )
+            latex, plain = _dynamic_label(row.policy_name, number)
+            if group.startswith("$"):
+                latex = latex.replace(
+                    rf"$\pi_{{{number}}}$", rf"$\hat{{\pi}}_{{{number}}}$"
+                )
+                plain = "hat_" + plain
         else:
             match = re.fullmatch(r"fixed_rotation_(\d+)_break_years", row.policy_name)
             if match is None:

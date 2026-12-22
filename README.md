@@ -22,24 +22,24 @@ Install the package and run the canonical reproduction:
 
 ```sh
 python -m pip install -e .
-python run_paper_workflow.py --verify
+python run_paper_workflow.py
 ```
 
-The workflow solves the policies, runs the sensitivity and restriction analyses, evaluates the risk profiles, and generates the figures, tables and policy bundles. Allow several hours for the full run. The original complete run took about eight hours on its workstation. Regenerated sections and their shared policies go to `Paper_outputs/reproduced/`. Detailed intermediate numerical outputs go to `Paper_outputs/reproduced/analysis/`. The `--verify` option checks the regenerated results against the bundled references.
+The workflow solves the policies, runs the sensitivity and restriction analyses, evaluates the risk profiles, and generates the figures, tables and policy bundles. Allow several hours for the full run. The earlier run took about eight hours. Full-state optimisation can increase the runtime and memory requirements. Regenerated sections and their shared policies go to `Paper_outputs/reproduced/`. Detailed intermediate numerical outputs go to `Paper_outputs/reproduced/analysis/`. Add `--verify` only when the separate reference snapshot is installed under `Paper_outputs/`. The Git checkout alone contains no reference data.
 
 ## Available workflows
 
-1. **Reproduce all paper outputs.** Run `python run_paper_workflow.py --verify`. The analysis settings are in `configs/paper/settings.yaml`. Outputs use the paper directories described above.
-2. **Reproduce selected paper outputs.** Run `python run_paper_components.py baseline fixed-rotations --verify`. Select any combination of `baseline`, `fixed-rotations`, `baseline-pareto`, `profitability`, `disease-sensitivity`, `potato-restrictions`, `nitrogen-limit`, and `risk-profile`. The runner automatically includes the baseline solve for the fixed rotations and the baseline frontier for disease sensitivity, potato restrictions, and the risk profile. The component `profitability` covers both crop profitability and crop response. Selected components write their results to the same paper directories as the full run.
+1. **Reproduce all paper outputs.** Run `python run_paper_workflow.py`. The analysis settings are in `configs/paper/settings.yaml`. Outputs use the paper directories described above.
+2. **Reproduce selected paper outputs.** Run `python run_paper_components.py baseline fixed-rotations`. Select any combination of `baseline`, `fixed-rotations`, `baseline-pareto`, `profitability`, `disease-sensitivity`, `potato-restrictions`, `nitrogen-limit`, and `risk-profile`. The runner automatically includes the baseline solve for the fixed rotations and the baseline frontier for disease sensitivity, potato restrictions, and the risk profile. The component `profitability` covers both crop profitability and crop response. Selected components write their results to the same paper directories as the full run.
 3. **Solve a single scalarisation.** Run `python -m mdp_project.scripts.solve_policy --config configs/solve.yaml`. Set `model_config_path`, `solve.solver_name`, and `solve.scalarization` in the YAML. The command prints the initial scalarised value and saves an artifact under `policies/generated/<policy_run_name>/`.
-4. **Evaluate a single policy.** Run `python -m mdp_project.scripts.evaluate_policy --config configs/evaluate.yaml`. The example evaluates the bundled gross-margin policy. To select another paper policy, use the `evaluation_path` in its figure or table's `*_policies.csv`, or in the section's `*_policy_registry.csv`. For a generated policy, use its artifact directory or policy pickle. Set the path in `evaluate.policy.path` or pass it with `--policy`. Set `model_config_path`, `evaluation_objectives`, and `evaluate.evaluation.method` to configure the evaluation. Use `exact`, `simulation`, or `both`. The results go to `outputs/evaluations/<evaluation_run_name>/`.
+4. **Evaluate a single policy.** Run `python -m mdp_project.scripts.evaluate_policy --config configs/evaluate.yaml`. The example uses the regenerated gross-margin policy. Run `python run_paper_components.py baseline` first for the default evaluation and comparison paths. To select another paper policy, use the `evaluation_path` in its figure or table's `*_policies.csv`, or in the section's `*_policy_registry.csv`. For a generated policy, use its artifact directory or policy pickle. Set the path in `evaluate.policy.path` or pass it with `--policy`. Set `model_config_path`, `evaluation_objectives`, and `evaluate.evaluation.method` to configure the evaluation. Use `exact`, `simulation`, or `both`. The results go to `outputs/evaluations/<evaluation_run_name>/`.
 5. **Compare policies.** Run `python -m mdp_project.scripts.compare_policies --config configs/compare.yaml`. The example compares a dynamic gross-margin policy with fixed rotations of one to four break years on the same model. Edit `compare.policies` to select saved artifacts or fixed rotations, and use `compare.evaluation` to set the shared evaluation method. The results go to `outputs/comparisons/<comparison_run_name>/`.
 
 Policy artifacts include Python pickles. Load artifacts from sources you trust and keep each pickle with its metadata and configuration snapshot.
 
 ## Mathematical model
 
-The MDP allocates potato or wheat to each field each year over nine decision stages. Each field has a potato-intensity state and a potato-disease state. Potato intensity changes deterministically with crop choice. Disease evolves stochastically from local carryover and spatial interaction between fields. The main objectives are expected total gross margin and expected total nitrogen leaching. Weighted-sum scalarisation combines objectives for backward induction. The Pareto analysis varies those weights by dichotomic search. A dynamic policy can adapt to the current state and remaining horizon. Fixed-rotation benchmarks follow prescribed crop schedules and use the model's feasible-action fallback when needed. See the paper for the full formulation.
+The MDP allocates potato or wheat to each field each year over nine decision stages. Each field has a potato-intensity state and a potato-disease state. Potato intensity changes deterministically with crop choice. Disease evolves stochastically from local carryover and spatial interaction between fields. The main objectives are expected total gross margin and expected total nitrogen leaching. Weighted-sum scalarisation combines objectives for backward induction. The Pareto analysis varies those weights by dichotomic search. A dynamic policy can adapt to the current state and remaining horizon. Fixed-rotation benchmarks follow prescribed crop schedules. The identity checks reject an infeasible prescription at any reachable decision. See the paper for the full formulation.
 
 ## Configuration files
 
@@ -78,11 +78,38 @@ For simulations in the generic evaluation and comparison workflows, set `evaluat
 | `policies/generated/` | Policies generated by the single-scalarisation workflow |
 | `outputs/` | General policy evaluation and comparison results |
 
-The paper sections are `baseline`, `pareto_frontier`, `sensitivity/disease`, `sensitivity/crop_characteristics`, `production_restrictions/potato_intensity`, `production_restrictions/nitrogen_limits`, and `risk_profiles`. Resolve the `evaluation_path` column from the root of that snapshot and pass the resulting directory as the policy artifact path for evaluation. See the [paper output guide](Paper_outputs/README.md) for the policy CSV schemas.
+The paper sections are `baseline`, `pareto_frontier`, `sensitivity/disease`, `sensitivity/crop_characteristics`, `production_restrictions/potato_intensity`, `production_restrictions/nitrogen_limits`, and `risk_profiles`. Resolve the `evaluation_path` column from the root of that snapshot and pass the resulting directory as the policy artifact path for evaluation.
 
 Each shared bundle contains a reloadable `policy.pkl` and provenance in `metadata.json`. Its evaluation directories contain a model snapshot, exact objective totals and per-field metrics in `evaluation.json`, and joint state occupancy in `state_occupancy.csv.gz`. The latter contains every positive `Pr(S_t = s)` from the configured initial state, including the terminal stage. Planting counts use the action probabilities at decision stages. Intensity counts use the state at planting, and high-disease counts use the state after each season's transition.
 
-The policy SHA-256 identifies the action prescribed at each decision stage and structurally defined state. Evaluations use a separate model-context identifier so the same policy can link to several scenarios. Regenerated section indexes include evaluated Pareto trials as well as retained points. The existing reference figures and tables predate this archive, so their indexes cover the recovered policies. To promote reviewed outputs to the reference, copy their section files together with the shared policy and evaluation bundles listed by the index.
+## Policy identity and comparison
+
+The paper and single-scalarisation workflows use backward induction on every physical state at each decision stage. This includes every possible first-year state even though evaluation starts at a single farm state. The original Python objectives, tie-breaking and frontier search are unchanged. In the baseline there are 20,736 states and nine decisions per state. The terminal stage has no decision.
+
+| Output | Meaning |
+| --- | --- |
+| `policy_hash` (alias `policy_hash_full`) | SHA-256 of all decisions, used to store and reload each distinct rule |
+| `reachable_policy_hash` (alias `policy_hash_reachable`) | SHA-256 of decisions reachable under the policy in this evaluation |
+| `evaluation_context_hash` | Python model and evaluation inputs, including the initial state, transition parameters and restrictions |
+| `legacy_policy_hash` | Previous Python identifier for tracing regenerated rules back to the old archive |
+
+Starting at the initial state, the algorithm follows all successors with strictly positive transition probability under the selected action. It takes the union at each stage. Multiplying probabilities along a path could discard a very unlikely sequence through underflow. The support calculation avoids that multiplication, applies no tolerance and also runs for simulation-only reports. Probabilities themselves stay outside both policy hashes.
+
+### Matching R
+
+The formats follow `case_policy_hash` and `case_reachable_policy_hash` in `model.Rnw`. Each UTF-8 stream starts with `crop-policy-v1` or `crop-reachable-policy-v1` and a second line such as `fields=1,2,3,4`. Decision records look like `0|((1,3,2,1),(L,L,L,L))|PWWP`. Records use zero-based stages, then bytewise state-label order. Each line ends with LF, including the last. Field positions remain in physical order. Policy names, scalarisation weights and scenario names do not enter either digest.
+
+Hash equality between implementations requires identical records. In particular, Python still breaks exact scalarisation ties by action order. The R scalarisation can use gross margin and leaching as secondary criteria. The Python paper keeps its existing field phases. A configured fixed policy accepts `field_order: [1, 3, 2, 4]` to reproduce the R phase order on four fields. The full hash describes the prescribed schedule even in unreachable states where the schedule would be infeasible. A reachable violation is an error.
+
+### Reading comparisons and figures
+
+Under a common evaluation context, `policy_equivalence.csv` in the comparison directory classifies a pair as `identical` for matching full hashes, `equivalent` for matching reachable hashes alone, and `different` otherwise. The first two imply equal state occupancies and objective distributions for the same returns. Different rules may still yield identical objective values. The comparison helper rejects missing hashes or incompatible domains. Across contexts, it reports full identity or `different_context` and leaves evaluation equality unset.
+
+Under `Paper_outputs/reproduced/policies/`, `policy-index.csv` gives one row per reachable hash, `policy-evaluations.csv` records section and scenario uses, and `policy-equivalence.csv` compares distinct full rules in each context. As in R, two evaluations sharing either hash receive a common figure number, including transitive chains of matches. A shared label alone cannot establish pairwise equivalence across scenarios. Fixed groups use hatted break years. The workflow rejects conflicting fixed intervals in a group. Very short horizons can make several schedules coincide.
+
+Section registries and figure/table indexes preserve the original policy names, weights and trial identifiers. Use `policy_number` and `shared_policy_label` for the common figure labels. Numbering follows first appearance in the available paper figures, then the remaining evaluations. A selected run refreshes the lookup and labels for available sections. Numbers can change as new sections are added.
+
+Old archives can contain implicit actions outside the original solve domain. Regenerate those policies before using the new identifiers. Existing reference files stay in place. The legacy column reconstructs the former Python digest using the old state enumeration and fallback solely for migration. The two R-compatible hashes never use this fallback.
 
 ## Installation and tests
 
@@ -93,7 +120,7 @@ python -m pip install -e ".[test]"
 python -m pytest
 ```
 
-The test suite includes small MDP and workflow checks and re-evaluates the bundled baseline policy. Use the paper workflow with `--verify` for a complete numerical comparison.
+The tests include R-format fixtures, a reduced paper run and end-to-end comparisons. Two reference checks require the separate baseline and risk archives and are skipped when these are absent. Use the paper workflow with `--verify` for a complete numerical comparison.
 
 ## Citation and release
 

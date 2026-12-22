@@ -23,7 +23,7 @@ from mdp_project.analysis.policy_evaluation import (
     PolicyEvaluationResult,
     crop_state_marginals,
 )
-from mdp_project.analysis.policy_fingerprint import POLICY_HASH_SCHEMA, canonical_policy
+from mdp_project.analysis.policy_fingerprint import POLICY_HASH_SCHEMA, identify_policy
 from mdp_project.core.policies import BasePolicy
 from mdp_project.io.policy_io import save_pickle
 from mdp_project.models.crop_rotation_mdp import CropRotationMDP
@@ -40,9 +40,23 @@ METRICS = (
     "high_disease",
     "high_intensity_2_or_3",
 )
+IDENTITY_COLUMNS = (
+    "policy_hash_full",
+    "policy_hash_reachable",
+    "reachable_policy_hash",
+    "hash_schema",
+    "reachable_hash_schema",
+    "legacy_policy_hash",
+    "n_state_time_pairs_full",
+    "n_state_time_pairs_reachable",
+    "policy_domain",
+)
 POLICY_CSV_COLUMNS = (
     "policy_hash_short",
     "policy_hash",
+    *IDENTITY_COLUMNS,
+    "policy_number",
+    "shared_policy_label",
     "source_row",
     "archive_status",
     "component",
@@ -284,6 +298,26 @@ def _write_occupancy(
                         writer.writerow((time, state_id, *z, *q, probability))
 
 
+def policy_metadata(mdp, config, policy, *, solved=False, saved=None):
+    """Fingerprint a rule without using the initial distribution as a policy ID."""
+    original = mdp.state_indices_by_time() if solved and not saved else None
+    identity, table = identify_policy(mdp, policy, original_domain=original)
+    values = identity.metadata()
+    if saved and saved.get("policy_hash"):
+        if saved.get("hash_schema") != POLICY_HASH_SCHEMA:
+            # Old bundles materialised fallbacks. Never certify these as full solves.
+            raise ValueError(
+                "Legacy paper policy has no certified full solve. Regenerate it first."
+            )
+        if saved["policy_hash"] != identity.policy_hash:
+            raise ValueError(
+                "Stored full policy hash does not match the decision table"
+            )
+        values["legacy_policy_hash"] = saved.get("legacy_policy_hash", "")
+    values["evaluation_context_hash"] = model_context_hash(mdp, config)
+    return values, table
+
+
 class PolicyRecorder:
     """Record evaluated policies in one section of the shared paper snapshot."""
 
@@ -311,11 +345,17 @@ class PolicyRecorder:
         scalarization: WeightedSumScalarization | None = None,
         role: str,
         value_function: dict | None = None,
+        saved_metadata: dict | None = None,
         **provenance: Any,
     ) -> Path:
         """Store an exact evaluation and register this use in the section."""
-        digest, table = canonical_policy(mdp, policy)
-        context = model_context_hash(mdp, config)
+        if result.method != "exact_forward":
+            raise ValueError("Paper identities require an exact evaluation")
+        identity, table = policy_metadata(
+            mdp, config, policy, solved=scalarization is not None, saved=saved_metadata
+        )
+        digest = identity["policy_hash"]
+        context = identity["evaluation_context_hash"]
         bundle = _key_path(
             self.root / "policies", digest, "metadata.json", "policy_hash"
         )
@@ -327,8 +367,7 @@ class PolicyRecorder:
         )
         weights = dict(scalarization.weights) if scalarization else {}
         artifact_metadata = {
-            "policy_hash": digest,
-            "evaluation_context_hash": context,
+            **identity,
             "run_name": result.policy_name,
             "model_name": config["model_name"],
             "model_config_sha256": config.get("_model_config_sha256"),
@@ -355,6 +394,9 @@ class PolicyRecorder:
                 metadata_path,
                 {
                     "policy_hash": digest,
+                    "policy_hash_full": digest,
+                    "policy_domain": identity["policy_domain"],
+                    "n_state_time_pairs_full": identity["n_state_time_pairs_full"],
                     "policy_hash_short": digest[:12],
                     "hash_schema": POLICY_HASH_SCHEMA,
                     "horizon": mdp.horizon,
@@ -383,8 +425,7 @@ class PolicyRecorder:
             _write_json(
                 evaluation_path,
                 {
-                    "policy_hash": digest,
-                    "evaluation_context_hash": context,
+                    **identity,
                     "evaluation_method": result.method,
                     "initial_state": mdp.initial_state().as_tuples(),
                     "artifact_metadata": artifact_metadata,
@@ -401,6 +442,7 @@ class PolicyRecorder:
                 _write_json(evaluation_path, evaluation)
         self.link(
             path,
+            original_hash=identity["legacy_policy_hash"],
             policy_label=result.policy_name,
             policy_type=result.policy_type,
             role=role,
@@ -409,7 +451,9 @@ class PolicyRecorder:
         )
         return path
 
-    def link(self, path: Path, **provenance: Any) -> None:
+    def link(
+        self, path: Path, *, original_hash: str | None = None, **provenance: Any
+    ) -> None:
         """Give an existing bundle another section or analysis use."""
         bundle = path.parent.parent
         evaluation = _json(path / "evaluation.json")
@@ -420,6 +464,7 @@ class PolicyRecorder:
             row.setdefault("evaluation_scenario", row["scenario"])
         row.update(
             component=self.component,
+            **{key: evaluation[key] for key in IDENTITY_COLUMNS},
             policy_hash=policy_hash,
             policy_hash_short=policy_hash[:12],
             evaluation_context_hash=evaluation["evaluation_context_hash"],
@@ -432,6 +477,8 @@ class PolicyRecorder:
                 for name in METRICS
             },
         )
+        if original_hash is not None:
+            row["legacy_policy_hash"] = original_hash
         self.rows.append(row)
 
     def add_risk(self, path: Path, moments: list[dict[str, Any]]) -> None:

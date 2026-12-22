@@ -43,7 +43,8 @@ def test_complete_paper_and_selected_components(tmp_path: Path) -> None:
         model = load_config(path)
         if "base_config" in model:
             continue
-        model["horizon"] = 2
+        # Six stages distinguish all five fixed schedules on a single field.
+        model["horizon"] = 6
         model["model"]["num_fields"] = 1
         model["model"]["initial_state"] = [[0, 0]]
         path.write_text(yaml.safe_dump(model), encoding="utf-8")
@@ -62,7 +63,7 @@ def test_complete_paper_and_selected_components(tmp_path: Path) -> None:
         for section in set(SECTIONS.values())
         for path in (tmp_path / "paper" / section / "figures").glob("*.png")
     )
-    assert figures == sorted(
+    reference_figures = sorted(
         path.name
         for section in set(SECTIONS.values())
         for path in (PAPER_REFERENCE / section / "figures").glob("*.png")
@@ -71,6 +72,12 @@ def test_complete_paper_and_selected_components(tmp_path: Path) -> None:
         for figure in (tmp_path / "paper" / section / "figures").glob("*.png"):
             index = figure.with_name(f"{figure.stem}_policies.csv")
             assert tuple(pd.read_csv(index, nrows=0).columns) == POLICY_CSV_COLUMNS
+    if reference_figures:
+        assert figures == reference_figures
+    else:
+        assert "pareto_front_baseline_gm_nitrogen.png" in figures
+        assert "pareto_front_disease_criticality_comparison.png" in figures
+        assert "pareto_front_break_year_restriction_comparison.png" in figures
     risk_path = "risk_profiles/tables/pareto_risk_profile.csv"
     risk = pd.read_csv(tmp_path / "paper" / risk_path)
     assert list(risk.columns[4:]) == [
@@ -108,6 +115,14 @@ def test_complete_paper_and_selected_components(tmp_path: Path) -> None:
     ]:
         assert json.loads(weights) == {"gross_margin": 1, "nitrogen": 0}
     frontier = pd.read_csv(policy_registry_path(paper, SECTIONS["baseline-pareto"]))
+    index = pd.read_csv(paper / "policies/policy-index.csv")
+    assert index.reachable_policy_hash.is_unique
+    assert frontier["policy_hash"].equals(frontier["policy_hash_full"])
+    assert frontier["reachable_policy_hash"].equals(frontier["policy_hash_reachable"])
+    assert frontier["n_state_time_pairs_full"].eq(72).all()
+    assert frontier["n_state_time_pairs_reachable"].between(1, 72).all()
+    assert frontier["policy_number"].notna().all()
+    assert set(frontier["reachable_policy_hash"]) <= set(index["reachable_policy_hash"])
     trials = frontier[frontier["role"] == "search_trial"]
     assert set(trials["included_on_frontier"]) == {True, False}
     assert "gross_margin_only" in set(
@@ -127,7 +142,7 @@ def test_complete_paper_and_selected_components(tmp_path: Path) -> None:
                 occupancy = pd.read_csv(file)
             assert occupancy.groupby("time")[
                 "probability"
-            ].sum().tolist() == pytest.approx([1, 1, 1])
+            ].sum().tolist() == pytest.approx([1] * 7)
     assert set(
         pd.read_csv(policy_registry_path(paper, SECTIONS["risk-profile"]))[
             "evaluation_path"
@@ -152,7 +167,7 @@ def test_complete_paper_and_selected_components(tmp_path: Path) -> None:
         profitability
         / "figures/profitability_comparison_expected_potato_disease_level_per_field_policies.csv"
     )
-    assert len(trajectory) == 15
+    assert len(trajectory) == 35
     assert trajectory["evaluation_scenario"].eq("baseline").all()
     limits = pd.read_csv(
         paper
@@ -180,6 +195,7 @@ def test_complete_paper_and_selected_components(tmp_path: Path) -> None:
     assert selected_components(["fixed-rotations"]) == ("baseline", "fixed-rotations")
 
 
+@pytest.mark.skipif(not (PAPER_REFERENCE / "baseline").exists(), reason="Reference baseline archive is not installed")
 def test_reference_policy_and_fixed_rotation() -> None:
     config = load_model_config(CONFIG_ROOT / "models" / "baseline.yaml")
     mdp = build_mdp(config)
@@ -215,6 +231,7 @@ def test_reference_policy_and_fixed_rotation() -> None:
     )
 
 
+@pytest.mark.skipif(not (PAPER_REFERENCE / "risk_profiles").exists(), reason="Reference risk archive is not installed")
 def test_reference_fixed_rotation_risk_is_exact() -> None:
     mdp = build_mdp(load_model_config(CONFIG_ROOT / "models" / "baseline.yaml"))
     reference = pd.read_csv(

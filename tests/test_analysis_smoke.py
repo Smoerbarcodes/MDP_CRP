@@ -93,6 +93,13 @@ def test_separated_policy_workflows_smoke(
         compare_metadata = compare_policies(compare_config_path)
         compare_dir = Path(compare_metadata["output_directory"])
         assert (compare_dir / "policy_comparison.csv").exists()
+        comparison = pd.read_csv(compare_dir / "policy_comparison.csv")
+        assert comparison["policy_hash"].str.len().eq(64).all()
+        assert comparison["reachable_policy_hash"].str.len().eq(64).all()
+        pairs = pd.read_csv(compare_dir / "policy_equivalence.csv")
+        assert len(pairs) == len(comparison) * (len(comparison) - 1) // 2
+        assert pairs["same_context"].all()
+        assert saved_metadata["policy_hash"] == comparison.iloc[0]["policy_hash"]
         assert (compare_dir / "objective_totals.csv").exists()
 
     pareto_config_path = base_dir / "pareto.yaml"
