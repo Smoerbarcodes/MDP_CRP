@@ -1,0 +1,45 @@
+model_config_path: ../models/potato_restrictions.yaml
+
+pareto:
+  pareto_run_name: gross_margin_nitrogen_pareto
+  solver_name: backward_induction
+  save_policy_artifacts: true
+  save_value_function: true
+  save_q_values: false
+  objective_pair: [gross_margin, nitrogen]
+  epsilon: 2
+  evaluation_objectives:
+    - gross_margin
+    - nitrogen
+  objective_directions:
+    gross_margin: maximize
+    nitrogen: minimize
+  pareto_plots:
+    objective_pairs:
+      - [gross_margin, nitrogen]
+    plot_configured_policies: true
+    policies:
+      - name: fixed_rotation_2_break_years
+        type: fixed_rotation
+        potato_crop: P
+        wheat_crop: W
+        break_years: 2
+        start_with: potato
+      - name: fixed_rotation_3_break_years
+        type: fixed_rotation
+        potato_crop: P
+        wheat_crop: W
+        break_years: 3
+        start_with: potato
+      - name: fixed_rotation_4_break_years
+        type: fixed_rotation
+        potato_crop: P
+        wheat_crop: W
+        break_years: 4
+        start_with: potato
+      - name: fixed_rotation_5_break_years
+        type: fixed_rotation
+        potato_crop: P
+        wheat_crop: W
+        break_years: 5
+        start_with: potato

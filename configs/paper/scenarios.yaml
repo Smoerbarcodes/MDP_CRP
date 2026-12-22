@@ -1,0 +1,212 @@
+baseline_model_config: ../models/baseline.yaml
+
+scenarios:
+  - scenario_id: baseline
+    display_name: Baseline
+    description: Current baseline model configuration without sensitivity overrides.
+    tags: [baseline]
+    parameter_overrides: {}
+
+
+  - scenario_id: more_infectious_disease
+    display_name: More Infectious Disease
+    description: Spatial disease pressure shifts more probability mass to higher infection levels.
+    tags: [disease]
+    parameter_overrides:
+      transition:
+        spatial_probabilities:
+          low: [0.65, 0.25, 0.10]
+          medium: [0.35, 0.50, 0.15]
+          high: [0.10, 0.35, 0.55]
+
+  - scenario_id: less_infectious_disease
+    display_name: Less Infectious Disease
+    description: Spatial disease pressure shifts probability mass to lower infection levels.
+    tags: [disease]
+    parameter_overrides:
+      transition:
+        spatial_probabilities:
+          low: [0.98, 0.02, 0.00]
+          medium: [0.75, 0.22, 0.03]
+          high: [0.50, 0.40, 0.10]
+
+  - scenario_id: more_persistent_disease
+    display_name: More Persistent Disease
+    description: Local disease carryover is more persistent after potato and wheat.
+    tags: [disease]
+    parameter_overrides:
+      transition:
+        local_carryover:
+          - {z: 0, q: 0, crop: P, probabilities: [0.82, 0.15, 0.03]}
+          - {z: 0, q: 0, crop: W, probabilities: [0.98, 0.02, 0.00]}
+          - {z: 0, q: 1, crop: P, probabilities: [0.20, 0.60, 0.20]}
+          - {z: 0, q: 1, crop: W, probabilities: [0.65, 0.25, 0.10]}
+          - {z: 0, q: 2, crop: P, probabilities: [0.25, 0.35, 0.40]}
+          - {z: 0, q: 2, crop: W, probabilities: [0.43, 0.45, 0.12]}
+          - {z: 1, q: 0, crop: P, probabilities: [0.68, 0.24, 0.08]}
+          - {z: 1, q: 0, crop: W, probabilities: [0.94, 0.05, 0.01]}
+          - {z: 1, q: 1, crop: P, probabilities: [0.20, 0.50, 0.30]}
+          - {z: 1, q: 1, crop: W, probabilities: [0.50, 0.35, 0.15]}
+          - {z: 1, q: 2, crop: P, probabilities: [0.20, 0.55, 0.25]}
+          - {z: 1, q: 2, crop: W, probabilities: [0.40, 0.45, 0.15]}
+          - {z: 2, q: 0, crop: P, probabilities: [0.52, 0.32, 0.16]}
+          - {z: 2, q: 0, crop: W, probabilities: [0.88, 0.10, 0.02]}
+          - {z: 2, q: 1, crop: P, probabilities: [0.25, 0.50, 0.25]}
+          - {z: 2, q: 1, crop: W, probabilities: [0.45, 0.40, 0.15]}
+          - {z: 2, q: 2, crop: P, probabilities: [0.05, 0.45, 0.50]}
+          - {z: 2, q: 2, crop: W, probabilities: [0.25, 0.55, 0.20]}
+          - {z: 3, q: 0, crop: P, probabilities: [0.38, 0.38, 0.24]}
+          - {z: 3, q: 0, crop: W, probabilities: [0.80, 0.16, 0.04]}
+          - {z: 3, q: 1, crop: P, probabilities: [0.05, 0.55, 0.40]}
+          - {z: 3, q: 1, crop: W, probabilities: [0.40, 0.45, 0.15]}
+          - {z: 3, q: 2, crop: P, probabilities: [0.00, 0.50, 0.50]}
+          - {z: 3, q: 2, crop: W, probabilities: [0.05, 0.55, 0.40]}
+
+  - scenario_id: less_persistent_disease
+    display_name: Less Persistent Disease
+    description: Local disease carryover is less persistent after potato and wheat.
+    tags: [disease]
+    parameter_overrides:
+      transition:
+        local_carryover:
+          - {z: 0, q: 0, crop: P, probabilities: [0.95, 0.05, 0.00]}
+          - {z: 0, q: 0, crop: W, probabilities: [1.00, 0.00, 0.00]}
+          - {z: 0, q: 1, crop: P, probabilities: [0.80, 0.18, 0.02]}
+          - {z: 0, q: 1, crop: W, probabilities: [0.90, 0.10, 0.00]}
+          - {z: 0, q: 2, crop: P, probabilities: [0.55, 0.42, 0.03]}
+          - {z: 0, q: 2, crop: W, probabilities: [0.75, 0.20, 0.05]}
+          - {z: 1, q: 0, crop: P, probabilities: [0.80, 0.18, 0.02]}
+          - {z: 1, q: 0, crop: W, probabilities: [0.95, 0.05, 0.00]}
+          - {z: 1, q: 1, crop: P, probabilities: [0.62, 0.34, 0.04]}
+          - {z: 1, q: 1, crop: W, probabilities: [0.78, 0.20, 0.02]}
+          - {z: 1, q: 2, crop: P, probabilities: [0.46, 0.48, 0.06]}
+          - {z: 1, q: 2, crop: W, probabilities: [0.60, 0.34, 0.06]}
+          - {z: 2, q: 0, crop: P, probabilities: [0.70, 0.25, 0.05]}
+          - {z: 2, q: 0, crop: W, probabilities: [0.88, 0.11, 0.01]}
+          - {z: 2, q: 1, crop: P, probabilities: [0.52, 0.42, 0.06]}
+          - {z: 2, q: 1, crop: W, probabilities: [0.70, 0.28, 0.02]}
+          - {z: 2, q: 2, crop: P, probabilities: [0.40, 0.45, 0.15]}
+          - {z: 2, q: 2, crop: W, probabilities: [0.45, 0.45, 0.10]}
+          - {z: 3, q: 0, crop: P, probabilities: [0.60, 0.32, 0.08]}
+          - {z: 3, q: 0, crop: W, probabilities: [0.82, 0.16, 0.02]}
+          - {z: 3, q: 1, crop: P, probabilities: [0.45, 0.45, 0.10]}
+          - {z: 3, q: 1, crop: W, probabilities: [0.60, 0.35, 0.05]}
+          - {z: 3, q: 2, crop: P, probabilities: [0.32, 0.48, 0.20]}
+          - {z: 3, q: 2, crop: W, probabilities: [0.35, 0.50, 0.15]}
+
+  - scenario_id: more_critical_disease
+    display_name: More Critical Disease
+    description: The disease pressure is both more persistent and more infectious
+    tags: [ disease ]
+    parameter_overrides:
+      transition:
+        spatial_probabilities:
+          low: [ 0.65, 0.25, 0.10 ]
+          medium: [ 0.35, 0.50, 0.15 ]
+          high: [ 0.10, 0.35, 0.55 ]
+        local_carryover:
+          - { z: 0, q: 0, crop: P, probabilities: [ 0.82, 0.15, 0.03 ] }
+          - { z: 0, q: 0, crop: W, probabilities: [ 0.98, 0.02, 0.00 ] }
+          - { z: 0, q: 1, crop: P, probabilities: [ 0.20, 0.60, 0.20 ] }
+          - { z: 0, q: 1, crop: W, probabilities: [ 0.65, 0.25, 0.10 ] }
+          - { z: 0, q: 2, crop: P, probabilities: [ 0.25, 0.35, 0.40 ] }
+          - { z: 0, q: 2, crop: W, probabilities: [ 0.43, 0.45, 0.12 ] }
+          - { z: 1, q: 0, crop: P, probabilities: [ 0.68, 0.24, 0.08 ] }
+          - { z: 1, q: 0, crop: W, probabilities: [ 0.94, 0.05, 0.01 ] }
+          - { z: 1, q: 1, crop: P, probabilities: [ 0.20, 0.50, 0.30 ] }
+          - { z: 1, q: 1, crop: W, probabilities: [ 0.50, 0.35, 0.15 ] }
+          - { z: 1, q: 2, crop: P, probabilities: [ 0.20, 0.55, 0.25 ] }
+          - { z: 1, q: 2, crop: W, probabilities: [ 0.40, 0.45, 0.15 ] }
+          - { z: 2, q: 0, crop: P, probabilities: [ 0.52, 0.32, 0.16 ] }
+          - { z: 2, q: 0, crop: W, probabilities: [ 0.88, 0.10, 0.02 ] }
+          - { z: 2, q: 1, crop: P, probabilities: [ 0.25, 0.50, 0.25 ] }
+          - { z: 2, q: 1, crop: W, probabilities: [ 0.45, 0.40, 0.15 ] }
+          - { z: 2, q: 2, crop: P, probabilities: [ 0.05, 0.45, 0.50 ] }
+          - { z: 2, q: 2, crop: W, probabilities: [ 0.25, 0.55, 0.20 ] }
+          - { z: 3, q: 0, crop: P, probabilities: [ 0.38, 0.38, 0.24 ] }
+          - { z: 3, q: 0, crop: W, probabilities: [ 0.80, 0.16, 0.04 ] }
+          - { z: 3, q: 1, crop: P, probabilities: [ 0.05, 0.55, 0.40 ] }
+          - { z: 3, q: 1, crop: W, probabilities: [ 0.40, 0.45, 0.15 ] }
+          - { z: 3, q: 2, crop: P, probabilities: [ 0.00, 0.50, 0.50 ] }
+          - { z: 3, q: 2, crop: W, probabilities: [ 0.05, 0.55, 0.40 ] }
+
+  - scenario_id: less_critical_disease
+    display_name: Less Critical Disease
+    description: The disease pressure is both less persistent and less infectious
+    tags: [ disease ]
+    parameter_overrides:
+      transition:
+        spatial_probabilities:
+          low: [ 0.98, 0.02, 0.00 ]
+          medium: [ 0.75, 0.22, 0.03 ]
+          high: [ 0.50, 0.40, 0.10 ]
+        local_carryover:
+          - { z: 0, q: 0, crop: P, probabilities: [ 0.95, 0.05, 0.00 ] }
+          - { z: 0, q: 0, crop: W, probabilities: [ 1.00, 0.00, 0.00 ] }
+          - { z: 0, q: 1, crop: P, probabilities: [ 0.80, 0.18, 0.02 ] }
+          - { z: 0, q: 1, crop: W, probabilities: [ 0.90, 0.10, 0.00 ] }
+          - { z: 0, q: 2, crop: P, probabilities: [ 0.55, 0.42, 0.03 ] }
+          - { z: 0, q: 2, crop: W, probabilities: [ 0.75, 0.20, 0.05 ] }
+          - { z: 1, q: 0, crop: P, probabilities: [ 0.80, 0.18, 0.02 ] }
+          - { z: 1, q: 0, crop: W, probabilities: [ 0.95, 0.05, 0.00 ] }
+          - { z: 1, q: 1, crop: P, probabilities: [ 0.62, 0.34, 0.04 ] }
+          - { z: 1, q: 1, crop: W, probabilities: [ 0.78, 0.20, 0.02 ] }
+          - { z: 1, q: 2, crop: P, probabilities: [ 0.46, 0.48, 0.06 ] }
+          - { z: 1, q: 2, crop: W, probabilities: [ 0.60, 0.34, 0.06 ] }
+          - { z: 2, q: 0, crop: P, probabilities: [ 0.70, 0.25, 0.05 ] }
+          - { z: 2, q: 0, crop: W, probabilities: [ 0.88, 0.11, 0.01 ] }
+          - { z: 2, q: 1, crop: P, probabilities: [ 0.52, 0.42, 0.06 ] }
+          - { z: 2, q: 1, crop: W, probabilities: [ 0.70, 0.28, 0.02 ] }
+          - { z: 2, q: 2, crop: P, probabilities: [ 0.40, 0.45, 0.15 ] }
+          - { z: 2, q: 2, crop: W, probabilities: [ 0.45, 0.45, 0.10 ] }
+          - { z: 3, q: 0, crop: P, probabilities: [ 0.60, 0.32, 0.08 ] }
+          - { z: 3, q: 0, crop: W, probabilities: [ 0.82, 0.16, 0.02 ] }
+          - { z: 3, q: 1, crop: P, probabilities: [ 0.45, 0.45, 0.10 ] }
+          - { z: 3, q: 1, crop: W, probabilities: [ 0.60, 0.35, 0.05 ] }
+          - { z: 3, q: 2, crop: P, probabilities: [ 0.32, 0.48, 0.20 ] }
+          - { z: 3, q: 2, crop: W, probabilities: [ 0.35, 0.50, 0.15 ] }
+
+  - scenario_id: potato_more_profitable
+    display_name: Potato More Profitable
+    description: Potato output price is higher and wheat output price is lower.
+    tags: [crop_composition, economics]
+    parameter_overrides:
+      reward:
+        production:
+          output_price:
+            P: 0.17
+            W: 0.14
+
+  - scenario_id: potato_less_profitable
+    display_name: Potato Less Profitable
+    description: Potato output price is lower and wheat output price is higher.
+    tags: [crop_composition, economics]
+    parameter_overrides:
+      reward:
+        production:
+          output_price:
+            P: 0.12
+            W: 0.39
+
+  - scenario_id: high_response
+    display_name: High Crop Response
+    description: Stronger potato yield penalties at higher potato intensity.
+    tags: [crop_composition, response]
+    parameter_overrides:
+      reward:
+        production:
+          rotation_response:
+            P: {1: 0.85, 2: 0.65, 3: 0.4}
+
+
+  - scenario_id: low_response
+    display_name: Low Crop Response
+    description: Weaker potato yield penalties at higher potato intensity.
+    tags: [crop_composition, response]
+    parameter_overrides:
+      reward:
+        production:
+          rotation_response:
+            P: {1: 0.98, 2: 0.94, 3: 0.85}
+
+

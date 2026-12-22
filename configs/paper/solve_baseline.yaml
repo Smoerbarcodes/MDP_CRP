@@ -1,0 +1,11 @@
+model_config_path: ../models/baseline.yaml
+
+solve:
+  solver_name: backward_induction
+  policy_run_name: gross_margin_only
+  save_value_function: true
+  scalarization:
+    type: weighted_sum
+    name: gross_margin_only
+    objectives: [gross_margin]
+    weights: [1.0]

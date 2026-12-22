@@ -1,0 +1,56 @@
+model_config_path: ../models/baseline.yaml
+
+compare:
+  comparison_run_name: fixed_vs_gross_margin_only
+  evaluation_objectives:
+    - gross_margin
+    - nitrogen
+  plots:
+    secondary_axis_objectives:
+      - nitrogen
+  evaluation:
+    method: exact
+    num_replications: 100
+    random_seed: 2026
+  heatmaps:
+    enabled: false
+    policy_names: []
+    time_steps: [0,5,8]
+    selected_fields: [2]
+    x_dimension: z
+    y_dimension: q
+    fixed_values: {}
+  reporting_scalarization:
+    name: gross_margin_only
+    weights:
+      gross_margin: 1.0
+      nitrogen: 0
+      high_pressure_count: 0
+  policies:
+    - name: gross_margin_only
+      type: saved_artifact
+    - name: fixed_rotation_1
+      type: fixed_rotation
+      potato_crop: P
+      wheat_crop: W
+      break_years: 1
+      start_with: potato
+    - name: fixed_rotation_2
+      type: fixed_rotation
+      potato_crop: P
+      wheat_crop: W
+      break_years: 2
+      start_with: potato
+    - name: fixed_rotation_3
+      type: fixed_rotation
+      potato_crop: P
+      wheat_crop: W
+      break_years: 3
+      start_with: potato
+    - name: fixed_rotation_4
+      type: fixed_rotation
+      potato_crop: P
+      wheat_crop: W
+      break_years: 4
+      start_with: potato
+

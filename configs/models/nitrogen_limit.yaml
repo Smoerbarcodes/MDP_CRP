@@ -1,0 +1,9 @@
+base_config: baseline.yaml
+
+project:
+  name: crop_rotation_nitrogen_limit_model
+
+model_name: nitrogen_limit_crop_rotation_mdp
+
+model:
+  nitrogen_limit: 3800.0

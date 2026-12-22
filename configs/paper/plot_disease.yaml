@@ -1,0 +1,21 @@
+saved_pareto_plot:
+  output_stem: pareto_front_disease_criticality_comparison
+  objective_pair: [gross_margin, nitrogen]
+  include_fixed_rotations: false
+  annotate_policies: false
+  objective_directions:
+    gross_margin: maximize
+    high_pressure_count: minimize
+    nitrogen: minimize
+    environmental_input: minimize
+    fungicide: minimize
+  fronts:
+    - front_id: baseline_profit_nitrogen
+      display_name: "Baseline"
+      data_dir: sensitivity/baseline/pareto
+    - front_id: more_critical_disease
+      display_name: "Scenario: More critical disease"
+      data_dir: sensitivity/more_critical_disease/pareto
+    - front_id: less_critical_disease
+      display_name: "Scenario: Less critical disease"
+      data_dir: sensitivity/less_critical_disease/pareto

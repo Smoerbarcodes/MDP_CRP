@@ -1,0 +1,18 @@
+saved_pareto_plot:
+  output_stem: pareto_front_break_year_restriction_comparison
+  objective_pair: [gross_margin, nitrogen]
+  include_fixed_rotations: true
+  annotate_policies: false
+  objective_directions:
+    gross_margin: maximize
+    high_pressure_count: minimize
+    nitrogen: minimize
+    environmental_input: minimize
+    fungicide: minimize
+  fronts:
+    - front_id: baseline_profit_nitrogen
+      display_name: "Baseline"
+      data_dir: sensitivity/baseline/pareto
+    - front_id: profit_nitrogen_break_year_restriction
+      display_name: "Restricted crop-allocation"
+      data_dir: pareto/restricted/gross_margin_nitrogen_pareto

@@ -1,0 +1,11 @@
+pareto:
+  objective_pair: [gross_margin, nitrogen]
+  epsilon: 2
+  max_iterations: 100
+  fixed_rotations: [1, 2, 3, 4]
+profitability:
+  scalarization:
+    name: scalarized_gross_margin_1_nitrogen_0
+    objectives: [gross_margin, nitrogen]
+    weights: [1, 0]
+nitrogen_limits: [2000, 2040, 2160, 2280, 2340, 2385, 2400, 2520, 2640, 2760, 2880, 3000, 3060, 3300, 3378.6, 3672]
