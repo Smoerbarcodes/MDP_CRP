@@ -80,6 +80,10 @@ def test_policy_identity_and_reuse_across_models(tmp_path):
     wheat = CropRotationAction.from_strings(("W",))
     assert fixed.action(state, 0, mdp.actions(state, 0)) == wheat
 
+    with pytest.raises(ValueError, match="Infeasible prescribed action"):
+        canonical_policy(mdp, fixed)
+    # Start on wheat so the nominal schedule is feasible from the initial state.
+    fixed = FixedRotationPolicy(break_years=1, start_with="W")
     digest, materialized = canonical_policy(mdp, fixed)
     assert canonical_policy(mdp, materialized)[0] == digest
     assert (

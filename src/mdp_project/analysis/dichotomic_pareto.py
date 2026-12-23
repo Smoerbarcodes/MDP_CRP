@@ -14,8 +14,8 @@ from mdp_project.analysis.policy_evaluation import (
 from mdp_project.models.finite_horizon_mdp import FiniteHorizonMDP
 from mdp_project.solvers.backward_induction import BackwardInductionSolver
 from mdp_project.solvers.base_solver import SolverResult
+from mdp_project.solvers.complete_policy import CompletePolicyView
 from mdp_project.solvers.multiobjective_backward_induction import (
-    ScalarizedMDPView,
     WeightedSumScalarization,
 )
 
@@ -206,7 +206,7 @@ def _default_solver(mdp: FiniteHorizonMDP) -> ScalarizationSolver:
     states = tuple(mdp.states()) if callable(getattr(mdp, "states", None)) else None
 
     def solve(scalarization: WeightedSumScalarization) -> SolverResult:
-        scalarized_mdp = ScalarizedMDPView(mdp=mdp, scalarization=scalarization)
+        scalarized_mdp = CompletePolicyView(mdp=mdp, scalarization=scalarization)
         result = BackwardInductionSolver(states=states).solve(scalarized_mdp)
         result.metadata["scalarization"] = scalarization.name
         result.metadata["weights"] = dict(scalarization.weights)

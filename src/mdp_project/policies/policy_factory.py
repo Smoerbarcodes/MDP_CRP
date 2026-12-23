@@ -30,6 +30,30 @@ class FixedRotationPolicy(BasePolicy):
     wheat_crop: CropRegime = CropRegime.WHEAT
     start_with: CropRegime = CropRegime.POTATO
 
+    field_order: tuple[int, ...] = ()
+
+    def prescribed_action(self, count: int, time: int) -> CropRotationAction:
+        """Return the nominal phase schedule, independent of the current state."""
+        ids = tuple(range(1, count + 1))
+        order = self.field_order or ids
+        if sorted(order) != list(ids):
+            raise ValueError(
+                "field_order must be a permutation of the physical field IDs"
+            )
+        if self.break_years < 0:
+            raise ValueError("break_years must be non-negative.")
+        phase = (
+            0 if _crop_regime(self.start_with) == self.potato_crop else self.break_years
+        )
+        return CropRotationAction(
+            tuple(
+                self.potato_crop
+                if (time + order.index(field)) % (self.break_years + 1) == phase
+                else self.wheat_crop
+                for field in ids
+            )
+        )
+
     def action(
         self,
         state: StateT,
@@ -45,16 +69,8 @@ class FixedRotationPolicy(BasePolicy):
         if not isinstance(first_action, CropRotationAction):
             return first_action
 
-        cycle_length = self.break_years + 1
-        start_crop = _crop_regime(self.start_with)
-        potato_phase = 0 if start_crop == self.potato_crop else self.break_years
-        target_crops = tuple(
-            self.potato_crop
-            if (time + field_index) % cycle_length == potato_phase
-            else self.wheat_crop
-            for field_index in range(len(first_action.crops))
-        )
-        target = CropRotationAction(target_crops)
+        target = self.prescribed_action(len(first_action.crops), time)
+        target_crops = target.crops
         if target in available_actions:
             return target  # type: ignore[return-value]
 
@@ -160,6 +176,7 @@ def build_policy_from_config(
             name=name,
             policy_type="fixed_rotation",
             policy=FixedRotationPolicy(
+                field_order=tuple(policy_config.get("field_order", ())),
                 break_years=int(policy_config["break_years"]),
                 potato_crop=_crop_regime(policy_config["potato_crop"]),
                 wheat_crop=_crop_regime(policy_config["wheat_crop"]),

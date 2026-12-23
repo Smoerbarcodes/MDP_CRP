@@ -12,6 +12,7 @@ import pandas as pd
 from mdp_project.analysis.paper_policy_artifacts import PolicyRecorder
 from mdp_project.analysis.paper_policy_indexes import write_output_policy_indexes
 from mdp_project.analysis.paper_risk_table import write_pareto_risk_table
+from mdp_project.analysis.policy_numbers import publish_numbers
 from mdp_project.analysis.sensitivity_workflow import (
     PAPER_SUMMARY_SCENARIOS,
     run_sensitivity_analysis,
@@ -87,6 +88,7 @@ def run_paper_workflow(
             recorder.rows,
             baseline_plot_data=run.fixed_comparison_data,
         )
+    publish_numbers(run.output, SECTIONS)
     print(f"Paper figures, tables and policies: {run.output}", flush=True)
     return order
 

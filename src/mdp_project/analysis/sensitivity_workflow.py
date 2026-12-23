@@ -35,8 +35,8 @@ from mdp_project.config.workflows import CONFIG_ROOT, resolve_path
 from mdp_project.io.policy_io import save_policy_artifact
 from mdp_project.policies.policy_factory import FixedRotationPolicy
 from mdp_project.solvers.backward_induction import BackwardInductionSolver
+from mdp_project.solvers.complete_policy import CompletePolicyView
 from mdp_project.solvers.multiobjective_backward_induction import (
-    ScalarizedMDPView,
     WeightedSumScalarization,
 )
 
@@ -437,7 +437,7 @@ def _run_scalarization_one(
     scenario_config = build_scenario_model_config(baseline_config, scenario)
     mdp = build_mdp(scenario_config)
     solver_result = BackwardInductionSolver().solve(
-        ScalarizedMDPView(mdp=mdp, scalarization=scalarization)
+        CompletePolicyView(mdp=mdp, scalarization=scalarization)
     )
     objectives = _evaluation_objectives(scalarization.weights)
     optimized_eval = evaluate_policy_exact(

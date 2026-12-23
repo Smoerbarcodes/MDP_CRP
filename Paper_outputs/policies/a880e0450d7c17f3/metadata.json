@@ -1,0 +1,38 @@
+{
+  "policy_hash": "a880e0450d7c17f339c3c0eab42600a5fea55ee6ff0fda23ed3c28a26e260a15",
+  "policy_hash_full": "a880e0450d7c17f339c3c0eab42600a5fea55ee6ff0fda23ed3c28a26e260a15",
+  "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+  "n_state_time_pairs_full": 186624,
+  "policy_hash_short": "a880e0450d7c",
+  "hash_schema": "crop-policy-v1",
+  "horizon": 9,
+  "uses": [
+    {
+      "paper_section": "production_restrictions/nitrogen_limits",
+      "policy_label": "gross_margin_only_N_2520p0",
+      "policy_type": "optimized_dynamic",
+      "role": "nitrogen_cap_optimum",
+      "scalarization_weights": {
+        "gross_margin": 1.0
+      },
+      "scenario": "nitrogen_limit",
+      "nitrogen_limit": 2520.0,
+      "objective_value": 313611.3496785791,
+      "evaluation_scenario": "nitrogen_limit",
+      "component": "nitrogen-limit",
+      "policy_hash_full": "a880e0450d7c17f339c3c0eab42600a5fea55ee6ff0fda23ed3c28a26e260a15",
+      "policy_hash_reachable": "2f9d31cd244579f22ed98a4deabd0495249da56e43a341971070c0c89ee46e38",
+      "reachable_policy_hash": "2f9d31cd244579f22ed98a4deabd0495249da56e43a341971070c0c89ee46e38",
+      "hash_schema": "crop-policy-v1",
+      "reachable_hash_schema": "crop-reachable-policy-v1",
+      "legacy_policy_hash": "3916dff24c27f05117893a1a528fbd71932a7d0b1a6afccc4fd767e7cb8cd515",
+      "n_state_time_pairs_full": 186624,
+      "n_state_time_pairs_reachable": 1216,
+      "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+      "policy_hash": "a880e0450d7c17f339c3c0eab42600a5fea55ee6ff0fda23ed3c28a26e260a15",
+      "policy_hash_short": "a880e0450d7c",
+      "evaluation_context_hash": "02af0b8f273b8f3236dc61a097b3d487401acc0c2b8a6cbf365260468fb3b9f4",
+      "evaluation_path": "policies/a880e0450d7c17f3/evaluations/02af0b8f273b8f32"
+    }
+  ]
+}

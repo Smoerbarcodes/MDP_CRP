@@ -252,12 +252,14 @@ def _plot_fronts(
                 f"pi_{i}"
                 for i in range(dynamic_index, dynamic_index + len(optimized))
             ]
-            optimized["plot_label"] = labels
+            optimized["plot_label"] = optimized.get("shared_label", labels)
             dynamic_index += len(optimized)
         if not benchmarks.empty:
             benchmarks["plot_label"] = [
                 _fixed_rotation_label(row) for _, row in benchmarks.iterrows()
             ]
+            if "shared_label" in benchmarks:
+                benchmarks["plot_label"] = benchmarks["shared_label"]
         if not optimized.empty:
             ax.plot(
                 optimized["x_value"],

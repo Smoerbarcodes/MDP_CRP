@@ -1,0 +1,40 @@
+{
+  "policy_hash": "2de723b256194bdb554e79c628b4829ec81e909b6e639c944dd648091cad9e86",
+  "policy_hash_full": "2de723b256194bdb554e79c628b4829ec81e909b6e639c944dd648091cad9e86",
+  "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+  "n_state_time_pairs_full": 186624,
+  "policy_hash_short": "2de723b25619",
+  "hash_schema": "crop-policy-v1",
+  "horizon": 9,
+  "uses": [
+    {
+      "paper_section": "sensitivity/disease",
+      "policy_label": "dichotomic_gross_margin_0.031264_nitrogen_0.968736",
+      "policy_type": "optimized",
+      "role": "search_trial",
+      "scalarization_weights": {
+        "gross_margin": 0.031263642232009066,
+        "nitrogen": -0.9687363577679909
+      },
+      "scenario": "more_critical_disease",
+      "trial": 18,
+      "included_on_frontier": false,
+      "objective_value": 7094.647120623509,
+      "evaluation_scenario": "more_critical_disease",
+      "component": "disease-sensitivity",
+      "policy_hash_full": "2de723b256194bdb554e79c628b4829ec81e909b6e639c944dd648091cad9e86",
+      "policy_hash_reachable": "5f82c6aa15115b15ee37f16c50945cc72bb1967847f5746aa5057561b029239e",
+      "reachable_policy_hash": "5f82c6aa15115b15ee37f16c50945cc72bb1967847f5746aa5057561b029239e",
+      "hash_schema": "crop-policy-v1",
+      "reachable_hash_schema": "crop-reachable-policy-v1",
+      "legacy_policy_hash": "8eda3d3e62a4f73b497b18068e5a031029ca7025d1d335267c4e226c53dd6fa3",
+      "n_state_time_pairs_full": 186624,
+      "n_state_time_pairs_reachable": 24220,
+      "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+      "policy_hash": "2de723b256194bdb554e79c628b4829ec81e909b6e639c944dd648091cad9e86",
+      "policy_hash_short": "2de723b25619",
+      "evaluation_context_hash": "22274619729bbce38b1028efcfce5fce2fc8a4983a6114799ff931b6149ed919",
+      "evaluation_path": "policies/2de723b256194bdb/evaluations/22274619729bbce3"
+    }
+  ]
+}

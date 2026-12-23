@@ -1,0 +1,49 @@
+available_objectives:
+- gross_margin
+- environmental_input
+- high_pressure_count
+- nitrogen
+- fungicide
+base_config: baseline.yaml
+crops:
+  potato: P
+  wheat: W
+default_evaluation_objectives:
+- gross_margin
+- high_pressure_count
+- nitrogen
+discount_factor: 1.0
+horizon: 9
+model:
+  gamma_thresholds:
+  - 0.75
+  - 1.5
+  - 2.25
+  initial_state:
+  - - 1
+    - 0
+  - - 3
+    - 0
+  - - 2
+    - 0
+  - - 1
+    - 0
+  nitrogen_limit: 3672.0
+  num_fields: 4
+  z_bar: 3
+  z_levels:
+  - 0
+  - 1
+  - 2
+  - 3
+model_name: nitrogen_limit_crop_rotation_mdp
+project:
+  name: crop_rotation_nitrogen_limit_model
+reward:
+  combine_environmental_inputs: false
+seed: 2026
+transition:
+  alpha_z: 0.65
+  delta_1: 0.25
+  delta_2: 1.0
+  eta_z: 2.0

@@ -35,8 +35,8 @@ from mdp_project.config.workflows import (
 from mdp_project.io.policy_io import load_policy_artifact, save_policy_artifact
 from mdp_project.policies.policy_factory import build_policy_from_config
 from mdp_project.solvers.base_solver import SolverResult
+from mdp_project.solvers.complete_policy import CompletePolicyView
 from mdp_project.solvers.multiobjective_backward_induction import (
-    ScalarizedMDPView,
     WeightedSumScalarization,
 )
 
@@ -262,7 +262,7 @@ def run_pareto_frontier(
 
 
 def _solve_one(mdp: Any, scalarization: WeightedSumScalarization) -> Any:
-    scalarized_mdp = ScalarizedMDPView(mdp=mdp, scalarization=scalarization)
+    scalarized_mdp = CompletePolicyView(mdp=mdp, scalarization=scalarization)
     from mdp_project.solvers.backward_induction import BackwardInductionSolver
 
     return BackwardInductionSolver().solve(scalarized_mdp)

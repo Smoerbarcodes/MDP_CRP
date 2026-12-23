@@ -9,7 +9,7 @@ evaluate:
   policy:
     name: gross_margin_only
     type: saved_artifact
-    path: ../Paper_outputs/policies/1630d86b5066d02e/evaluations/b664d64f70ccbfed
+    path: ../Paper_outputs/policies/6af5b53500f58e76/evaluations/b664d64f70ccbfed
   evaluation:
     method: exact
     num_replications: 100
