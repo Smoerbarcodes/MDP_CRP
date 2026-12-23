@@ -123,7 +123,7 @@ Each shared bundle contains a reloadable `policy.pkl` and provenance in `metadat
 
 ## Policy identity and comparison
 
-The paper and single-scalarisation workflows use backward induction on every physical state at each decision stage. This includes every possible first-year state even though evaluation starts at a single farm state. The original Python objectives, tie-breaking and frontier search are unchanged. In the baseline there are 20,736 states and nine decisions per state. The terminal stage has no decision.
+The paper and single-scalarisation workflows use backward induction on every physical state at each decision stage. This includes every possible first-year state even though evaluation starts at a single farm state. In the baseline there are 20,736 states and nine decisions per state. The terminal stage has no decision.
 
 | Output | Meaning |
 | --- | --- |
