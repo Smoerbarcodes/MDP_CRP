@@ -29,7 +29,7 @@ compare:
   policies:
     - name: gross_margin_only
       type: saved_artifact
-      path: ../Paper_outputs/reproduced/policies/6af5b53500f58e76/evaluations/b664d64f70ccbfed
+      path: ../Paper_outputs/policies/6af5b53500f58e76/evaluations/b664d64f70ccbfed
     - name: fixed_rotation_1
       type: fixed_rotation
       potato_crop: P

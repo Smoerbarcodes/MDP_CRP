@@ -1,0 +1,40 @@
+{
+  "policy_hash": "0bacc1bb85343bf60b6f5762193dbb64a4f257a1835cfea1955d6d07aec54cc5",
+  "policy_hash_full": "0bacc1bb85343bf60b6f5762193dbb64a4f257a1835cfea1955d6d07aec54cc5",
+  "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+  "n_state_time_pairs_full": 186624,
+  "policy_hash_short": "0bacc1bb8534",
+  "hash_schema": "crop-policy-v1",
+  "horizon": 9,
+  "uses": [
+    {
+      "paper_section": "pareto_frontier",
+      "policy_label": "dichotomic_gross_margin_0.035724_nitrogen_0.964276",
+      "policy_type": "optimized",
+      "role": "search_trial",
+      "scalarization_weights": {
+        "gross_margin": 0.03572368166033177,
+        "nitrogen": -0.9642763183396682
+      },
+      "scenario": "baseline",
+      "trial": 19,
+      "included_on_frontier": false,
+      "objective_value": 9328.691395066722,
+      "evaluation_scenario": "baseline",
+      "component": "baseline-pareto",
+      "policy_hash_full": "0bacc1bb85343bf60b6f5762193dbb64a4f257a1835cfea1955d6d07aec54cc5",
+      "policy_hash_reachable": "87d9d8f776aebe95c20c37d0c3742222e1a15e2db37260076791f7e698706702",
+      "reachable_policy_hash": "87d9d8f776aebe95c20c37d0c3742222e1a15e2db37260076791f7e698706702",
+      "hash_schema": "crop-policy-v1",
+      "reachable_hash_schema": "crop-reachable-policy-v1",
+      "legacy_policy_hash": "8d5b59e8e06fad87b93c356463712b9eaacea75613c921fdfd12f9803fddc9ae",
+      "n_state_time_pairs_full": 186624,
+      "n_state_time_pairs_reachable": 1378,
+      "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+      "policy_hash": "0bacc1bb85343bf60b6f5762193dbb64a4f257a1835cfea1955d6d07aec54cc5",
+      "policy_hash_short": "0bacc1bb8534",
+      "evaluation_context_hash": "b664d64f70ccbfedc247b7cc6a03e4dd13619f4be8553ed5f48fa51a1c5ec07e",
+      "evaluation_path": "policies/0bacc1bb85343bf6/evaluations/b664d64f70ccbfed"
+    }
+  ]
+}

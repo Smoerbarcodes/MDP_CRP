@@ -1,0 +1,64 @@
+{
+  "policy_hash": "1c8f571e8b77bd48e9283c842fbcd54dca074813e07bd56bfc91d6924f70045f",
+  "policy_hash_full": "1c8f571e8b77bd48e9283c842fbcd54dca074813e07bd56bfc91d6924f70045f",
+  "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+  "n_state_time_pairs_full": 186624,
+  "policy_hash_short": "1c8f571e8b77",
+  "hash_schema": "crop-policy-v1",
+  "horizon": 9,
+  "uses": [
+    {
+      "paper_section": "sensitivity/crop_characteristics",
+      "policy_label": "scalarized_gross_margin_1_nitrogen_0",
+      "policy_type": "optimized",
+      "role": "scenario_optimum",
+      "scalarization_weights": {
+        "gross_margin": 1.0,
+        "nitrogen": 0.0
+      },
+      "scenario": "high_response",
+      "objective_value": 317317.07423557655,
+      "evaluation_scenario": "high_response",
+      "component": "profitability",
+      "policy_hash_full": "1c8f571e8b77bd48e9283c842fbcd54dca074813e07bd56bfc91d6924f70045f",
+      "policy_hash_reachable": "8cae3da2fec4db7cb25108cc69b4113e3f87685d269c863ca22ce1b896e08119",
+      "reachable_policy_hash": "8cae3da2fec4db7cb25108cc69b4113e3f87685d269c863ca22ce1b896e08119",
+      "hash_schema": "crop-policy-v1",
+      "reachable_hash_schema": "crop-reachable-policy-v1",
+      "legacy_policy_hash": "eb355e56fc6c6297ea642bfa557bb9d300ffc5db6b24bca0c81d0f65a7911e17",
+      "n_state_time_pairs_full": 186624,
+      "n_state_time_pairs_reachable": 1621,
+      "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+      "policy_hash": "1c8f571e8b77bd48e9283c842fbcd54dca074813e07bd56bfc91d6924f70045f",
+      "policy_hash_short": "1c8f571e8b77",
+      "evaluation_context_hash": "e64766c3a325150f0540c3082a7c2b92708b47adb1b60bef20dab0f36d19aaef",
+      "evaluation_path": "policies/1c8f571e8b77bd48/evaluations/e64766c3a325150f"
+    },
+    {
+      "paper_section": "sensitivity/crop_characteristics",
+      "policy_label": "high crop response",
+      "policy_type": "optimized",
+      "role": "comparison",
+      "scalarization_weights": {
+        "gross_margin": 1.0,
+        "nitrogen": 0.0
+      },
+      "scenario": "high_response",
+      "evaluation_scenario": "baseline",
+      "component": "profitability",
+      "policy_hash_full": "1c8f571e8b77bd48e9283c842fbcd54dca074813e07bd56bfc91d6924f70045f",
+      "policy_hash_reachable": "8cae3da2fec4db7cb25108cc69b4113e3f87685d269c863ca22ce1b896e08119",
+      "reachable_policy_hash": "8cae3da2fec4db7cb25108cc69b4113e3f87685d269c863ca22ce1b896e08119",
+      "hash_schema": "crop-policy-v1",
+      "reachable_hash_schema": "crop-reachable-policy-v1",
+      "legacy_policy_hash": "eb355e56fc6c6297ea642bfa557bb9d300ffc5db6b24bca0c81d0f65a7911e17",
+      "n_state_time_pairs_full": 186624,
+      "n_state_time_pairs_reachable": 1621,
+      "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+      "policy_hash": "1c8f571e8b77bd48e9283c842fbcd54dca074813e07bd56bfc91d6924f70045f",
+      "policy_hash_short": "1c8f571e8b77",
+      "evaluation_context_hash": "b664d64f70ccbfedc247b7cc6a03e4dd13619f4be8553ed5f48fa51a1c5ec07e",
+      "evaluation_path": "policies/1c8f571e8b77bd48/evaluations/b664d64f70ccbfed"
+    }
+  ]
+}

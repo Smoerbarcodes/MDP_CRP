@@ -1,0 +1,40 @@
+{
+  "policy_hash": "4c4f69e6627b904996dc885c1fe2e5f6f61a9a9ab9c402b8ebeec0b49df11ecf",
+  "policy_hash_full": "4c4f69e6627b904996dc885c1fe2e5f6f61a9a9ab9c402b8ebeec0b49df11ecf",
+  "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+  "n_state_time_pairs_full": 186624,
+  "policy_hash_short": "4c4f69e6627b",
+  "hash_schema": "crop-policy-v1",
+  "horizon": 9,
+  "uses": [
+    {
+      "paper_section": "production_restrictions/potato_intensity",
+      "policy_label": "dichotomic_gross_margin_0.013351_nitrogen_0.986649",
+      "policy_type": "optimized",
+      "role": "search_trial",
+      "scalarization_weights": {
+        "gross_margin": 0.013350667435275423,
+        "nitrogen": -0.9866493325647245
+      },
+      "scenario": "potato_intensity",
+      "trial": 12,
+      "included_on_frontier": true,
+      "objective_value": 2109.6917510095655,
+      "evaluation_scenario": "potato_intensity",
+      "component": "potato-restrictions",
+      "policy_hash_full": "4c4f69e6627b904996dc885c1fe2e5f6f61a9a9ab9c402b8ebeec0b49df11ecf",
+      "policy_hash_reachable": "e8777f51a9aa9d62fad966456f6ef7c58a4d7891f964accb964539e8e043f643",
+      "reachable_policy_hash": "e8777f51a9aa9d62fad966456f6ef7c58a4d7891f964accb964539e8e043f643",
+      "hash_schema": "crop-policy-v1",
+      "reachable_hash_schema": "crop-reachable-policy-v1",
+      "legacy_policy_hash": "e99eed271ed454a4d257433cd6f38b1291a74305412f5609c72e3b20fbbb1109",
+      "n_state_time_pairs_full": 186624,
+      "n_state_time_pairs_reachable": 6886,
+      "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+      "policy_hash": "4c4f69e6627b904996dc885c1fe2e5f6f61a9a9ab9c402b8ebeec0b49df11ecf",
+      "policy_hash_short": "4c4f69e6627b",
+      "evaluation_context_hash": "3f4e44a8f4f300883a4073c9f4eb9b71ea256f87f5fdccba9ca973821f632223",
+      "evaluation_path": "policies/4c4f69e6627b9049/evaluations/3f4e44a8f4f30088"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+available_objectives:
+- gross_margin
+- environmental_input
+- high_pressure_count
+- nitrogen
+- fungicide
+crops:
+  potato: P
+  wheat: W
+default_evaluation_objectives:
+- gross_margin
+- high_pressure_count
+- nitrogen
+discount_factor: 1.0
+horizon: 9
+model:
+  gamma_thresholds:
+  - 0.75
+  - 1.5
+  - 2.25
+  initial_state:
+  - - 1
+    - 0
+  - - 3
+    - 0
+  - - 2
+    - 0
+  - - 1
+    - 0
+  num_fields: 4
+  z_bar: 3
+  z_levels:
+  - 0
+  - 1
+  - 2
+  - 3
+model_name: crop_rotation_mdp
+project:
+  name: crop_rotation_base_model
+reward:
+  combine_environmental_inputs: false
+seed: 2026
+transition:
+  alpha_z: 0.65
+  delta_1: 0.25
+  delta_2: 1.0
+  eta_z: 2.0
+  local_carryover:
+  - crop: P
+    probabilities:
+    - 0.82
+    - 0.15
+    - 0.03
+    q: 0
+    z: 0
+  - crop: W
+    probabilities:
+    - 0.98
+    - 0.02
+    - 0.0
+    q: 0
+    z: 0
+  - crop: P
+    probabilities:
+    - 0.2
+    - 0.6
+    - 0.2
+    q: 1
+    z: 0
+  - crop: W
+    probabilities:
+    - 0.65
+    - 0.25
+    - 0.1
+    q: 1
+    z: 0
+  - crop: P
+    probabilities:
+    - 0.25
+    - 0.35
+    - 0.4
+    q: 2
+    z: 0
+  - crop: W
+    probabilities:
+    - 0.43
+    - 0.45
+    - 0.12
+    q: 2
+    z: 0
+  - crop: P
+    probabilities:
+    - 0.68
+    - 0.24
+    - 0.08
+    q: 0
+    z: 1
+  - crop: W
+    probabilities:
+    - 0.94
+    - 0.05
+    - 0.01
+    q: 0
+    z: 1
+  - crop: P
+    probabilities:
+    - 0.2
+    - 0.5
+    - 0.3
+    q: 1
+    z: 1
+  - crop: W
+    probabilities:
+    - 0.5
+    - 0.35
+    - 0.15
+    q: 1
+    z: 1
+  - crop: P
+    probabilities:
+    - 0.2
+    - 0.55
+    - 0.25
+    q: 2
+    z: 1
+  - crop: W
+    probabilities:
+    - 0.4
+    - 0.45
+    - 0.15
+    q: 2
+    z: 1
+  - crop: P
+    probabilities:
+    - 0.52
+    - 0.32
+    - 0.16
+    q: 0
+    z: 2
+  - crop: W
+    probabilities:
+    - 0.88
+    - 0.1
+    - 0.02
+    q: 0
+    z: 2
+  - crop: P
+    probabilities:
+    - 0.25
+    - 0.5
+    - 0.25
+    q: 1
+    z: 2
+  - crop: W
+    probabilities:
+    - 0.45
+    - 0.4
+    - 0.15
+    q: 1
+    z: 2
+  - crop: P
+    probabilities:
+    - 0.05
+    - 0.45
+    - 0.5
+    q: 2
+    z: 2
+  - crop: W
+    probabilities:
+    - 0.25
+    - 0.55
+    - 0.2
+    q: 2
+    z: 2
+  - crop: P
+    probabilities:
+    - 0.38
+    - 0.38
+    - 0.24
+    q: 0
+    z: 3
+  - crop: W
+    probabilities:
+    - 0.8
+    - 0.16
+    - 0.04
+    q: 0
+    z: 3
+  - crop: P
+    probabilities:
+    - 0.05
+    - 0.55
+    - 0.4
+    q: 1
+    z: 3
+  - crop: W
+    probabilities:
+    - 0.4
+    - 0.45
+    - 0.15
+    q: 1
+    z: 3
+  - crop: P
+    probabilities:
+    - 0.0
+    - 0.5
+    - 0.5
+    q: 2
+    z: 3
+  - crop: W
+    probabilities:
+    - 0.05
+    - 0.55
+    - 0.4
+    q: 2
+    z: 3
+  spatial_probabilities:
+    high:
+    - 0.1
+    - 0.35
+    - 0.55
+    low:
+    - 0.65
+    - 0.25
+    - 0.1
+    medium:
+    - 0.35
+    - 0.5
+    - 0.15

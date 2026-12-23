@@ -1,0 +1,124 @@
+{
+  "policy_hash": "f34a0a37565dcde166fd380f2e06a1f489b001bcfdc0384b9ff95ff8374a4256",
+  "reachable_policy_hash": "36eb1936b40575c8b80ad4216949c481cbda974e08de635d1027860d42dbf8db",
+  "legacy_policy_hash": "1b3fc59ffd8215b3ea414f6f64a10ae30576fe214ded6b6f28776e26c55323e4",
+  "n_state_time_pairs_full": 186624,
+  "n_state_time_pairs_reachable": 3889,
+  "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+  "hash_schema": "crop-policy-v1",
+  "reachable_hash_schema": "crop-reachable-policy-v1",
+  "policy_hash_full": "f34a0a37565dcde166fd380f2e06a1f489b001bcfdc0384b9ff95ff8374a4256",
+  "policy_hash_reachable": "36eb1936b40575c8b80ad4216949c481cbda974e08de635d1027860d42dbf8db",
+  "evaluation_context_hash": "3f4e44a8f4f300883a4073c9f4eb9b71ea256f87f5fdccba9ca973821f632223",
+  "evaluation_method": "exact_forward",
+  "initial_state": [
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "artifact_metadata": {
+    "policy_hash": "f34a0a37565dcde166fd380f2e06a1f489b001bcfdc0384b9ff95ff8374a4256",
+    "reachable_policy_hash": "36eb1936b40575c8b80ad4216949c481cbda974e08de635d1027860d42dbf8db",
+    "legacy_policy_hash": "1b3fc59ffd8215b3ea414f6f64a10ae30576fe214ded6b6f28776e26c55323e4",
+    "n_state_time_pairs_full": 186624,
+    "n_state_time_pairs_reachable": 3889,
+    "policy_domain": "97d369e671b61876a9e4dda1c31cc9c214416e7a6672e27dd00d5d362a220534",
+    "hash_schema": "crop-policy-v1",
+    "reachable_hash_schema": "crop-reachable-policy-v1",
+    "policy_hash_full": "f34a0a37565dcde166fd380f2e06a1f489b001bcfdc0384b9ff95ff8374a4256",
+    "policy_hash_reachable": "36eb1936b40575c8b80ad4216949c481cbda974e08de635d1027860d42dbf8db",
+    "evaluation_context_hash": "3f4e44a8f4f300883a4073c9f4eb9b71ea256f87f5fdccba9ca973821f632223",
+    "run_name": "dichotomic_gross_margin_0.005866_nitrogen_0.994134",
+    "model_name": "crop_rotation_mdp",
+    "model_config_sha256": "317033a1bc61c7ac28dbc350ce56e31cc3b259c25e2aef8e7380f8a4344a829e",
+    "model_implementation_sha256": "cc9c5ddbc5805b8b17c1571e3ee3a5a4464ee0757b04d91a4b9b19ff8c550950",
+    "horizon": 9,
+    "objective_names": [
+      "gross_margin",
+      "nitrogen"
+    ],
+    "objective_value": -224.02885409803528,
+    "scalarization": {
+      "name": "dichotomic_gross_margin_0.005866_nitrogen_0.994134",
+      "weights": {
+        "gross_margin": 0.005866359110747677,
+        "nitrogen": -0.9941336408892523
+      },
+      "component_discounts": {}
+    }
+  },
+  "metrics": {
+    "expected_gross_margin": 263693.9799639705,
+    "expected_nitrogen_leaching": 1781.4027843628805,
+    "field_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "potato_plantings": {
+      "by_field": [
+        0.0,
+        1.9902166000909343,
+        0.0,
+        2.938301855621603
+      ],
+      "average_per_field": 1.2321296139281344
+    },
+    "wheat_plantings": {
+      "by_field": [
+        9.0,
+        7.009783399909065,
+        9.0,
+        6.061698144378396
+      ],
+      "average_per_field": 7.767870386071865
+    },
+    "high_disease": {
+      "by_field": [
+        0.01582239222405174,
+        0.2791747097314855,
+        0.04210063210758537,
+        0.2677012325533229
+      ],
+      "average_per_field": 0.15119974165411137
+    },
+    "high_intensity_2_or_3": {
+      "by_field": [
+        0.0,
+        3.9557885618296855,
+        1.0,
+        2.7599850406371056
+      ],
+      "average_per_field": 1.928943400616698
+    },
+    "timing": {
+      "plantings": [
+        0,
+        8
+      ],
+      "high_disease": [
+        1,
+        9
+      ],
+      "high_disease_level": 2,
+      "high_intensity_2_or_3": [
+        0,
+        8
+      ]
+    }
+  }
+}

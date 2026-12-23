@@ -1,0 +1,29 @@
+\begin{table}[tb]
+    \centering
+    \small
+    \caption{Performance and crop-rotation characteristics of the evaluated policies.}
+    \label{tab:policy_comparison}
+    \begin{tabularx}{\linewidth}{Xrrrrrrrr}
+        \toprule
+        & \multicolumn{2}{c}{GM\textsuperscript{a}}
+        & \multicolumn{2}{c}{N leach.\textsuperscript{b}}
+        & \multicolumn{2}{c}{Potato years\textsuperscript{c}}
+        & \multicolumn{2}{c}{Return time\textsuperscript{d}} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+        Policy & Value & Pct. & Value & Pct. & Value & Pct. & Value & Pct. \\
+        \midrule
+        Dynamic policy (optimal) & 323,771 & $0\%$ & 2,367 & $0\%$ & 13.77 & $0\%$ & 2.61 & $0\%$ \\
+        Fixed rotation (1 break years) & 278,352 & $-14\%$ & 3,377 & $+43\%$ & 18.00 & $+31\%$ & 2.00 & $-23\%$ \\
+        Fixed rotation (2 break years) & 294,258 & $-9\%$ & 2,425 & $+2\%$ & 12.00 & $-13\%$ & 3.00 & $+15\%$ \\
+        Fixed rotation (3 break years) & 288,862 & $-11\%$ & 1,975 & $-17\%$ & 9.00 & $-35\%$ & 4.00 & $+53\%$ \\
+        Fixed rotation (4 break years) & 275,514 & $-15\%$ & 1,893 & $-20\%$ & 7.00 & $-49\%$ & 5.14 & $+97\%$ \\
+        \bottomrule
+    \end{tabularx}
+    \begin{minipage}{\linewidth}\scriptsize
+    \textsuperscript{a} Expected total gross margin (EUR).
+    \textsuperscript{b} Expected total nitrogen leaching (kg N).
+    \textsuperscript{c} Expected potato field-years.
+    \textsuperscript{d} Expected return time to potato (years).
+    \textit{Pct.} is the percentage change relative to the gross-margin optimal policy.
+    \end{minipage}
+\end{table}

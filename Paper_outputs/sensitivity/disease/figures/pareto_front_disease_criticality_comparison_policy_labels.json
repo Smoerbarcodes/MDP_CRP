@@ -1,0 +1,894 @@
+{
+  "objective_x": "gross_margin",
+  "objective_y": "nitrogen",
+  "policies": [
+    {
+      "plot_label": "pi_1",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "nitrogen_only",
+      "original_policy_id": "nitrogen_only",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 209592.0000000039,
+      "y_value": 1468.7999999999745,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0,
+          "nitrogen": -1.0,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0
+      }
+    },
+    {
+      "plot_label": "pi_2",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "dichotomic_gross_margin_0.005745_nitrogen_0.994255",
+      "original_policy_id": "dichotomic_gross_margin_0.005745_nitrogen_0.994255",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 245076.72924549223,
+      "y_value": 1671.5428280378665,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0057448361033009,
+          "nitrogen": -0.9942551638966992,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0057448361033009
+      }
+    },
+    {
+      "plot_label": "pi_3",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "dichotomic_gross_margin_0.006113_nitrogen_0.993887",
+      "original_policy_id": "dichotomic_gross_margin_0.006113_nitrogen_0.993887",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 263694.5947838816,
+      "y_value": 1781.4064124007386,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.006112838294964,
+          "nitrogen": -0.993887161705036,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.006112838294964
+      }
+    },
+    {
+      "plot_label": "pi_4",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "dichotomic_gross_margin_0.006528_nitrogen_0.993472",
+      "original_policy_id": "dichotomic_gross_margin_0.006528_nitrogen_0.993472",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 276677.21355295496,
+      "y_value": 1861.981899303788,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0065282769547852,
+          "nitrogen": -0.9934717230452148,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0065282769547852
+      }
+    },
+    {
+      "plot_label": "pi_5",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "dichotomic_gross_margin_0.007806_nitrogen_0.992194",
+      "original_policy_id": "dichotomic_gross_margin_0.007806_nitrogen_0.992194",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 311581.77295012545,
+      "y_value": 2096.0814599140504,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0078057918346347,
+          "nitrogen": -0.9921942081653652,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0078057918346347
+      }
+    },
+    {
+      "plot_label": "pi_6",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "dichotomic_gross_margin_0.011594_nitrogen_0.988406",
+      "original_policy_id": "dichotomic_gross_margin_0.011594_nitrogen_0.988406",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 314099.11912871455,
+      "y_value": 2117.2975722604,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0115938658279374,
+          "nitrogen": -0.9884061341720626,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0115938658279374
+      }
+    },
+    {
+      "plot_label": "pi_7",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "dichotomic_gross_margin_0.013079_nitrogen_0.986921",
+      "original_policy_id": "dichotomic_gross_margin_0.013079_nitrogen_0.986921",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 318140.8496827692,
+      "y_value": 2166.628752540074,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0130792414773023,
+          "nitrogen": -0.9869207585226976,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0130792414773023
+      }
+    },
+    {
+      "plot_label": "pi_8",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "dichotomic_gross_margin_0.021748_nitrogen_0.978252",
+      "original_policy_id": "dichotomic_gross_margin_0.021748_nitrogen_0.978252",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 319557.794809519,
+      "y_value": 2189.639081706802,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0217477867216329,
+          "nitrogen": -0.978252213278367,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0217477867216329
+      }
+    },
+    {
+      "plot_label": "pi_9",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "dichotomic_gross_margin_0.028598_nitrogen_0.971402",
+      "original_policy_id": "dichotomic_gross_margin_0.028598_nitrogen_0.971402",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 322457.0768815867,
+      "y_value": 2272.219420794153,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0285978259370457,
+          "nitrogen": -0.9714021740629544,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0285978259370457
+      }
+    },
+    {
+      "plot_label": "pi_10",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "dichotomic_gross_margin_0.040408_nitrogen_0.959592",
+      "original_policy_id": "dichotomic_gross_margin_0.040408_nitrogen_0.959592",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 322821.691011858,
+      "y_value": 2285.727332241256,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0404080255495475,
+          "nitrogen": -0.9595919744504524,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0404080255495475
+      }
+    },
+    {
+      "plot_label": "pi_11",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "dichotomic_gross_margin_0.078895_nitrogen_0.921105",
+      "original_policy_id": "dichotomic_gross_margin_0.078895_nitrogen_0.921105",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 323501.93045587366,
+      "y_value": 2317.3617179848866,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0788948490459598,
+          "nitrogen": -0.9211051509540402,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0788948490459598
+      }
+    },
+    {
+      "plot_label": "pi_12",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "dichotomic_gross_margin_0.155744_nitrogen_0.844256",
+      "original_policy_id": "dichotomic_gross_margin_0.155744_nitrogen_0.844256",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 323606.9037279112,
+      "y_value": 2330.0335502067032,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.1557436248975519,
+          "nitrogen": -0.8442563751024481,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.1557436248975519
+      }
+    },
+    {
+      "plot_label": "pi_13",
+      "front_id": "baseline_profit_nitrogen",
+      "front_display_name": "Baseline",
+      "policy_name": "gross_margin_only",
+      "original_policy_id": "gross_margin_only",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 323771.4024063688,
+      "y_value": 2367.0723741504803,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 1.0,
+          "nitrogen": -0.0,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 1.0
+      }
+    },
+    {
+      "plot_label": "pi_1",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "nitrogen_only",
+      "original_policy_id": "nitrogen_only",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 209591.9999999984,
+      "y_value": 1468.8000000000056,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0,
+          "nitrogen": -1.0,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0
+      }
+    },
+    {
+      "plot_label": "pi_2",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.006955_nitrogen_0.993045",
+      "original_policy_id": "dichotomic_gross_margin_0.006955_nitrogen_0.993045",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 237272.3064055963,
+      "y_value": 1660.262479288593,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0069551174238658,
+          "nitrogen": -0.993044882576134,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0069551174238658
+      }
+    },
+    {
+      "plot_label": "pi_3",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.007422_nitrogen_0.992578",
+      "original_policy_id": "dichotomic_gross_margin_0.007422_nitrogen_0.992578",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 252093.9963831492,
+      "y_value": 1766.4767523605651,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0074217796100973,
+          "nitrogen": -0.9925782203899026,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0074217796100973
+      }
+    },
+    {
+      "plot_label": "pi_4",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.007986_nitrogen_0.992014",
+      "original_policy_id": "dichotomic_gross_margin_0.007986_nitrogen_0.992014",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 262057.9964168687,
+      "y_value": 1841.959632811022,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0079860481463985,
+          "nitrogen": -0.9920139518536016,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0079860481463985
+      }
+    },
+    {
+      "plot_label": "pi_14",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.009276_nitrogen_0.990724",
+      "original_policy_id": "dichotomic_gross_margin_0.009276_nitrogen_0.990724",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 287207.5682176246,
+      "y_value": 2049.152892890822,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0092762385781307,
+          "nitrogen": -0.9907237614218692,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0092762385781307
+      }
+    },
+    {
+      "plot_label": "pi_15",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.013012_nitrogen_0.986988",
+      "original_policy_id": "dichotomic_gross_margin_0.013012_nitrogen_0.986988",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 289003.47398295027,
+      "y_value": 2070.7915488466338,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0130121410632059,
+          "nitrogen": -0.986987858936794,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0130121410632059
+      }
+    },
+    {
+      "plot_label": "pi_16",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.014782_nitrogen_0.985218",
+      "original_policy_id": "dichotomic_gross_margin_0.014782_nitrogen_0.985218",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 290812.1148278277,
+      "y_value": 2096.674114693275,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0147816897717419,
+          "nitrogen": -0.985218310228258,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0147816897717419
+      }
+    },
+    {
+      "plot_label": "pi_17",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.025261_nitrogen_0.974739",
+      "original_policy_id": "dichotomic_gross_margin_0.025261_nitrogen_0.974739",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 293159.7088548237,
+      "y_value": 2138.45563469276,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0252605278012144,
+          "nitrogen": -0.9747394721987857,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0252605278012144
+      }
+    },
+    {
+      "plot_label": "pi_18",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.036623_nitrogen_0.963377",
+      "original_policy_id": "dichotomic_gross_margin_0.036623_nitrogen_0.963377",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 293855.5460953751,
+      "y_value": 2160.912112521701,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0366228432537239,
+          "nitrogen": -0.963377156746276,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0366228432537239
+      }
+    },
+    {
+      "plot_label": "pi_19",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.046149_nitrogen_0.953851",
+      "original_policy_id": "dichotomic_gross_margin_0.046149_nitrogen_0.953851",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 295338.20201811224,
+      "y_value": 2221.2711894209656,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0461494770231643,
+          "nitrogen": -0.9538505229768356,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0461494770231643
+      }
+    },
+    {
+      "plot_label": "pi_20",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.074151_nitrogen_0.925849",
+      "original_policy_id": "dichotomic_gross_margin_0.074151_nitrogen_0.925849",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 295912.471623063,
+      "y_value": 2257.373533665972,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0741505415935546,
+          "nitrogen": -0.9258494584064454,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0741505415935546
+      }
+    },
+    {
+      "plot_label": "pi_21",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.131750_nitrogen_0.868250",
+      "original_policy_id": "dichotomic_gross_margin_0.131750_nitrogen_0.868250",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 296000.2788692386,
+      "y_value": 2267.339958601556,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.1317495751750169,
+          "nitrogen": -0.8682504248249832,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.1317495751750169
+      }
+    },
+    {
+      "plot_label": "pi_22",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "dichotomic_gross_margin_0.179379_nitrogen_0.820621",
+      "original_policy_id": "dichotomic_gross_margin_0.179379_nitrogen_0.820621",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 296048.04401399527,
+      "y_value": 2275.3268998539525,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.1793792549992143,
+          "nitrogen": -0.8206207450007856,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.1793792549992143
+      }
+    },
+    {
+      "plot_label": "pi_23",
+      "front_id": "more_critical_disease",
+      "front_display_name": "Scenario: More critical disease",
+      "policy_name": "gross_margin_only",
+      "original_policy_id": "gross_margin_only",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 296050.50565356744,
+      "y_value": 2278.319017087215,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 1.0,
+          "nitrogen": -0.0,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 1.0
+      }
+    },
+    {
+      "plot_label": "pi_1",
+      "front_id": "less_critical_disease",
+      "front_display_name": "Scenario: Less critical disease",
+      "policy_name": "nitrogen_only",
+      "original_policy_id": "nitrogen_only",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 209591.9999999995,
+      "y_value": 1468.7999999999963,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0,
+          "nitrogen": -1.0,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0
+      }
+    },
+    {
+      "plot_label": "pi_24",
+      "front_id": "less_critical_disease",
+      "front_display_name": "Scenario: Less critical disease",
+      "policy_name": "dichotomic_gross_margin_0.005289_nitrogen_0.994711",
+      "original_policy_id": "dichotomic_gross_margin_0.005289_nitrogen_0.994711",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 248540.1764621672,
+      "y_value": 1673.6856934967968,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0052893279675656,
+          "nitrogen": -0.9947106720324344,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0052893279675656
+      }
+    },
+    {
+      "plot_label": "pi_25",
+      "front_id": "less_critical_disease",
+      "front_display_name": "Scenario: Less critical disease",
+      "policy_name": "dichotomic_gross_margin_0.005624_nitrogen_0.994376",
+      "original_policy_id": "dichotomic_gross_margin_0.005624_nitrogen_0.994376",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 268856.0711777663,
+      "y_value": 1783.933955999354,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0056241582634858,
+          "nitrogen": -0.9943758417365142,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0056241582634858
+      }
+    },
+    {
+      "plot_label": "pi_26",
+      "front_id": "less_critical_disease",
+      "front_display_name": "Scenario: Less critical disease",
+      "policy_name": "dichotomic_gross_margin_0.005983_nitrogen_0.994017",
+      "original_policy_id": "dichotomic_gross_margin_0.005983_nitrogen_0.994017",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 283607.7999698604,
+      "y_value": 1867.974868318497,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0059829169690516,
+          "nitrogen": -0.9940170830309484,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0059829169690516
+      }
+    },
+    {
+      "plot_label": "pi_27",
+      "front_id": "less_critical_disease",
+      "front_display_name": "Scenario: Less critical disease",
+      "policy_name": "dichotomic_gross_margin_0.006944_nitrogen_0.993056",
+      "original_policy_id": "dichotomic_gross_margin_0.006944_nitrogen_0.993056",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 324128.79300653475,
+      "y_value": 2116.6164732320203,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0069439332759178,
+          "nitrogen": -0.9930560667240822,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0069439332759178
+      }
+    },
+    {
+      "plot_label": "pi_28",
+      "front_id": "less_critical_disease",
+      "front_display_name": "Scenario: Less critical disease",
+      "policy_name": "dichotomic_gross_margin_0.009892_nitrogen_0.990108",
+      "original_policy_id": "dichotomic_gross_margin_0.009892_nitrogen_0.990108",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 329873.1349504068,
+      "y_value": 2171.9524928646188,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0098921055739297,
+          "nitrogen": -0.9901078944260704,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0098921055739297
+      }
+    },
+    {
+      "plot_label": "pi_29",
+      "front_id": "less_critical_disease",
+      "front_display_name": "Scenario: Less critical disease",
+      "policy_name": "dichotomic_gross_margin_0.016490_nitrogen_0.983510",
+      "original_policy_id": "dichotomic_gross_margin_0.016490_nitrogen_0.983510",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 331714.02019195195,
+      "y_value": 2192.3999999999623,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0164898228758528,
+          "nitrogen": -0.9835101771241472,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0164898228758528
+      }
+    },
+    {
+      "plot_label": "pi_30",
+      "front_id": "less_critical_disease",
+      "front_display_name": "Scenario: Less critical disease",
+      "policy_name": "dichotomic_gross_margin_0.022606_nitrogen_0.977394",
+      "original_policy_id": "dichotomic_gross_margin_0.022606_nitrogen_0.977394",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 336682.212649632,
+      "y_value": 2293.5049930205564,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0226061809602442,
+          "nitrogen": -0.9773938190397558,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0226061809602442
+      }
+    },
+    {
+      "plot_label": "pi_31",
+      "front_id": "less_critical_disease",
+      "front_display_name": "Scenario: Less critical disease",
+      "policy_name": "dichotomic_gross_margin_0.026830_nitrogen_0.973170",
+      "original_policy_id": "dichotomic_gross_margin_0.026830_nitrogen_0.973170",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 338007.68635096983,
+      "y_value": 2324.9221992885286,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 0.0268296536269689,
+          "nitrogen": -0.9731703463730312,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 0.0268296536269689
+      }
+    },
+    {
+      "plot_label": "pi_32",
+      "front_id": "less_critical_disease",
+      "front_display_name": "Scenario: Less critical disease",
+      "policy_name": "gross_margin_only",
+      "original_policy_id": "gross_margin_only",
+      "policy_type": "dynamic",
+      "source_policy_type": "optimized",
+      "objective_x": "gross_margin",
+      "objective_y": "nitrogen",
+      "x_value": 339791.1387472212,
+      "y_value": 2379.215999999996,
+      "break_years": null,
+      "scalarization": {
+        "weights": {
+          "gross_margin": 1.0,
+          "nitrogen": -0.0,
+          "environmental_input": 0.0,
+          "high_pressure_count": 0.0,
+          "fungicide": 0.0
+        },
+        "lambda_weight": 1.0
+      }
+    }
+  ]
+}
