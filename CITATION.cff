@@ -1,16 +1,18 @@
 cff-version: 1.2.0
 message: If you use this software, please cite the repository and the accompanying paper.
 type: software
-title: "MDP_CRP: Reproduction code for Markov Decision Processes for Crop Rotation Problems"
+title: "MDP_CRP: Reproduction code for A Multi-Objective Markov Decision Framework for Crop Rotation Planning"
 authors:
   - family-names: Kristensen
     given-names: Jakob Geertsen
     affiliation: Department of Economics and Business Economics, Aarhus University
 repository-code: https://github.com/Smoerbarcodes/MDP_CRP
-version: "1.0.0-ejor"
+version: "v.1.0.0"
+date-released: "2026-12-23"
+url: https://github.com/Smoerbarcodes/MDP_CRP/releases/tag/v.1.0.0
 preferred-citation:
   type: unpublished
-  title: Markov Decision Processes for Crop Rotation Problems
+  title: "A Multi-Objective Markov Decision Framework for Crop Rotation Planning"
   notes: Manuscript prepared for the European Journal of Operational Research
   authors:
     - family-names: Kristensen

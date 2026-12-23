@@ -4,9 +4,7 @@ This repository accompanies the paper *A Multi-Objective Markov Decision Framewo
 
 ## EJOR manuscript version
 
-This snapshot (`v1.0.0-ejor`) accompanies the manuscript of *A Multi-Objective Markov Decision Framework for Crop Rotation Planning* by Jakob Geertsen Kristensen, Lars Relund
-Nielsen and Sune Lauth Gadegaard prepared for the *European Journal of
-Operational Research*. The preprint has a separate version, `v1.0.0-preprint`.
+Use release [`v.1.0.0`](https://github.com/Smoerbarcodes/MDP_CRP/releases/tag/v.1.0.0) to reproduce the results in the manuscript prepared for the *European Journal of Operational Research* by Jakob Geertsen Kristensen, Lars Relund Nielsen and Sune Lauth Gadegaard. The preprint has a separate release, [`v.1.0.0-preprint`](https://github.com/Smoerbarcodes/MDP_CRP/releases/tag/v.1.0.0-preprint).
 
 ### Optimal policies for the example in Section 3
 
@@ -164,6 +162,4 @@ The tests include R-format fixtures, a reduced paper run and end-to-end comparis
 
 ## Citation and release
 
-When citing the software, include the version tag shown above. The
-[CITATION.cff](CITATION.cff) file identifies the software and the accompanying
-manuscript.
+Cite the software as [`v.1.0.0`](https://github.com/Smoerbarcodes/MDP_CRP/releases/tag/v.1.0.0). See [CITATION.cff](CITATION.cff) for the software and manuscript citation details.
