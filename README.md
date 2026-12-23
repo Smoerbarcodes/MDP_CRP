@@ -4,9 +4,7 @@ This repository accompanies the paper *Rethinking Crop Rotation Planning with Mu
 
 ## Preprint version
 
-This snapshot (`v1.0.0-preprint`) accompanies the preprint of *Rethinking Crop Rotation Planning with Multi-Objective Markov Decision Processes* by Jakob Geertsen Kristensen, Lars Relund
-Nielsen and Sune Lauth Gadegaard. Use this tag to reproduce the preprint's
-results.
+Use release [`v.1.0.0-preprint`](https://github.com/Smoerbarcodes/MDP_CRP/releases/tag/v.1.0.0-preprint) to reproduce the results in the preprint by Jakob Geertsen Kristensen, Lars Relund Nielsen and Sune Lauth Gadegaard.
 
 ## Python and R implementations
 
@@ -150,6 +148,4 @@ The tests include R-format fixtures, a reduced paper run and end-to-end comparis
 
 ## Citation and release
 
-When citing the software, include the version tag shown above. The
-[CITATION.cff](CITATION.cff) file identifies the software and the accompanying
-manuscript.
+Cite the software as [`v.1.0.0-preprint`](https://github.com/Smoerbarcodes/MDP_CRP/releases/tag/v.1.0.0-preprint). See [CITATION.cff](CITATION.cff) for the software and preprint citation details.
