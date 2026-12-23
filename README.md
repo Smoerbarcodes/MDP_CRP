@@ -81,6 +81,10 @@ The paper's profitability and crop-response comparison uses policies optimised s
 
 All numerical inputs for the paper case study are included. The workflow requires no external datasets. The baseline code supplies the stylised farm structure, agronomic and economic inputs, and disease-transition tables in `src/mdp_project/models/crop_rotation_params.py`. The repository records these values as case-study assumptions and contains no parameter-by-parameter empirical source or calibration record. The paper scenario catalog specifies the alternative disease probabilities, crop returns and crop responses. The nitrogen caps are analysis scenarios.
 
+### Field numbering
+
+The paper and R label the 6 ha field as field 2 and the 4 ha field as field 3. Python uses the reverse numbering. Fields 1 and 4 are unchanged.
+
 ## Risk profiles and reproducibility
 
 The risk profile reports the exact mean and standard deviation of the nine-year farm-level totals for gross margin and nitrogen leaching under each policy. The calculation conditions on the baseline initial state and uses the MDP's transition probabilities and rewards. The results are in `pareto_risk_profile.csv` and `pareto_risk_profile.tex`.
@@ -120,7 +124,9 @@ Starting at the initial state, the algorithm follows all successors with strictl
 
 The formats follow `case_policy_hash` and `case_reachable_policy_hash` in `model.Rnw`. Each UTF-8 stream starts with `crop-policy-v1` or `crop-reachable-policy-v1` and a second line such as `fields=1,2,3,4`. Decision records look like `0|((1,3,2,1),(L,L,L,L))|PWWP`. Records use zero-based stages, then bytewise state-label order. Each line ends with LF, including the last. Field positions remain in physical order. Policy names, scalarisation weights and scenario names do not enter either digest.
 
-Hash equality between implementations requires identical records. In particular, Python still breaks exact scalarisation ties by action order. The R scalarisation can use gross margin and leaching as secondary criteria. The Python implementation retains its original field phases. A configured fixed policy accepts `field_order: [1, 3, 2, 4]` to reproduce the R phase order on four fields. The full hash describes the prescribed schedule even in unreachable states where the schedule would be infeasible. A reachable violation is an error.
+Before comparing policy hashes, use the same [field numbering](#field-numbering) for both states and actions. Python breaks scalarisation ties by action order. R can use gross margin and leaching as secondary criteria.
+
+The full hash describes the prescribed schedule even in unreachable states where the schedule would be infeasible. A reachable violation is an error.
 
 ### Reading comparisons and figures
 
