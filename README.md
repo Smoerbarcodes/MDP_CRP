@@ -35,8 +35,7 @@ The two implementations run independently. The [R inputs](r-model/data/)
 include the baseline, the sensitivity scenarios and the original policy
 registers used for comparison. The R report reads the shared mathematical
 notation from [notation.tex](r-model/notation.tex) and writes its figures and
-tables to the project root. See [Matching R](#matching-r) for differences in
-field ordering and the treatment of ties.
+tables to the project root. See [Matching R](#matching-r) for implementation differences.
 
 ## Reproducing the paper with Python
 
