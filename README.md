@@ -1,11 +1,10 @@
-# Markov Decision Processes for Crop Rotation Problems
+# A Multi-Objective Markov Decision Framework for Crop Rotation Planning
 
-This repository accompanies the paper *Markov Decision Processes for Crop Rotation Problems*. It implements a finite-horizon, multi-objective crop-rotation MDP, the four-field potato–wheat case study, and workflows for reproducing the paper and evaluating alternative policies.
+This repository accompanies the paper *A Multi-Objective Markov Decision Framework for Crop Rotation Planning*. It implements a finite-horizon, multi-objective crop-rotation MDP, the four-field potato–wheat case study, and workflows for reproducing the paper and evaluating alternative policies.
 
 ## EJOR manuscript version
 
-This snapshot (`v1.0.0-ejor`) accompanies the manuscript of *Markov Decision
-Processes for Crop Rotation Problems* by Jakob Geertsen Kristensen, Lars Relund
+This snapshot (`v1.0.0-ejor`) accompanies the manuscript of *A Multi-Objective Markov Decision Framework for Crop Rotation Planning* by Jakob Geertsen Kristensen, Lars Relund
 Nielsen and Sune Lauth Gadegaard prepared for the *European Journal of
 Operational Research*. The preprint has a separate version, `v1.0.0-preprint`.
 
