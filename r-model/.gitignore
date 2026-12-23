@@ -1,0 +1,15 @@
+/instances/
+/results/
+/previous-*/
+/fresh-*/
+/model.tex
+/model.pdf
+/model.aux
+/model.fdb_latexmk
+/model.fls
+/model.log
+/model.out
+/model.synctex.gz
+/model.toc
+/.Rproj.user/
+/.RData

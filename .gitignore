@@ -30,3 +30,11 @@ dist/
 /policies/generated/*
 !/policies/generated/.gitkeep
 /Paper_outputs/reproduced/
+
+# Tables and plots written to the project root by the R case study
+/case-policy-comparison.tex
+/case-variances.tex
+/case-baseline-frontier.tikz
+/case-disease-pressure-comparison.tikz
+/case-potato-intensity-restrictions.tikz
+/case-nitrogen-input-limits.tikz

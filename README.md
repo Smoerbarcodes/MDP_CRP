@@ -2,7 +2,19 @@
 
 This repository accompanies the paper *Markov Decision Processes for Crop Rotation Problems*. It implements a finite-horizon, multi-objective crop-rotation MDP, the four-field potato–wheat case study, and workflows for reproducing the paper and evaluating alternative policies.
 
-## Reproducing the paper
+## Python and R implementations
+
+The Python workflows below solve the model and reproduce the results archived
+in [Paper_outputs](Paper_outputs/). The [R implementation](r-model/README.md)
+uses MDP2. Its [source document](r-model/model.Rnw) presents the equations
+alongside the code for solving the potato–wheat case study, evaluating policies
+and generating the case-study tables and figures.
+
+The R source on this preparation branch still requires the original JSON
+inputs, reference registers and manuscript notation definitions. The Python
+workflows can run independently.
+
+## Reproducing the paper with Python
 
 Use **CPython 3.13.5**, the version recorded in the paper-run environment. From the repository root, create and activate a virtual environment. On Windows PowerShell, use:
 
@@ -99,7 +111,7 @@ Starting at the initial state, the algorithm follows all successors with strictl
 
 The formats follow `case_policy_hash` and `case_reachable_policy_hash` in `model.Rnw`. Each UTF-8 stream starts with `crop-policy-v1` or `crop-reachable-policy-v1` and a second line such as `fields=1,2,3,4`. Decision records look like `0|((1,3,2,1),(L,L,L,L))|PWWP`. Records use zero-based stages, then bytewise state-label order. Each line ends with LF, including the last. Field positions remain in physical order. Policy names, scalarisation weights and scenario names do not enter either digest.
 
-Hash equality between implementations requires identical records. In particular, Python still breaks exact scalarisation ties by action order. The R scalarisation can use gross margin and leaching as secondary criteria. The Python paper keeps its existing field phases. A configured fixed policy accepts `field_order: [1, 3, 2, 4]` to reproduce the R phase order on four fields. The full hash describes the prescribed schedule even in unreachable states where the schedule would be infeasible. A reachable violation is an error.
+Hash equality between implementations requires identical records. In particular, Python still breaks exact scalarisation ties by action order. The R scalarisation can use gross margin and leaching as secondary criteria. The Python implementation retains its original field phases. A configured fixed policy accepts `field_order: [1, 3, 2, 4]` to reproduce the R phase order on four fields. The full hash describes the prescribed schedule even in unreachable states where the schedule would be infeasible. A reachable violation is an error.
 
 ### Reading comparisons and figures
 
