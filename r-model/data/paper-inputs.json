@@ -1,0 +1,515 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "baseline": "case.tex: tab:case-mdp-parameters, tab:local-pressure-probabilities, tab:distance-metric, tab:spatial-pressure-probabilities; initial-state paragraph",
+    "intensity_mapping": "case.tex: eq:discrete-potato-mapping",
+    "spatial_mapping": "case.tex: eq:spatial-pressure-mapping",
+    "scope": "Baseline potato-wheat case inputs only. Alternative scenarios are stored separately in scenario-inputs.json. Commented-out material and the unused case-parameters.tex appendix are excluded."
+  },
+  "baseline": {
+    "settings": {
+      "production-years": 9,
+      "discount-factor": 1,
+      "maximum-potato-intensity": 3,
+      "terminal-value": 0,
+      "intensity-persistence": 0.65,
+      "potato-intensity-increment": 2,
+      "nitrogen-price": 1.34,
+      "fungicide-price": 125
+    },
+    "intensity_levels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "disease_levels": [
+      {
+        "disease": 0,
+        "label": "L",
+        "score": 0
+      },
+      {
+        "disease": 1,
+        "label": "M",
+        "score": 1
+      },
+      {
+        "disease": 2,
+        "label": "H",
+        "score": 2
+      }
+    ],
+    "intensity_mapping": {
+      "cutpoints": [
+        0.75,
+        1.5,
+        2.25
+      ],
+      "interval_rule": "lower-inclusive, upper-exclusive; first interval starts at zero; final interval unbounded"
+    },
+    "spatial_mapping": {
+      "cutpoints": [
+        0.25,
+        1
+      ],
+      "interval_rule": "upper-inclusive; first interval starts at zero; final interval unbounded"
+    },
+    "fields": [
+      {
+        "field": 1,
+        "area": 2,
+        "efficiency": 1.05
+      },
+      {
+        "field": 2,
+        "area": 6,
+        "efficiency": 1.01
+      },
+      {
+        "field": 3,
+        "area": 4,
+        "efficiency": 1.08
+      },
+      {
+        "field": 4,
+        "area": 5,
+        "efficiency": 1.1
+      }
+    ],
+    "crops": [
+      {
+        "crop": "P",
+        "yield": 40000,
+        "price": 0.15,
+        "nitrogen": 180,
+        "fungicide": 0.5,
+        "cost": 2200,
+        "action_order": 2
+      },
+      {
+        "crop": "W",
+        "yield": 8000,
+        "price": 0.24,
+        "nitrogen": 120,
+        "fungicide": 0,
+        "cost": 500,
+        "action_order": 1
+      }
+    ],
+    "initial_state": [
+      {
+        "field": 1,
+        "intensity": 1,
+        "disease": "L"
+      },
+      {
+        "field": 2,
+        "intensity": 2,
+        "disease": "L"
+      },
+      {
+        "field": 3,
+        "intensity": 3,
+        "disease": "L"
+      },
+      {
+        "field": 4,
+        "intensity": 1,
+        "disease": "L"
+      }
+    ],
+    "intensity_response": [
+      {
+        "crop": "P",
+        "intensity": 0,
+        "yield_factor": 1,
+        "nitrogen_factor": 1,
+        "leaching_factor": 0.13
+      },
+      {
+        "crop": "P",
+        "intensity": 1,
+        "yield_factor": 0.95,
+        "nitrogen_factor": 1.05,
+        "leaching_factor": 0.15
+      },
+      {
+        "crop": "P",
+        "intensity": 2,
+        "yield_factor": 0.85,
+        "nitrogen_factor": 1.12,
+        "leaching_factor": 0.18
+      },
+      {
+        "crop": "P",
+        "intensity": 3,
+        "yield_factor": 0.65,
+        "nitrogen_factor": 1.2,
+        "leaching_factor": 0.25
+      },
+      {
+        "crop": "W",
+        "intensity": 0,
+        "yield_factor": 1,
+        "nitrogen_factor": 1,
+        "leaching_factor": 0.08
+      },
+      {
+        "crop": "W",
+        "intensity": 1,
+        "yield_factor": 1,
+        "nitrogen_factor": 1,
+        "leaching_factor": 0.08
+      },
+      {
+        "crop": "W",
+        "intensity": 2,
+        "yield_factor": 1,
+        "nitrogen_factor": 1,
+        "leaching_factor": 0.08
+      },
+      {
+        "crop": "W",
+        "intensity": 3,
+        "yield_factor": 1,
+        "nitrogen_factor": 1,
+        "leaching_factor": 0.08
+      }
+    ],
+    "disease_response": [
+      {
+        "crop": "P",
+        "disease": "L",
+        "yield_factor": 1,
+        "fungicide_factor": 0.2
+      },
+      {
+        "crop": "P",
+        "disease": "M",
+        "yield_factor": 0.85,
+        "fungicide_factor": 1
+      },
+      {
+        "crop": "P",
+        "disease": "H",
+        "yield_factor": 0.6,
+        "fungicide_factor": 1.6
+      },
+      {
+        "crop": "W",
+        "disease": "L",
+        "yield_factor": 1,
+        "fungicide_factor": 1
+      },
+      {
+        "crop": "W",
+        "disease": "M",
+        "yield_factor": 1,
+        "fungicide_factor": 1
+      },
+      {
+        "crop": "W",
+        "disease": "H",
+        "yield_factor": 1,
+        "fungicide_factor": 1
+      }
+    ],
+    "local_pressure": [
+      {
+        "intensity": 0,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.82,
+        "M": 0.15,
+        "H": 0.03
+      },
+      {
+        "intensity": 0,
+        "disease": "L",
+        "crop": "W",
+        "L": 0.98,
+        "M": 0.02,
+        "H": 0
+      },
+      {
+        "intensity": 0,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.62,
+        "M": 0.28,
+        "H": 0.1
+      },
+      {
+        "intensity": 0,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.85,
+        "M": 0.13,
+        "H": 0.02
+      },
+      {
+        "intensity": 0,
+        "disease": "H",
+        "crop": "P",
+        "L": 0.45,
+        "M": 0.35,
+        "H": 0.2
+      },
+      {
+        "intensity": 0,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.65,
+        "M": 0.25,
+        "H": 0.1
+      },
+      {
+        "intensity": 1,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.68,
+        "M": 0.24,
+        "H": 0.08
+      },
+      {
+        "intensity": 1,
+        "disease": "L",
+        "crop": "W",
+        "L": 0.94,
+        "M": 0.05,
+        "H": 0.01
+      },
+      {
+        "intensity": 1,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.48,
+        "M": 0.34,
+        "H": 0.18
+      },
+      {
+        "intensity": 1,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.76,
+        "M": 0.2,
+        "H": 0.04
+      },
+      {
+        "intensity": 1,
+        "disease": "H",
+        "crop": "P",
+        "L": 0.32,
+        "M": 0.38,
+        "H": 0.3
+      },
+      {
+        "intensity": 1,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.52,
+        "M": 0.34,
+        "H": 0.14
+      },
+      {
+        "intensity": 2,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.52,
+        "M": 0.32,
+        "H": 0.16
+      },
+      {
+        "intensity": 2,
+        "disease": "L",
+        "crop": "W",
+        "L": 0.88,
+        "M": 0.1,
+        "H": 0.02
+      },
+      {
+        "intensity": 2,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.34,
+        "M": 0.4,
+        "H": 0.26
+      },
+      {
+        "intensity": 2,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.66,
+        "M": 0.28,
+        "H": 0.06
+      },
+      {
+        "intensity": 2,
+        "disease": "H",
+        "crop": "P",
+        "L": 0.2,
+        "M": 0.4,
+        "H": 0.4
+      },
+      {
+        "intensity": 2,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.36,
+        "M": 0.44,
+        "H": 0.2
+      },
+      {
+        "intensity": 3,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.38,
+        "M": 0.38,
+        "H": 0.24
+      },
+      {
+        "intensity": 3,
+        "disease": "L",
+        "crop": "W",
+        "L": 0.8,
+        "M": 0.16,
+        "H": 0.04
+      },
+      {
+        "intensity": 3,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.22,
+        "M": 0.42,
+        "H": 0.36
+      },
+      {
+        "intensity": 3,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.54,
+        "M": 0.36,
+        "H": 0.1
+      },
+      {
+        "intensity": 3,
+        "disease": "H",
+        "crop": "P",
+        "L": 0.1,
+        "M": 0.35,
+        "H": 0.55
+      },
+      {
+        "intensity": 3,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.2,
+        "M": 0.5,
+        "H": 0.3
+      }
+    ],
+    "spatial_pressure": [
+      {
+        "pressure": "L",
+        "L": 0.97,
+        "M": 0.02,
+        "H": 0.01
+      },
+      {
+        "pressure": "M",
+        "L": 0.65,
+        "M": 0.25,
+        "H": 0.1
+      },
+      {
+        "pressure": "H",
+        "L": 0.4,
+        "M": 0.35,
+        "H": 0.25
+      }
+    ],
+    "spatial_weights": [
+      {
+        "field": 1,
+        "source_field": 1,
+        "weight": 0
+      },
+      {
+        "field": 1,
+        "source_field": 2,
+        "weight": 0.2
+      },
+      {
+        "field": 1,
+        "source_field": 3,
+        "weight": 0.6
+      },
+      {
+        "field": 1,
+        "source_field": 4,
+        "weight": 0.05
+      },
+      {
+        "field": 2,
+        "source_field": 1,
+        "weight": 0.2
+      },
+      {
+        "field": 2,
+        "source_field": 2,
+        "weight": 0
+      },
+      {
+        "field": 2,
+        "source_field": 3,
+        "weight": 0.35
+      },
+      {
+        "field": 2,
+        "source_field": 4,
+        "weight": 0.15
+      },
+      {
+        "field": 3,
+        "source_field": 1,
+        "weight": 0.6
+      },
+      {
+        "field": 3,
+        "source_field": 2,
+        "weight": 0.35
+      },
+      {
+        "field": 3,
+        "source_field": 3,
+        "weight": 0
+      },
+      {
+        "field": 3,
+        "source_field": 4,
+        "weight": 0.01
+      },
+      {
+        "field": 4,
+        "source_field": 1,
+        "weight": 0.05
+      },
+      {
+        "field": 4,
+        "source_field": 2,
+        "weight": 0.15
+      },
+      {
+        "field": 4,
+        "source_field": 3,
+        "weight": 0.01
+      },
+      {
+        "field": 4,
+        "source_field": 4,
+        "weight": 0
+      }
+    ]
+  }
+}

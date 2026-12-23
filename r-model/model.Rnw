@@ -60,7 +60,7 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, error = FA
 @
 
 <<paper-notation, results='asis', echo=FALSE>>=
-# Use the actual paper definitions rather than maintain another notation set.
+# Read the notation commands extracted from the manuscript preamble.
 notation_commands <- c(
   "card", "indicator", "states", "sS", "aS", "cardHorizon", "fieldS", "cardFields",
   "cropS", "dislevelS", "croplevelS", "s", "splus", "iC", "iD", "sC", "sD",
@@ -68,7 +68,7 @@ notation_commands <- c(
   "iY", "iN", "iF", "iL", "bCY", "bN", "bF", "aF", "sfFE", "sfC", "sfD",
   "sfN", "sfF", "sfL", "pY", "pN", "pF", "cf", "PIpp", "PIiip", "PIt", "DPt"
 )
-notation_lines <- readLines(here::here("main.tex"), warn = FALSE)
+notation_lines <- readLines(here::here("r-model", "notation.tex"), warn = FALSE)
 notation_pattern <- "^\\\\(?:newcommand|renewcommand|NewDocumentCommand)\\{\\\\([^}]+)\\}"
 notation_names <- stringr::str_match(notation_lines, notation_pattern)[, 2]
 notation_keep <- notation_names %in% notation_commands
@@ -80,7 +80,7 @@ cat(notation_lines[notation_keep], sep = "\n")
 \begin{document}
 \maketitle
 
-This document implements the case model using MDP2. The notation commands are read directly from the paper's \path{main.tex}, so symbols such as $\sC$, $\sD$, $\cP$, $\dH$, and the return factors have the same definitions in both documents. Equations below restate the case specification using those commands; their local equation numbers support clickable links between the mathematics and the R inputs and outputs. No transition or return calculations are changed by this explanation.
+This document implements the case model using MDP2. The notation commands are read from \path{notation.tex}, which contains the definitions from the paper, so symbols such as $\sC$, $\sD$, $\cP$, $\dH$, and the return factors have the same definitions in both documents. Equations below restate the case specification using those commands; their local equation numbers support clickable links between the mathematics and the R inputs and outputs. No transition or return calculations are changed by this explanation.
 
 \section{Input data}
 All baseline numerical inputs for the potato and wheat case are stored in \path{data/paper-inputs.json}. Its baseline section contains model settings, field and crop data, the initial state, response factors, intensity and disease mappings, and local and spatial pressure probabilities. Source references are stored with the data. Alternative scenario inputs are kept separately in \path{data/scenario-inputs.json} and are not loaded by the baseline parameter reader. The baseline uses nine production years, initial intensities $(1,2,3,1)$, low initial disease, and no discounting.
@@ -3425,7 +3425,7 @@ cat(sprintf("%d of %d numerical checks agree with the original paper registers. 
 #' example plots remain in place. Old outputs are retained in a recovery folder.
 #' @param staging Fresh r-model staging directory.
 #' @param active Active r-model directory.
-#' @param project Project root containing main.tex and paper assets.
+#' @param project Project root for the generated paper assets.
 #' @return Path to the recovery directory, invisibly.
 publish_case_outputs <- function(staging, active, project) {
   folders <- c("instances", "results")

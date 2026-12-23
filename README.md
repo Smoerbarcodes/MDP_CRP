@@ -2,6 +2,13 @@
 
 This repository accompanies the paper *Markov Decision Processes for Crop Rotation Problems*. It implements a finite-horizon, multi-objective crop-rotation MDP, the four-field potato–wheat case study, and workflows for reproducing the paper and evaluating alternative policies.
 
+## Preprint version
+
+This snapshot (`v1.0.0-preprint`) accompanies the preprint of *Markov Decision
+Processes for Crop Rotation Problems* by Jakob Geertsen Kristensen, Lars Relund
+Nielsen and Sune Lauth Gadegaard. Use this tag to reproduce the preprint's
+results.
+
 ## Python and R implementations
 
 The Python workflows below solve the model and reproduce the results archived
@@ -10,9 +17,12 @@ uses MDP2. Its [source document](r-model/model.Rnw) presents the equations
 alongside the code for solving the potato–wheat case study, evaluating policies
 and generating the case-study tables and figures.
 
-The R source on this preparation branch still requires the original JSON
-inputs, reference registers and manuscript notation definitions. The Python
-workflows can run independently.
+The two implementations run independently. The [R inputs](r-model/data/)
+include the baseline, the sensitivity scenarios and the original policy
+registers used for comparison. The R report reads the shared mathematical
+notation from [notation.tex](r-model/notation.tex) and writes its figures and
+tables to the project root. See [Matching R](#matching-r) for differences in
+field ordering and the treatment of ties.
 
 ## Reproducing the paper with Python
 
@@ -136,4 +146,6 @@ The tests include R-format fixtures, a reduced paper run and end-to-end comparis
 
 ## Citation and release
 
-See [CITATION.cff](CITATION.cff) for citation metadata. Confirm the final paper author list and publication identifiers before archiving. An open-source license decision is pending.
+When citing the software, include the version tag shown above. The
+[CITATION.cff](CITATION.cff) file identifies the software and the accompanying
+manuscript.

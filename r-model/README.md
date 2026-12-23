@@ -1,16 +1,15 @@
 # Potato–wheat case study in R
 
-All model, analysis, verification, persistence and plotting R code is inline in
-`model.Rnw`, alongside the relevant equations. Baseline inputs are in
-`data/paper-inputs.json`; the separate `data/scenario-inputs.json` contains the
-paper's sensitivity cases and both nitrogen-cap grids. There are nine production
+[model.Rnw](model.Rnw) contains the model equations and the R code for solving,
+evaluating and plotting the policies. There are nine production
 stages plus a zero-return terminal stage. The first stage contains the initial
 state; each later stage contains all 20736 physical states.
 
 ## Inputs and reproduction
 
-The R report reads the manuscript's notation commands from `main.tex` in the
-repository root. It also reads the following files under `r-model/data/`.
+The report uses the 50 LaTeX commands in [notation.tex](notation.tex) shared by
+both manuscripts. It runs without a separate manuscript checkout. The following
+inputs are supplied in [data](data/).
 
 | File | Purpose |
 | --- | --- |
@@ -254,7 +253,7 @@ Figure 7 remains line-only. Renumbered policies require reviewing label settings
 ## Root paper assets
 
 Both render and update write the two paper tables and all four case-study TikZ
-plots directly beside `main.tex`. The report remains in `r-model/` and uses
+plots in the repository root. The report remains in `r-model/` and uses
 relative `../` paths to those plots. Fresh mode stages assets inside its temporary
 case directory, then publishes only those six named root files with rollback;
 it preserves all other root files. Previous outputs remain in a recovery folder.

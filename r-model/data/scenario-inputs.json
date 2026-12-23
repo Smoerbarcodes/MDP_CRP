@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "crop_price_scenarios": "case.tex: sec:relative-crop-prices",
+    "intensity_scenarios": "case.tex: sec:potato-intensity-yield-penalties; weaker intensity-2 yield factor revised to 0.94 by the author to reproduce the archived policy comparison.",
+    "disease_scenarios": "appendix.tex: tab:more-persistent-disease, tab:less-persistent-disease, tab:appendix-more-infectious, tab:appendix-less-infectious",
+    "admissibility_scenarios": "case.tex: paragraph Potato-intensity restrictions",
+    "nitrogen_limits": "Paper_outputs/Policy_register/nitrogen_limits_policy_registry.csv: complete sampled input grid for the nitrogen-cap experiment in case.tex",
+    "nitrogen_limits_fine": "User-requested Figure 7a: 2040, 2050, then steps of 50 kg N through 3650, with the unrestricted 3672 endpoint; refined with every feasible baseline annual-input threshold between 2150 and 2400 kg N and a cap 0.1 kg N below each threshold (model.Rnw: eq:annual-nitrogen-input), to resolve the steep rise.",
+    "scope": "Active potato-wheat sensitivity inputs, preserved separately from the baseline parameter file.",
+    "nitrogen_refinement": "User-requested refinement of every rising section in Figure 7a: recursively sample feasible action thresholds within intervals gaining at least 100 EUR until cap spacing is at most 10 kg N or no further feasible threshold lies strictly inside the interval. Existing caps are retained.",
+    "fixed_rotation": "case.tex: fixed-rotation definition, phase order (1,3,2,4) and the two-break-year example."
+  },
+  "scenarios": {
+    "crop_prices": [
+      {
+        "scenario": "baseline",
+        "crop": "P",
+        "price": 0.15
+      },
+      {
+        "scenario": "baseline",
+        "crop": "W",
+        "price": 0.24
+      },
+      {
+        "scenario": "higher-relative-potato-price",
+        "crop": "P",
+        "price": 0.17
+      },
+      {
+        "scenario": "higher-relative-potato-price",
+        "crop": "W",
+        "price": 0.14
+      },
+      {
+        "scenario": "lower-relative-potato-price",
+        "crop": "P",
+        "price": 0.12
+      },
+      {
+        "scenario": "lower-relative-potato-price",
+        "crop": "W",
+        "price": 0.39
+      }
+    ],
+    "intensity_yield_response": [
+      {
+        "scenario": "baseline",
+        "crop": "P",
+        "intensity": 0,
+        "yield_factor": 1
+      },
+      {
+        "scenario": "baseline",
+        "crop": "P",
+        "intensity": 1,
+        "yield_factor": 0.95
+      },
+      {
+        "scenario": "baseline",
+        "crop": "P",
+        "intensity": 2,
+        "yield_factor": 0.85
+      },
+      {
+        "scenario": "baseline",
+        "crop": "P",
+        "intensity": 3,
+        "yield_factor": 0.65
+      },
+      {
+        "scenario": "stronger-yield-penalty",
+        "crop": "P",
+        "intensity": 0,
+        "yield_factor": 1
+      },
+      {
+        "scenario": "stronger-yield-penalty",
+        "crop": "P",
+        "intensity": 1,
+        "yield_factor": 0.85
+      },
+      {
+        "scenario": "stronger-yield-penalty",
+        "crop": "P",
+        "intensity": 2,
+        "yield_factor": 0.65
+      },
+      {
+        "scenario": "stronger-yield-penalty",
+        "crop": "P",
+        "intensity": 3,
+        "yield_factor": 0.4
+      },
+      {
+        "scenario": "weaker-yield-penalty",
+        "crop": "P",
+        "intensity": 0,
+        "yield_factor": 1
+      },
+      {
+        "scenario": "weaker-yield-penalty",
+        "crop": "P",
+        "intensity": 1,
+        "yield_factor": 0.98
+      },
+      {
+        "scenario": "weaker-yield-penalty",
+        "crop": "P",
+        "intensity": 2,
+        "yield_factor": 0.94
+      },
+      {
+        "scenario": "weaker-yield-penalty",
+        "crop": "P",
+        "intensity": 3,
+        "yield_factor": 0.85
+      }
+    ],
+    "local_pressure": [
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 0,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.82,
+        "M": 0.15,
+        "H": 0.03
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 0,
+        "disease": "L",
+        "crop": "W",
+        "L": 0.98,
+        "M": 0.02,
+        "H": 0
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 0,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.2,
+        "M": 0.6,
+        "H": 0.2
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 0,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.65,
+        "M": 0.25,
+        "H": 0.1
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 0,
+        "disease": "H",
+        "crop": "P",
+        "L": 0.25,
+        "M": 0.35,
+        "H": 0.4
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 0,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.43,
+        "M": 0.45,
+        "H": 0.12
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 1,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.68,
+        "M": 0.24,
+        "H": 0.08
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 1,
+        "disease": "L",
+        "crop": "W",
+        "L": 0.94,
+        "M": 0.05,
+        "H": 0.01
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 1,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.2,
+        "M": 0.5,
+        "H": 0.3
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 1,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.5,
+        "M": 0.35,
+        "H": 0.15
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 1,
+        "disease": "H",
+        "crop": "P",
+        "L": 0.2,
+        "M": 0.55,
+        "H": 0.25
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 1,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.4,
+        "M": 0.45,
+        "H": 0.15
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 2,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.52,
+        "M": 0.32,
+        "H": 0.16
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 2,
+        "disease": "L",
+        "crop": "W",
+        "L": 0.88,
+        "M": 0.1,
+        "H": 0.02
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 2,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.25,
+        "M": 0.5,
+        "H": 0.25
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 2,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.45,
+        "M": 0.4,
+        "H": 0.15
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 2,
+        "disease": "H",
+        "crop": "P",
+        "L": 0.05,
+        "M": 0.45,
+        "H": 0.5
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 2,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.25,
+        "M": 0.55,
+        "H": 0.2
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 3,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.38,
+        "M": 0.38,
+        "H": 0.24
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 3,
+        "disease": "L",
+        "crop": "W",
+        "L": 0.8,
+        "M": 0.16,
+        "H": 0.04
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 3,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.05,
+        "M": 0.55,
+        "H": 0.4
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 3,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.4,
+        "M": 0.45,
+        "H": 0.15
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 3,
+        "disease": "H",
+        "crop": "P",
+        "L": 0,
+        "M": 0.5,
+        "H": 0.5
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "intensity": 3,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.05,
+        "M": 0.55,
+        "H": 0.4
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 0,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.95,
+        "M": 0.05,
+        "H": 0
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 0,
+        "disease": "L",
+        "crop": "W",
+        "L": 1,
+        "M": 0,
+        "H": 0
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 0,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.8,
+        "M": 0.18,
+        "H": 0.02
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 0,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.9,
+        "M": 0.1,
+        "H": 0
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 0,
+        "disease": "H",
+        "crop": "P",
+        "L": 0.55,
+        "M": 0.42,
+        "H": 0.03
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 0,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.75,
+        "M": 0.2,
+        "H": 0.05
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 1,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.8,
+        "M": 0.18,
+        "H": 0.02
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 1,
+        "disease": "L",
+        "crop": "W",
+        "L": 0.95,
+        "M": 0.05,
+        "H": 0
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 1,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.62,
+        "M": 0.34,
+        "H": 0.04
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 1,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.78,
+        "M": 0.2,
+        "H": 0.02
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 1,
+        "disease": "H",
+        "crop": "P",
+        "L": 0.46,
+        "M": 0.48,
+        "H": 0.06
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 1,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.6,
+        "M": 0.34,
+        "H": 0.06
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 2,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.7,
+        "M": 0.25,
+        "H": 0.05
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 2,
+        "disease": "L",
+        "crop": "W",
+        "L": 0.88,
+        "M": 0.11,
+        "H": 0.01
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 2,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.52,
+        "M": 0.42,
+        "H": 0.06
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 2,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.7,
+        "M": 0.28,
+        "H": 0.02
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 2,
+        "disease": "H",
+        "crop": "P",
+        "L": 0.4,
+        "M": 0.45,
+        "H": 0.15
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 2,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.45,
+        "M": 0.45,
+        "H": 0.1
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 3,
+        "disease": "L",
+        "crop": "P",
+        "L": 0.6,
+        "M": 0.32,
+        "H": 0.08
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 3,
+        "disease": "L",
+        "crop": "W",
+        "L": 0.82,
+        "M": 0.16,
+        "H": 0.02
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 3,
+        "disease": "M",
+        "crop": "P",
+        "L": 0.45,
+        "M": 0.45,
+        "H": 0.1
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 3,
+        "disease": "M",
+        "crop": "W",
+        "L": 0.6,
+        "M": 0.35,
+        "H": 0.05
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 3,
+        "disease": "H",
+        "crop": "P",
+        "L": 0.32,
+        "M": 0.48,
+        "H": 0.2
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "intensity": 3,
+        "disease": "H",
+        "crop": "W",
+        "L": 0.35,
+        "M": 0.5,
+        "H": 0.15
+      }
+    ],
+    "spatial_pressure": [
+      {
+        "scenario": "higher-disease-pressure",
+        "pressure": "L",
+        "L": 0.65,
+        "M": 0.25,
+        "H": 0.1
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "pressure": "M",
+        "L": 0.35,
+        "M": 0.5,
+        "H": 0.15
+      },
+      {
+        "scenario": "higher-disease-pressure",
+        "pressure": "H",
+        "L": 0.1,
+        "M": 0.35,
+        "H": 0.55
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "pressure": "L",
+        "L": 0.98,
+        "M": 0.02,
+        "H": 0
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "pressure": "M",
+        "L": 0.75,
+        "M": 0.22,
+        "H": 0.03
+      },
+      {
+        "scenario": "lower-disease-pressure",
+        "pressure": "H",
+        "L": 0.5,
+        "M": 0.4,
+        "H": 0.1
+      }
+    ],
+    "admissibility": [
+      {
+        "scenario": "baseline",
+        "maximum_potato_intensity": 3
+      },
+      {
+        "scenario": "two-break-years",
+        "maximum_potato_intensity": 1
+      }
+    ],
+    "nitrogen_limits_kg": [
+      2040,
+      2160,
+      2280,
+      2340,
+      2385,
+      2400,
+      2520,
+      2640,
+      2760,
+      2880,
+      3000,
+      3060,
+      3300,
+      3378.6,
+      3672
+    ],
+    "nitrogen_limits_fine_kg": [
+      2040,
+      2050,
+      2100,
+      2150,
+      2159.9,
+      2160,
+      2177.9,
+      2178,
+      2200,
+      2203.1,
+      2203.2,
+      2231.9,
+      2232,
+      2250,
+      2279.9,
+      2280,
+      2300,
+      2315.9,
+      2316,
+      2339.9,
+      2340,
+      2350,
+      2366.3,
+      2366.4,
+      2384.9,
+      2385,
+      2399.9,
+      2400,
+      2450,
+      2500,
+      2550,
+      2600,
+      2650,
+      2700,
+      2750,
+      2800,
+      2850,
+      2900,
+      2950,
+      3000,
+      3050,
+      3100,
+      3150,
+      3200,
+      3250,
+      3300,
+      3350,
+      3400,
+      3450,
+      3500,
+      3550,
+      3600,
+      3650,
+      3672
+    ],
+    "nitrogen_refinement": {
+      "minimum_gain_eur": 100,
+      "maximum_interval_kg": 10
+    },
+    "fixed_rotation": {
+      "field_order": [
+        1,
+        3,
+        2,
+        4
+      ]
+    }
+  }
+}
