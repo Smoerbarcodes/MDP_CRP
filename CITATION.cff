@@ -7,11 +7,11 @@ authors:
     given-names: Jakob Geertsen
     affiliation: Department of Economics and Business Economics, Aarhus University
 repository-code: https://github.com/Smoerbarcodes/MDP_CRP
-version: "1.0.0-preprint"
+version: "1.0.0-ejor"
 preferred-citation:
   type: unpublished
   title: Markov Decision Processes for Crop Rotation Problems
-  notes: Preprint
+  notes: Manuscript prepared for the European Journal of Operational Research
   authors:
     - family-names: Kristensen
       given-names: Jakob Geertsen

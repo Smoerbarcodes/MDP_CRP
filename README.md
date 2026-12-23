@@ -2,12 +2,26 @@
 
 This repository accompanies the paper *Markov Decision Processes for Crop Rotation Problems*. It implements a finite-horizon, multi-objective crop-rotation MDP, the four-field potato–wheat case study, and workflows for reproducing the paper and evaluating alternative policies.
 
-## Preprint version
+## EJOR manuscript version
 
-This snapshot (`v1.0.0-preprint`) accompanies the preprint of *Markov Decision
+This snapshot (`v1.0.0-ejor`) accompanies the manuscript of *Markov Decision
 Processes for Crop Rotation Problems* by Jakob Geertsen Kristensen, Lars Relund
-Nielsen and Sune Lauth Gadegaard. Use this tag to reproduce the preprint's
-results.
+Nielsen and Sune Lauth Gadegaard prepared for the *European Journal of
+Operational Research*. The preprint has a separate version, `v1.0.0-preprint`.
+
+### Optimal policies for the example in Section 3
+
+[Download the policy diagrams (PDF)](supplement/section-3-policies.pdf).
+The supplement shows the eight efficient deterministic policies for the
+single-field example. The policies are ordered by increasing expected total
+yield. The second value counts the expected number of stages with low disease
+among stages 4, 5 and 6.
+
+Start at the leftmost box and follow the arrows as the disease level becomes
+known. Each box records the two previous crops, most recent first, and the
+previous disease level. Solid arrows indicate crop A and dashed arrows indicate
+crop B. Each diagram shows only the states reachable under that policy.
+The separate four-field potato–wheat case study is documented below.
 
 ## Python and R implementations
 
